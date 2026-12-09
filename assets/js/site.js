@@ -16,7 +16,9 @@
       var open = nav.classList.toggle('is-open');
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       toggle.textContent = EN ? (open ? 'Close' : 'Menu') : (open ? '閉じる' : 'メニュー');
+      root.classList.toggle('menu-open', open);
     });
+    window.addEventListener('resize', function () { if (innerWidth > 860 && nav.classList.contains('is-open')) toggle.click(); });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && nav.classList.contains('is-open')) { toggle.click(); toggle.focus(); }
     });
@@ -96,4 +98,30 @@
     var en = document.documentElement.lang === 'en';
     b.textContent = p ? (en ? 'Play' : '再生') : (en ? 'Pause' : '停止');
   });
+})();
+
+// Count-up for figures: the real number is already in the HTML; this only animates it once, when it scrolls into view
+(function () {
+  var nums = document.querySelectorAll('[data-count]');
+  if (!nums.length || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var fmt = function (n) { return Math.round(n).toLocaleString('en-US'); };
+  var run = function (el) {
+    var end = +el.getAttribute('data-count'), t0 = null, dur = 1400;
+    var step = function (t) {
+      if (t0 === null) t0 = t;
+      var p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 4); // ease-out quart
+      el.textContent = fmt(end * e);
+      if (p < 1) requestAnimationFrame(step); else el.textContent = fmt(end);
+    };
+    requestAnimationFrame(step);
+  };
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      io.unobserve(en.target);
+      run(en.target);
+    });
+  }, { threshold: 0.6 });
+  nums.forEach(function (el) { el.style.minWidth = el.offsetWidth + 'px'; el.style.display = 'inline-block'; io.observe(el); });
 })();

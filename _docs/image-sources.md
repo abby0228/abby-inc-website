@@ -4,7 +4,8 @@ Kept in `_docs/` so GitHub Pages does not publish it. Update this list whenever 
 
 | Files | What | Source | Rights |
 |---|---|---|---|
-| `assets/img/products/*` (jewellery, 14 files) | Product photos | abby's own photos, `Pictures/todays pircutes/20261201` and the abby Shopify store | Owned by abby |
+| `assets/img/products/*` (jewellery, earlier set: graff-flame, hw-solitaire-neck, hw-tristar, bvlgari-serpenti, cartier-amulette-mal, vca-carnelian-5) | Product photos | abby's own photos, `Pictures/todays pircutes/20261201` and the abby Shopify store | Owned by abby |
+| `assets/img/products/` bvlgari-bird, cartier-elephant, vca-zodiac, vca-sonata, vca-frivole, vca-grey-mop, hw-lily, tiffany-curb, cartier-love-sm, bvlgari-viper-ear, chanel-coco | Showcase product photos (added 2026-12-09) | abby Shopify store product photos (studio shots), trimmed to 800×800 and the background whitened | Owned by abby |
 | `assets/img/products/watch-14, watch-20, bag-07, bag-08` | Product photos | Old site `images/watches/`, `images/bags/` (uploaded by abby0228, 2026-05-13 / 2026-08-21) | Owned by abby (confirmed by abby, 2026-12-09) |
 | `assets/img/brand/cat-mark.webp`, `cat-large.webp` | Brand cat | Old site `images/cat-hero.png` | Owned by abby (confirmed by abby, 2026-12-09) |
 | `assets/img/brand/og-image.jpg` | Share image | Made from the cat, logo text and abby's jewellery photos | Owned by abby |
@@ -24,3 +25,7 @@ They remain in git history if ever needed.
 - Otherwise only CC0 / public domain, or a licence that allows commercial use; record the page URL and licence here.
 - No recognisable people without permission, no other companies' logos or signs.
 - Brand names as plain text are fine for describing genuine items; never brand logos.
+
+## Not used: Google Drive 会社管理 商品写真
+
+The Drive folder (36 items) holds intake photos: each piece on a black tray with an internal stock tag attached. They were not used on the site, because the tags show internal stock numbers and the photos do not match the white studio shots. Use the Shopify studio photos instead.

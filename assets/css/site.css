@@ -631,3 +631,24 @@ html[lang="en"] .lead, html[lang="en"] p { hyphens: auto; }
 /* English hero lines are ~20 Latin characters: size by that, not by Japanese character width */
 html[lang="en"] .hero h1 { font-size: min(calc((100vw - 2 * var(--margin)) / 10.8), 6rem); letter-spacing: -0.01em; }
 @media (min-width: 761px) { html[lang="en"] .hero h1 { font-size: clamp(1.5rem, calc((100vw - 2 * var(--margin)) * 0.43 / 10.6), 5rem); } }
+.figures dd .num { font-variant-numeric: tabular-nums lining-nums; }
+.figures__note { margin: 12px 0 0; font-size: var(--step-small); color: var(--soft); }
+
+/* ---------- navigation fixes (tested 2026-12-09) ---------- */
+.nav__contact { display: none; }
+@media (max-width: 860px) {
+  .js .nav { height: calc(100dvh - 76px); overflow-y: auto; overscroll-behavior: contain; }
+  .js .nav__contact { display: grid; gap: 6px; margin-top: 28px; padding-top: 20px; font-size: 0.9375rem; color: var(--soft); }
+  .js .nav__contact a { padding-block: 8px; font-weight: 600; color: var(--ink); text-decoration: none; }
+  .js .nav__contact a.num { font-family: var(--f-display); font-size: 1.75rem; }
+  html.menu-open, html.menu-open body { overflow: hidden; }
+}
+:where(section, div)[id] { scroll-margin-top: 104px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+.figures dd { white-space: nowrap; }
+@media (max-width: 480px) {
+  .figures__list { grid-template-columns: 1fr; }
+  .figures__list > div { flex-direction: row-reverse; justify-content: space-between; align-items: baseline; gap: 16px; padding-block: 18px; }
+  .figures dt { text-align: right; max-width: 11em; }
+  .figures dd { flex-shrink: 0; }
+}
