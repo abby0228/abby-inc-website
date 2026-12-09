@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var SHOP = 'pdfypy-8e.myshopify.com';
-  var TOKEN = ''; // Storefront API public access token
+  var TOKEN = '3acca37fcb6b28769ed861dba440fdb9'; // Storefront API public access token (read-only, public by design)
   var TAG = 'website-showcase';
   var API = 'https://' + SHOP + '/api/2025-01/graphql.json';
   var CACHE_MIN = 30;

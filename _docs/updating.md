@@ -34,6 +34,9 @@ node scripts/build.mjs
   (or the Headless channel) → create a Storefront access token with *read products* only. Put it in
   `TOKEN` near the top of `assets/js/showcase.js`. This token is public by design and can only read
   what the shop already shows. The products must also be available to that app/channel.
+- The token is in place (app "abby-inc.com website", scopes unauthenticated_read_product_listings and
+  unauthenticated_read_product_tags). Only products included in that app's sales channel are seen: when
+  adding stock, include it in that channel too. With fewer than 11 visible pieces the fixed tiles stay.
 - With no token, or if the store cannot be reached, the pages show the tiles written in
   the HTML. To refresh the fixed tiles by hand, see the steps below.
 
