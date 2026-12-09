@@ -628,3 +628,6 @@ body:has(main > .consult:last-child) .site-footer { margin-top: 0; }
 html[lang="en"] h1, html[lang="en"] h2, html[lang="en"] h3 { letter-spacing: -0.005em; }
 html[lang="en"] body { line-height: 1.65; }
 html[lang="en"] .lead, html[lang="en"] p { hyphens: auto; }
+/* English hero lines are ~20 Latin characters: size by that, not by Japanese character width */
+html[lang="en"] .hero h1 { font-size: min(calc((100vw - 2 * var(--margin)) / 10.8), 6rem); letter-spacing: -0.01em; }
+@media (min-width: 761px) { html[lang="en"] .hero h1 { font-size: clamp(1.5rem, calc((100vw - 2 * var(--margin)) * 0.43 / 10.6), 5rem); } }
