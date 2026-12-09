@@ -53,10 +53,17 @@ Remove a piece once it has sold, or keep it and change the section note to say t
 
 ## Instagram posts (top page)
 
-The Instagram section always links to @_abby0228_. To show the latest 6 posts as well, connect the account
-to a feed service once: for example Behold (behold.so, free plan): sign in with the Instagram account,
-create a JSON feed, and put its URL in `FEED` at the top of `assets/js/instagram.js`. New posts then
-appear by themselves. Without a feed URL the post grid stays hidden.
+The top page shows the latest 6 posts from two accounts, each through a Behold feed (behold.so):
+
+| Account | Feed URL |
+|---|---|
+| @_abby0228_ | https://feeds.behold.so/v96Yg5Hn5Mdod9QlzXiX |
+| @abby_auction | https://feeds.behold.so/TOfC3VDT3docLmU1M5yi |
+
+New posts appear by themselves (Behold refreshes the feed on its own schedule). The URL is in the
+`data-instagram` attribute of each grid in `index.html`; to add or swap an account, change it there and
+in `tool/en/home.mjs` if the text around it changes. If a feed fails, that grid is hidden and the
+account name and follow link still show.
 
 ## Search engines
 
