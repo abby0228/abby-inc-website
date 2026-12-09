@@ -8,7 +8,7 @@
   --white: #ffffff;
   --ink: #0f172a;
   --soft: #475569;
-  --mustard: #d8a52b;
+  --mustard: #ebc24f;            /* ABBY yellow, same as the Shopify store */
   --mustard-ink: #0f172a;
   --navy: #0f172a;
   --navy-ink: #f7f7f4;
@@ -43,7 +43,9 @@ body {
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 3px solid var(--mustard); outline-offset: 3px; }
+/* Focus: navy on light grounds (yellow there is only 1.6:1), yellow on navy grounds (10.5:1) */
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.site-footer :focus-visible, .door--sales :focus-visible, .tile--navy :focus-visible { outline-color: var(--mustard); }
 ::selection { background: var(--mustard); color: var(--mustard-ink); }
 
 h1, h2, h3 {
@@ -85,7 +87,7 @@ p { margin: 0 0 1em; }
 .btn--light { background: var(--paper); color: var(--ink); }
 .btn--light:hover { background: var(--white); }
 .btn--mustard { background: var(--mustard); color: var(--mustard-ink); }
-.btn--mustard:hover { background: #e2b33e; }
+.btn--mustard:hover { background: #f0cf6e; }
 .link-arrow { font-weight: 600; text-decoration: none; display: inline-flex; gap: .5em; align-items: center; min-height: 44px; }
 .link-arrow::after { content: "→"; transition: transform .2s var(--ease-out); }
 .link-arrow:hover::after { transform: translateX(4px); }
@@ -286,7 +288,7 @@ p { margin: 0 0 1em; }
   background: var(--white); border: 1px solid #9aa3b2; border-radius: 0; padding: 12px 14px; min-height: 52px;
 }
 .field textarea { min-height: 180px; resize: vertical; }
-.field input:focus, .field textarea:focus, .field select:focus { outline: 3px solid var(--mustard); outline-offset: 0; border-color: var(--ink); }
+.field input:focus, .field textarea:focus, .field select:focus { outline: 3px solid var(--ink); outline-offset: 2px; border-color: var(--ink); }
 .field .hint { font-size: var(--step-small); color: var(--soft); margin-top: 6px; }
 fieldset.field { border: 0; margin: 0; padding: 0; }
 .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; background: var(--stone); }
