@@ -67,3 +67,31 @@
     });
   }
 })();
+
+// Purchase results filter (all rows stay visible without script)
+(function () {
+  var box = document.querySelector('.filter');
+  if (!box) return;
+  var rows = document.querySelectorAll('.results li');
+  var count = document.querySelector('.filter-count');
+  box.hidden = false;
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('.filter__btn');
+    if (!b) return;
+    var f = b.getAttribute('data-f'), n = 0;
+    box.querySelectorAll('.filter__btn').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    rows.forEach(function (r) { var show = f === 'all' || r.getAttribute('data-cat') === f; r.hidden = !show; if (show) n++; });
+    count.textContent = f === 'all' ? '' : n + '件を表示しています';
+  });
+})();
+
+// Brand ticker pause button (it also pauses on hover and keyboard focus)
+(function () {
+  var t = document.querySelector('.ticker'), b = t && t.querySelector('.ticker__pause');
+  if (!b) return;
+  b.addEventListener('click', function () {
+    var p = t.classList.toggle('is-paused');
+    b.setAttribute('aria-pressed', p ? 'true' : 'false');
+    b.textContent = p ? '再生' : '停止';
+  });
+})();

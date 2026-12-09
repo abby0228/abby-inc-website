@@ -1,0 +1,7 @@
+{
+  "_note": "Fill in a url to show the link on every page, then run: node scripts/build.mjs  (an empty url keeps it hidden)",
+  "b2b": { "label": "B2Bオンラインストア", "note": "業者様向けの在庫・ご購入はこちら", "url": "" },
+  "sites": [
+    { "label": "abby group", "url": "" }
+  ]
+}
