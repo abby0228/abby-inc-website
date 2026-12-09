@@ -655,3 +655,18 @@ html[lang="en"] .hero h1 { font-size: min(calc((100vw - 2 * var(--margin)) / 10.
 .notfound-links { list-style: none; margin: 0 0 var(--gap-section); padding: 0; display: grid; gap: 2px; max-width: 640px; }
 .notfound-links a { display: block; padding: 18px 20px; background: var(--stone); font-weight: 600; text-decoration: none; }
 .notfound-links a:hover { text-decoration: underline; }
+/* live showcase photos come straight from the store: keep the whole piece in view and lift the grey studio backdrop to white */
+.tile--live .tile__ph { background: var(--white); }
+.tile--live .tile__ph img { transform: scale(1.35); filter: brightness(1.08) contrast(1.04); }
+.tile--live:hover .tile__ph img { transform: scale(1.4); }
+/* two figures: items handled and brands */
+.figures__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.figures dd { font-size: clamp(2.5rem, 1.4rem + 3.6vw, 5rem); }
+@media (max-width: 480px) { .figures__list { grid-template-columns: 1fr; } .figures dd { font-size: clamp(2rem, 1.2rem + 4vw, 2.75rem); } }
+/* Instagram posts */
+.ig-grid { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; }
+.ig-grid[hidden] { display: none; }
+.ig-grid a { display: block; overflow: hidden; background: var(--stone); }
+.ig-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform .6s var(--ease-out); }
+.ig-grid a:hover img { transform: scale(1.04); }
+@media (max-width: 760px) { .ig-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

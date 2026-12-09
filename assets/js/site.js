@@ -125,3 +125,13 @@
   }, { threshold: 0.6 });
   nums.forEach(function (el) { el.style.minWidth = el.offsetWidth + 'px'; el.style.display = 'inline-block'; io.observe(el); });
 })();
+
+// live showcase tiles (only on pages that have them)
+if (document.querySelector('[data-showcase]')) {
+  var sc = document.createElement('script'); sc.src = '/assets/js/showcase.js'; sc.defer = true; document.head.appendChild(sc);
+}
+
+// Instagram posts (only where there is a grid for them)
+if (document.querySelector('[data-instagram]')) {
+  var ig = document.createElement('script'); ig.src = '/assets/js/instagram.js'; ig.defer = true; document.head.appendChild(ig);
+}

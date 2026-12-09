@@ -20,9 +20,24 @@ node scripts/build.mjs
   Japanese brand appears in the ledger, add it to `JP_BRANDS`.
 - The page text never names a date ("as of …"), so nothing else needs changing.
 
-## Showcase pieces ("在庫から" on the top page, "おすすめの在庫" on the reuse page)
+## Showcase pieces (live from the Shopify store)
 
-These are a fixed selection, not live stock. To change them:
+`assets/js/showcase.js` reads the store when a visitor opens the top page or the reuse page.
+
+- **Showcase tiles** (top page "在庫から", reuse page "おすすめの在庫"): products tagged
+  `website-showcase` that are still for sale, most valuable first. If fewer than 12 are tagged, the most
+  valuable jewellery for sale fills the rest. Sold pieces drop out by themselves. Prices are never shown.
+  To feature a piece, add the tag `website-showcase` to it in Shopify admin; remove the tag to take it off.
+- The site deliberately shows no stock quantities, only the pieces themselves.
+- Results are kept for 30 minutes per visitor, so the store is not asked on every page view.
+- **It needs a Storefront API token.** In Shopify admin: Settings → Apps and sales channels → Develop apps
+  (or the Headless channel) → create a Storefront access token with *read products* only. Put it in
+  `TOKEN` near the top of `assets/js/showcase.js`. This token is public by design and can only read
+  what the shop already shows. The products must also be available to that app/channel.
+- With no token, or if the store cannot be reached, the pages show the tiles written in
+  the HTML. To refresh the fixed tiles by hand, see the steps below.
+
+### Changing the fixed tiles (fallback)
 
 1. Pick pieces from the Shopify store that have a white studio photo (not the Drive intake photos, which show stock tags).
 2. Save each photo as an 800×800 WebP in `assets/img/products/`, named `brand-model-type.webp`
@@ -35,6 +50,13 @@ These are a fixed selection, not live stock. To change them:
 6. Record the photos in `_docs/image-sources.md`.
 
 Remove a piece once it has sold, or keep it and change the section note to say these are past examples.
+
+## Instagram posts (top page)
+
+The Instagram section always links to @_abby0228_. To show the latest 6 posts as well, connect the account
+to a feed service once: for example Behold (behold.so, free plan): sign in with the Instagram account,
+create a JSON feed, and put its URL in `FEED` at the top of `assets/js/instagram.js`. New posts then
+appear by themselves. Without a feed URL the post grid stays hidden.
 
 ## Search engines
 
