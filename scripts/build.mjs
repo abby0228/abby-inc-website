@@ -67,3 +67,20 @@ for (const file of pages(root)) {
   changed++;
 }
 console.log(`updated ${changed} page(s)`);
+
+// image sitemap: list every product photo and the cat under the page that shows it (rebuilt on each run)
+{
+  const smPath = path.join(root, 'sitemap.xml');
+  let sm = fs.readFileSync(smPath, 'utf8');
+  if (!sm.includes('xmlns:image=')) sm = sm.replace('<urlset ', '<urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" ');
+  sm = sm.replace(/\n    <image:image>.*?<\/image:image>/g, '');
+  // images go after <lastmod>, as the sitemap schema requires
+  sm = sm.replace(/<url><loc>https:\/\/abby-inc\.com(\/[^<]*)<\/loc>(?:<lastmod>[^<]*<\/lastmod>)?/g, (m, url) => {
+    const file = path.join(root, url.replace(/^\//, ''), 'index.html');
+    if (!fs.existsSync(file)) return m;
+    const html = fs.readFileSync(file, 'utf8');
+    const srcs = [...new Set([...html.matchAll(/<img[^>]*src="(\/assets\/img\/(?:products\/[^"]+|brand\/cat-large\.webp))"/g)].map(x => x[1]))];
+    return m + srcs.map(s => `\n    <image:image><image:loc>${SITE}${s}</image:loc></image:image>`).join('');
+  });
+  fs.writeFileSync(smPath, sm);
+}
