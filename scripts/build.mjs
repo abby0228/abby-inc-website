@@ -6,21 +6,25 @@ import path from 'node:path';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const read = n => fs.readFileSync(path.join(root, '_partials', n + '.html'), 'utf8').trim();
+const readLang = (n, en) => en && fs.existsSync(path.join(root, '_partials', n + '.en.html')) ? read(n + '.en') : read(n);
+const SITE = 'https://abby-inc.com';
 const links = JSON.parse(fs.readFileSync(path.join(root, '_partials', 'links.json'), 'utf8'));
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const related = [links.b2b, ...links.sites].filter(l => l && l.url);
-const relatedHtml = related.length
+const relatedHtml = en => related.length
   ? `<div>
-          <h2>関連サイト</h2>
+          <h2>${en ? 'Related sites' : '関連サイト'}</h2>
           <ul>
-${related.map(l => `            <li><a href="${esc(l.url)}" rel="noopener">${esc(l.label)}</a></li>`).join('\n')}
+${related.map(l => `            <li><a href="${esc(l.url)}" rel="noopener">${esc(en && l.label_en || l.label)}</a></li>`).join('\n')}
           </ul>
         </div>`
   : '';
-const b2bHtml = links.b2b && links.b2b.url
-  ? `<p class="b2b-link"><a class="btn btn--light" href="${esc(links.b2b.url)}" rel="noopener">${esc(links.b2b.label)}</a><span>${esc(links.b2b.note)}</span></p>`
+const b2bHtml = en => links.b2b && links.b2b.url
+  ? `<p class="b2b-link"><a class="btn btn--light" href="${esc(links.b2b.url)}" rel="noopener">${esc(en && links.b2b.label_en || links.b2b.label)}</a><span>${esc(en && links.b2b.note_en || links.b2b.note)}</span></p>`
   : '';
-const parts = { head: read('head'), header: read('header'), footer: read('footer').replace('<!-- @related -->', relatedHtml), b2b: b2bHtml };
+const partsFor = en => ({ head: read('head'), header: readLang('header', en), footer: readLang('footer', en).replace('<!-- @related -->', relatedHtml(en)), b2b: b2bHtml(en) });
+const parts = { ja: partsFor(false), en: partsFor(true) };
+const exists = url => fs.existsSync(path.join(root, url.replace(/^\//, ''), 'index.html'));
 
 function pages(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => {
@@ -36,12 +40,25 @@ for (const file of pages(root)) {
   if (!html.includes('<!-- @header -->')) continue;
   const has = name => html.includes(`<!-- @${name} -->`);
   const url = '/' + path.relative(root, file).replace(/\\/g, '/').replace(/index\.html$/, '');
-  const section = '/' + (url.split('/')[1] || '') + (url.split('/')[1] ? '/' : '');
-  for (const [name, body] of Object.entries(parts)) {
+  const en = url.startsWith('/en/');
+  const seg = url.split('/').filter(Boolean);
+  const section = en ? (seg[1] ? `/en/${seg[1]}/` : '/en/') : (seg[0] ? `/${seg[0]}/` : '/');
+  const jaUrl = en ? url.replace(/^\/en/, '') || '/' : url;
+  const enUrl = en ? url : '/en' + url;
+  const both = exists(jaUrl) && exists(enUrl);
+  const alt = en ? (exists(jaUrl) ? jaUrl : '/') : (exists(enUrl) ? enUrl : '/en/');
+  const hreflang = both ? `
+<link rel="alternate" hreflang="ja" href="${SITE}${jaUrl}">
+<link rel="alternate" hreflang="en" href="${SITE}${enUrl}">
+<link rel="alternate" hreflang="x-default" href="${SITE}${jaUrl}">` : '';
+  for (const [name, body0] of Object.entries(parts[en ? 'en' : 'ja'])) {
+    let body = body0;
+    if (name === 'head') body += hreflang;
+    if (name === 'header') body = body.replace(/\{\{alt\}\}/g, alt);
     if (!has(name)) continue;
     let out = body;
     if (name === 'header') {
-      out = out.replace(/<a href="([^"]+)">/g, (m, href) => href === section && href !== '/' ? `<a href="${href}" aria-current="page">` : m);
+      out = out.replace(/<a href="([^"]+)">/g, (m, href) => href === section && href !== '/' && href !== '/en/' ? `<a href="${href}" aria-current="page">` : m);
     }
     const re = new RegExp(`<!-- @${name} -->[\\s\\S]*?<!-- /@${name} -->`);
     html = html.replace(re, () => out ? `<!-- @${name} -->\n${out}\n<!-- /@${name} -->` : `<!-- @${name} --><!-- /@${name} -->`);

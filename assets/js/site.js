@@ -1,6 +1,7 @@
 // abby-inc.com — shared behaviour. Every page works without this file.
 (function () {
   var root = document.documentElement;
+  var EN = root.lang === 'en';
 
   // Hero entrance
   var ready = function () { root.classList.add('is-ready'); };
@@ -14,7 +15,7 @@
     toggle.addEventListener('click', function () {
       var open = nav.classList.toggle('is-open');
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      toggle.textContent = open ? '閉じる' : 'メニュー';
+      toggle.textContent = EN ? (open ? 'Close' : 'Menu') : (open ? '閉じる' : 'メニュー');
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && nav.classList.contains('is-open')) { toggle.click(); toggle.focus(); }
@@ -49,18 +50,18 @@
       var btn = form.querySelector('button[type="submit"]');
       btn.disabled = true;
       status.className = 'form-status';
-      status.textContent = '送信しています…';
+      status.textContent = EN ? 'Sending…' : '送信しています…';
       fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
         .then(function (r) {
           if (!r.ok) throw new Error(r.status);
           form.reset();
           status.className = 'form-status form-status--ok';
-          status.textContent = 'お問い合わせを受け付けました。内容を確認のうえ、担当者よりご連絡いたします。';
+          status.textContent = EN ? 'Thank you. We have received your message and will reply shortly.' : 'お問い合わせを受け付けました。内容を確認のうえ、担当者よりご連絡いたします。';
           status.focus();
         })
         .catch(function () {
           status.className = 'form-status form-status--err';
-          status.textContent = '送信できませんでした。お手数ですが、お電話（03-6416-3142）またはメール（info@abby-inc.com）でご連絡ください。';
+          status.textContent = EN ? 'Your message could not be sent. Please call +81 3-6416-3142 or email info@abby-inc.com.' : '送信できませんでした。お手数ですが、お電話（03-6416-3142）またはメール（info@abby-inc.com）でご連絡ください。';
           status.focus();
         })
         .finally(function () { btn.disabled = false; });
@@ -81,7 +82,7 @@
     var f = b.getAttribute('data-f'), n = 0;
     box.querySelectorAll('.filter__btn').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
     rows.forEach(function (r) { var show = f === 'all' || r.getAttribute('data-cat') === f; r.hidden = !show; if (show) n++; });
-    count.textContent = f === 'all' ? '' : n + '件を表示しています';
+    count.textContent = f === 'all' ? '' : (document.documentElement.lang === 'en' ? 'Showing ' + n + ' items' : n + '件を表示しています');
   });
 })();
 
@@ -92,6 +93,7 @@
   b.addEventListener('click', function () {
     var p = t.classList.toggle('is-paused');
     b.setAttribute('aria-pressed', p ? 'true' : 'false');
-    b.textContent = p ? '再生' : '停止';
+    var en = document.documentElement.lang === 'en';
+    b.textContent = p ? (en ? 'Play' : '再生') : (en ? 'Pause' : '停止');
   });
 })();
