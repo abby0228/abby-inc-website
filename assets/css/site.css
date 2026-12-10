@@ -894,3 +894,4 @@ body:has(main > .band:last-child) .site-footer { margin-top: 0; }
 .kaitori .trust { margin-bottom: clamp(28px, 3vw, 40px); }
 @media (max-width: 1023px) { .trust { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .trust { grid-template-columns: 1fr; } }
+.trust li { color: var(--navy); } .trust strong { color: var(--navy); } .trust span { color: var(--soft); }
