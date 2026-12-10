@@ -143,12 +143,29 @@
     grid.setAttribute('data-showcase-live', 'true');
   }
 
+  // each piece leads to the enquiry form with its name filled in
+  function addLinks(grid) {
+    Array.prototype.forEach.call(grid.querySelectorAll('figure.tile'), function (t) {
+      var cap = t.querySelector('figcaption');
+      if (!cap || cap.querySelector('.tile__ask')) return;
+      var part = function (c) { var e = cap.querySelector(c); return e ? e.textContent.trim() : ''; };
+      var item = (part('.tile__brand') + ' ' + part('.tile__name')).trim();
+      var a = document.createElement('a');
+      a.className = 'tile__ask';
+      a.href = (EN ? '/en' : '') + '/contact/?type=wholesale&item=' + encodeURIComponent(item);
+      a.textContent = EN ? 'Enquire' : '問い合わせる';
+      a.setAttribute('aria-label', EN ? 'Enquire about ' + item : item + 'について問い合わせる');
+      cap.appendChild(a);
+    });
+  }
+
   function run() {
     var grids = document.querySelectorAll('[data-showcase]');
+    Array.prototype.forEach.call(grids, addLinks);
     if (!TOKEN || !grids.length || !window.fetch) return Promise.resolve();
     return Promise.all(Array.prototype.map.call(grids, function (grid) {
       var load = grid.getAttribute('data-showcase') === 'new' ? loadNew : loadFeatured;
-      return load().then(function (list) { fill(grid, list); })
+      return load().then(function (list) { fill(grid, list); addLinks(grid); })
         .catch(function () { /* store unreachable: keep the static tiles */ });
     }));
   }

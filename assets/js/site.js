@@ -76,6 +76,9 @@
       var pick = form.querySelector('input[name="inquiry_type"][data-key="' + type + '"]');
       if (pick) pick.checked = true;
     }
+    // coming from a stock photo: start the message with the item
+    var item = (new URLSearchParams(location.search).get('item') || '').slice(0, 120);
+    if (item && !form.elements.message.value) form.elements.message.value = (EN ? 'Item: ' : 'お問い合わせ商品：') + item + '\n\n';
     var status = document.getElementById('form-status');
     form.addEventListener('submit', function (e) {
       if (!window.fetch || !window.FormData) return; // normal POST fallback
@@ -137,35 +140,9 @@
   });
 })();
 
-// Count-up for figures: the real number is already in the HTML; this only animates it once, when it scrolls into view
-(function () {
-  var nums = document.querySelectorAll('[data-count]');
-  if (!nums.length || !('IntersectionObserver' in window)) return;
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var fmt = function (n) { return Math.round(n).toLocaleString('en-US'); };
-  var run = function (el) {
-    var end = +el.getAttribute('data-count'), t0 = null, dur = 1400;
-    var step = function (t) {
-      if (t0 === null) t0 = t;
-      var p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 4); // ease-out quart
-      el.textContent = fmt(end * e);
-      if (p < 1) requestAnimationFrame(step); else el.textContent = fmt(end);
-    };
-    requestAnimationFrame(step);
-  };
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) {
-      if (!en.isIntersecting) return;
-      io.unobserve(en.target);
-      run(en.target);
-    });
-  }, { threshold: 0.6 });
-  nums.forEach(function (el) { el.style.minWidth = el.offsetWidth + 'px'; el.style.display = 'inline-block'; io.observe(el); });
-})();
-
 // live showcase tiles (only on pages that have them)
 if (document.querySelector('[data-showcase]')) {
-  var sc = document.createElement('script'); sc.src = '/assets/js/showcase.js'; sc.defer = true; document.head.appendChild(sc);
+  var sc = document.createElement('script'); sc.src = '/assets/js/showcase.js?v=st6'; sc.defer = true; document.head.appendChild(sc);
 }
 
 // Instagram posts (only where there is a grid for them)

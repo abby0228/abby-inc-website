@@ -36,7 +36,6 @@ const values = {
   brands: String(brands.size),
   'jewellery-share': String(Math.round(jewellery / items * 100)),
 };
-const counts = { items, brands: brands.size };
 
 function files(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => {
@@ -53,7 +52,6 @@ for (const f of targets) {
   // only a number directly after the tag is replaced, so translation pairs that end at the tag stay intact
   let s = before.replace(/(<[^>]*data-figure="([a-z-]+)"[^>]*>)\d[\d,]*/g, (m, tag, key) => {
     if (!(key in values)) return m;
-    if (key in counts) tag = tag.replace(/data-count="\d+"/, `data-count="${counts[key]}"`);
     return tag + values[key];
   });
   if (s !== before) { fs.writeFileSync(f, s); changed++; }
