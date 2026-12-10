@@ -140,3 +140,13 @@ if (document.querySelector('[data-showcase]')) {
 if (document.querySelector('[data-instagram]')) {
   var ig = document.createElement('script'); ig.src = '/assets/js/instagram.js'; ig.defer = true; document.head.appendChild(ig);
 }
+
+// Header: add depth once the page has scrolled beneath it
+(function () {
+  var header = document.querySelector('.site-header');
+  if (!header) return;
+  var ticking = false;
+  function update() { header.classList.toggle('is-stuck', window.scrollY > 40); ticking = false; }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+})();

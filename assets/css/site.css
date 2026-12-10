@@ -875,3 +875,11 @@ body:has(main > .band:last-child) .site-footer { margin-top: 0; }
   .ft-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ft-bottom { flex-direction: column; align-items: flex-start; }
 }
+
+/* ===== header: its own white surface, edged, with depth once the page scrolls under it ===== */
+.site-header { background: #fff; border-bottom: 1px solid #e3e1da; transition: box-shadow .2s ease; }
+.site-header.is-stuck { box-shadow: 0 6px 20px -12px rgba(15, 23, 42, .35); } /* taste-skill-ignore: sticky bar over content */
+@media (max-width: 860px) {
+  .js .nav { background: #fff; border-bottom: 1px solid #e3e1da; box-shadow: 0 16px 24px -16px rgba(15, 23, 42, .3); } /* taste-skill-ignore: open menu overlay */
+}
+@media (prefers-reduced-motion: reduce) { .site-header { transition: none; } }
