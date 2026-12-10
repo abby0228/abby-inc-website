@@ -41,7 +41,7 @@
 <a class="visually-hidden" href="#main">本文へ移動</a>
 <div class="topbar">
   <div class="wrap topbar__in">
-    <span class="topbar__item topbar__hours"><span class="topbar__label">営業時間</span><span class="num">9:00–20:00</span>（年中無休）</span>
+    <span class="topbar__item topbar__hours"><span class="topbar__label">営業時間</span><span class="num">9:00–20:00</span></span>
     <a class="topbar__item" href="tel:0364163142"><span class="topbar__label">TEL</span><span class="num">03-6416-3142</span></a>
     <a class="topbar__item" href="mailto:info@abby-inc.com"><span class="topbar__label">MAIL</span>info@abby-inc.com</a>
   </div>
@@ -62,7 +62,7 @@
       <div class="nav__contact">
         <a class="num" href="tel:0364163142">03-6416-3142</a>
         <a href="mailto:info@abby-inc.com">info@abby-inc.com</a>
-        <span>9:00–20:00（年中無休）</span>
+        <span>9:00–20:00</span>
       </div>
     </nav>
   </div>
@@ -111,10 +111,6 @@
               <tr>
                   <th>営業時間</th>
                   <td>9:00 - 20:00</td>
-              </tr>
-              <tr>
-                  <th>定休日</th>
-                  <td>年中無休</td>
               </tr>
               <tr>
                   <th>古物商許可証</th>
@@ -252,30 +248,21 @@
 <!-- @footer -->
 <footer class="site-footer">
   <div class="wrap">
-    <div class="footer__call">
-      <div>
-        <p>お電話でのお問い合わせ（9:00–20:00・年中無休）</p>
-        <a class="footer__tel num" href="tel:0364163142">03-6416-3142</a>
-      </div>
-      <div class="footer__actions">
-        <a class="btn btn--mustard" href="/contact/">お問い合わせフォーム</a>
-        <a class="btn btn--ghost" href="https://lin.ee/yBD59DW" rel="noopener">LINEで相談する</a>
-      </div>
-    </div>
-    <div class="footer__top">
-      <div>
-        <div class="footer__brand">
+    <div class="footer__main">
+      <div class="footer__lead">
+        <a class="footer__brand" href="/">
           <span class="brand__mark"><img src="/assets/img/brand/cat-mark.webp" alt="" width="40" height="40" loading="lazy"></span>
           <span class="brand__word">abby</span>
-        </div>
-        <div class="footer__notes">
-          <p>株式会社abby<br>ジュエリーの買取・卸販売と、営業支援</p>
-          <address>〒150-0034 東京都渋谷区代官山町11-12<br>Cozy Place代官山 5階</address>
-          <p>TEL <a href="tel:0364163142" class="num">03-6416-3142</a>　FAX <span class="num">03-6416-3143</span><br>MAIL <a href="mailto:info@abby-inc.com">info@abby-inc.com</a></p>
-          <p>営業時間 9:00–20:00（年中無休）<br>古物商許可 東京都公安委員会 第303312617887号</p>
+        </a>
+        <p class="footer__tagline">ジュエリーの買取・卸販売と、営業支援</p>
+        <p class="footer__label">お電話（9:00–20:00）</p>
+        <a class="footer__tel num" href="tel:0364163142">03-6416-3142</a>
+        <div class="footer__actions">
+          <a class="btn btn--mustard" href="/contact/">お問い合わせフォーム</a>
+          <a class="btn btn--ghost" href="https://lin.ee/yBD59DW" rel="noopener">LINEで相談する</a>
         </div>
       </div>
-      <div class="footer__nav">
+      <nav class="footer__nav" aria-label="サイトの案内">
         <div>
           <h2>事業</h2>
           <ul>
@@ -301,12 +288,17 @@
             <li><a href="https://www.instagram.com/abby_auction" rel="noopener">Instagram（abbyAuction）</a></li>
           </ul>
         </div>
-      </div>
+      </nav>
     </div>
+    <dl class="footer__facts">
+      <div><dt>株式会社abby</dt><dd>〒150-0034 東京都渋谷区代官山町11-12 Cozy Place代官山 5階</dd></div>
+      <div><dt>TEL / FAX</dt><dd><a href="tel:0364163142" class="num">03-6416-3142</a> / <span class="num">03-6416-3143</span></dd></div>
+      <div><dt>MAIL</dt><dd><a href="mailto:info@abby-inc.com">info@abby-inc.com</a></dd></div>
+      <div><dt>古物商許可</dt><dd>東京都公安委員会 第303312617887号</dd></div>
+    </dl>
     <div class="footer__meta">
       <span>© 2026 abby Inc.</span>
-      <a href="mailto:info@abby-inc.com">info@abby-inc.com</a>
-      <span>Tokyo, Daikanyama</span>
+      <span lang="en">Tokyo, Daikanyama</span>
     </div>
   </div>
 </footer>

@@ -105,18 +105,6 @@
   });
 })();
 
-// Brand ticker pause button (it also pauses on hover and keyboard focus)
-(function () {
-  var t = document.querySelector('.ticker'), b = t && t.querySelector('.ticker__pause');
-  if (!b) return;
-  b.addEventListener('click', function () {
-    var p = t.classList.toggle('is-paused');
-    b.setAttribute('aria-pressed', p ? 'true' : 'false');
-    var en = document.documentElement.lang === 'en';
-    b.textContent = p ? (en ? 'Play' : '再生') : (en ? 'Pause' : '停止');
-  });
-})();
-
 // Count-up for figures: the real number is already in the HTML; this only animates it once, when it scrolls into view
 (function () {
   var nums = document.querySelectorAll('[data-count]');
