@@ -983,3 +983,7 @@ body:has(main > .band:last-child) .site-footer { margin-top: 0; }
 .figures + .band { margin-top: clamp(56px, 7vw, 104px); }
 .prep__line .btn { white-space: nowrap; padding-inline: 20px; }
 .kaitori h2 { font-feature-settings: "palt", "lnum"; }
+
+.nw { white-space: nowrap; }
+.svc-more { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; margin-top: 28px; }
+.svc-more p { margin: 0; line-break: strict; word-break: auto-phrase; }
