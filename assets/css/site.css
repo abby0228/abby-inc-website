@@ -896,3 +896,68 @@ body:has(main > .band:last-child) .site-footer { margin-top: 0; }
 @media (max-width: 1023px) { .trust { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .trust { grid-template-columns: 1fr; } }
 .trust li { color: var(--navy); } .trust strong { color: var(--navy); } .trust span { color: var(--soft); }
+
+/* ---------- selling step by step ---------- */
+.kaitori:has(+ .flow) { margin-bottom: 0; }
+.flow { background: var(--white); padding-block: clamp(64px, 8vw, 120px); margin-bottom: clamp(64px, 7vw, 112px); }
+.steps { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px clamp(20px, 3vw, 44px); }
+.steps li { counter-increment: step; }
+.steps li::before { content: counter(step); display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 18px; background: var(--mustard); color: var(--mustard-ink); font: 400 1.5rem/1 "Young Serif", serif; font-feature-settings: "lnum"; }
+.steps h3 { font-size: 1.375rem; margin-bottom: 8px; }
+.steps p { margin: 0; line-height: 1.75; }
+.prep { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: clamp(40px, 5vw, 72px); }
+.prep > div { padding: clamp(24px, 3.4vw, 48px); }
+.prep h3 { font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem); margin-bottom: 16px; }
+.prep__bring { background: var(--stone); }
+.prep__bring dl { margin: 0; display: grid; gap: 18px; }
+.prep__bring dt { font-weight: 600; }
+.prep__bring dd { margin: 2px 0 0; line-height: 1.75; }
+.prep__line { background: var(--mustard); color: var(--mustard-ink); display: grid; grid-template-columns: minmax(0, 1fr) clamp(96px, 11vw, 150px); gap: 20px; align-items: center; }
+.prep__line p { margin: 0; }
+.prep__line ul { margin: 14px 0 24px; padding-left: 1.2em; line-height: 1.9; font-weight: 500; }
+.prep__line .prep__note { margin-top: 16px; font-size: var(--step-small); line-height: 1.7; }
+@media (max-width: 960px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .prep { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .steps { grid-template-columns: 1fr; gap: 24px; }
+  .steps li { display: grid; grid-template-columns: 48px 1fr; column-gap: 16px; }
+  .steps li::before { grid-row: span 2; margin: 0; }
+  .steps h3 { margin-bottom: 4px; }
+  .prep__line { grid-template-columns: minmax(0, 1fr) 84px; align-items: start; }
+}
+
+/* ---------- top page: what sets abby apart ---------- */
+.why { margin-top: clamp(72px, 9vw, 140px); }
+.why + .doors { margin-top: clamp(72px, 9vw, 140px); }
+.reasons--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.why__more { margin: 20px 0 0; }
+@media (max-width: 640px) { .reasons--two { grid-template-columns: 1fr; } }
+
+/* ---------- phone contact bar ---------- */
+.callbar { display: none; }
+@media (max-width: 760px) {
+  .js .callbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 15;
+    display: grid; grid-template-columns: 1fr 1fr 1.8fr; gap: 8px;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+    background: #fff; box-shadow: 0 -6px 20px -12px rgba(15, 23, 42, .35); /* taste-skill-ignore: fixed bar over content */
+    transform: translateY(110%); visibility: hidden;
+    transition: transform .22s cubic-bezier(.23, 1, .32, 1), visibility 0s .22s;
+  }
+  .js .callbar.is-on { transform: none; visibility: visible; transition: transform .22s cubic-bezier(.23, 1, .32, 1), visibility 0s; }
+  .js.menu-open .callbar { visibility: hidden; }
+  .callbar a {
+    display: grid; place-items: center; min-height: 48px; padding: 0 6px;
+    background: var(--navy); color: var(--navy-ink); font-weight: 600; font-size: 0.9375rem; line-height: 1.3;
+    text-align: center; text-decoration: none; white-space: nowrap;
+    touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none;
+  }
+  .callbar a:active { opacity: .8; }
+  .callbar .callbar__cta { background: var(--mustard); color: var(--mustard-ink); }
+  html:has(.callbar.is-on) { scroll-padding-bottom: 80px; }
+}
+@media (prefers-reduced-motion: reduce) { .js .callbar, .js .callbar.is-on { transition: none; } }
+@media print { .callbar { display: none !important; } }
+
+/* short texts: break at phrases, no stray last character; level numerals in Japanese headings */
+.steps p, .prep dd, .prep p, .prep li, .why .reasons p { line-break: strict; word-break: auto-phrase; text-wrap: pretty; }
+.why h3 { font-feature-settings: "palt", "lnum"; }

@@ -24,9 +24,23 @@
     });
   }
 
+  // Phone contact bar: appears after the first screen, steps aside for the footer (which has the same buttons)
+  var bar = document.querySelector('.callbar'), foot = document.querySelector('.ft-contact');
+  if (bar && foot && !document.getElementById('contact-form')) {
+    var barTick = false;
+    var placeBar = function () {
+      barTick = false;
+      bar.classList.toggle('is-on', window.scrollY > 480 && foot.getBoundingClientRect().top > window.innerHeight);
+    };
+    var askBar = function () { if (!barTick) { barTick = true; requestAnimationFrame(placeBar); } };
+    window.addEventListener('scroll', askBar, { passive: true });
+    window.addEventListener('resize', askBar);
+    placeBar();
+  }
+
   // Section entrances
   // grids whose items enter one after another (tiles, Instagram posts, selling methods)
-  document.querySelectorAll('.mosaic, .ig-grid, .methods').forEach(function (el) { el.setAttribute('data-stagger', ''); });
+  document.querySelectorAll('.mosaic, .ig-grid, .methods, .steps').forEach(function (el) { el.setAttribute('data-stagger', ''); });
   var items = document.querySelectorAll('[data-reveal], [data-stagger]');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
