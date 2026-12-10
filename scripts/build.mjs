@@ -61,8 +61,10 @@ for (const file of pages(root)) {
     if (name === 'header') {
       out = out.replace(/<a href="([^"]+)">/g, (m, href) => href === section && href !== '/' && href !== '/en/' ? `<a href="${href}" aria-current="page">` : m);
     }
-    // phone contact bar: sales support pages lead to the sales enquiry, every other page to the selling enquiry
-    if (name === 'footer') out = out.replace('<!-- cta -->', jaUrl.startsWith('/sales-support/')
+    // phone contact bar: sales support and wholesale pages lead to their own enquiry, every other page to the selling enquiry
+    if (name === 'footer') out = out.replace('<!-- cta -->', jaUrl.startsWith('/wholesale/')
+      ? `<a class="callbar__cta" href="${en ? '/en' : ''}/contact/?type=wholesale">${en ? 'Wholesale enquiry' : '卸販売のご相談'}</a>`
+      : jaUrl.startsWith('/sales-support/')
       ? `<a class="callbar__cta" href="${en ? '/en' : ''}/contact/?type=sales">${en ? 'Sales enquiry' : '営業支援のご相談'}</a>`
       : `<a class="callbar__cta" href="${en ? '/en' : ''}/contact/?type=kaitori">${en ? 'Sell to us' : '買取のご相談'}</a>`);
     const re = new RegExp(`<!-- @${name} -->[\\s\\S]*?<!-- /@${name} -->`);

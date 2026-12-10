@@ -16,22 +16,37 @@
     <image:image><image:loc>https://abby-inc.com/assets/img/products/rolex-daytona-116500ln.webp</image:loc></image:image>
     <image:image><image:loc>https://abby-inc.com/assets/img/products/audemars-piguet-royal-oak-15550or.webp</image:loc></image:image>
     <image:image><image:loc>https://abby-inc.com/assets/img/products/hermes-birkin-25.webp</image:loc></image:image>
-    <image:image><image:loc>https://abby-inc.com/assets/img/products/chanel-matelasse-30.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/chanel-matelasse-30.webp</image:loc></image:image>
     <xhtml:link rel="alternate" hreflang="ja" href="https://abby-inc.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://abby-inc.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://abby-inc.com/"/>
   </url>
-  <url><loc>https://abby-inc.com/reuse/</loc><lastmod>2026-12-10</lastmod>
+  <url><loc>https://abby-inc.com/reuse/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://abby-inc.com/reuse/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://abby-inc.com/en/reuse/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://abby-inc.com/reuse/"/>
+  </url>
+  <url><loc>https://abby-inc.com/kaitori/</loc><lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/van-cleef-frivole-ring.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/cartier-love-bracelet-diamond.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/van-cleef-sonate-solitaire-ring.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/rolex-daytona-116500ln.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/hermes-birkin-25.webp</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://abby-inc.com/kaitori/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://abby-inc.com/en/kaitori/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://abby-inc.com/kaitori/"/>
+  </url>
+  <url><loc>https://abby-inc.com/wholesale/</loc><lastmod>2026-12-10</lastmod>
     <image:image><image:loc>https://abby-inc.com/assets/img/products/cartier-elephant-brooch.webp</image:loc></image:image>
     <image:image><image:loc>https://abby-inc.com/assets/img/products/van-cleef-sonate-solitaire-ring.webp</image:loc></image:image>
     <image:image><image:loc>https://abby-inc.com/assets/img/products/harry-winston-lily-cluster-bracelet.webp</image:loc></image:image>
     <image:image><image:loc>https://abby-inc.com/assets/img/products/bvlgari-bird-brooch-diamond.webp</image:loc></image:image>
     <image:image><image:loc>https://abby-inc.com/assets/img/products/van-cleef-alhambra-bracelet.webp</image:loc></image:image>
     <image:image><image:loc>https://abby-inc.com/assets/img/products/tiffany-curb-link-bracelet.webp</image:loc></image:image>
-    <image:image><image:loc>https://abby-inc.com/assets/img/products/chanel-coco-crush-ring.webp</image:loc></image:image>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://abby-inc.com/reuse/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://abby-inc.com/en/reuse/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://abby-inc.com/reuse/"/>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/chanel-coco-crush-ring.webp</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://abby-inc.com/wholesale/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://abby-inc.com/en/wholesale/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://abby-inc.com/wholesale/"/>
   </url>
   <url><loc>https://abby-inc.com/sales-support/</loc><lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://abby-inc.com/sales-support/"/>
@@ -75,22 +90,37 @@
     <image:image><image:loc>https://abby-inc.com/assets/img/products/rolex-daytona-116500ln.webp</image:loc></image:image>
     <image:image><image:loc>https://abby-inc.com/assets/img/products/audemars-piguet-royal-oak-15550or.webp</image:loc></image:image>
     <image:image><image:loc>https://abby-inc.com/assets/img/products/hermes-birkin-25.webp</image:loc></image:image>
-    <image:image><image:loc>https://abby-inc.com/assets/img/products/chanel-matelasse-30.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/chanel-matelasse-30.webp</image:loc></image:image>
     <xhtml:link rel="alternate" hreflang="ja" href="https://abby-inc.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://abby-inc.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://abby-inc.com/"/>
   </url>
-  <url><loc>https://abby-inc.com/en/reuse/</loc><lastmod>2026-12-10</lastmod>
+  <url><loc>https://abby-inc.com/en/reuse/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://abby-inc.com/reuse/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://abby-inc.com/en/reuse/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://abby-inc.com/reuse/"/>
+  </url>
+  <url><loc>https://abby-inc.com/en/kaitori/</loc><lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/van-cleef-frivole-ring.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/cartier-love-bracelet-diamond.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/van-cleef-sonate-solitaire-ring.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/rolex-daytona-116500ln.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/hermes-birkin-25.webp</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://abby-inc.com/kaitori/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://abby-inc.com/en/kaitori/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://abby-inc.com/kaitori/"/>
+  </url>
+  <url><loc>https://abby-inc.com/en/wholesale/</loc><lastmod>2026-12-10</lastmod>
     <image:image><image:loc>https://abby-inc.com/assets/img/products/cartier-elephant-brooch.webp</image:loc></image:image>
     <image:image><image:loc>https://abby-inc.com/assets/img/products/van-cleef-sonate-solitaire-ring.webp</image:loc></image:image>
     <image:image><image:loc>https://abby-inc.com/assets/img/products/harry-winston-lily-cluster-bracelet.webp</image:loc></image:image>
     <image:image><image:loc>https://abby-inc.com/assets/img/products/bvlgari-bird-brooch-diamond.webp</image:loc></image:image>
     <image:image><image:loc>https://abby-inc.com/assets/img/products/van-cleef-alhambra-bracelet.webp</image:loc></image:image>
     <image:image><image:loc>https://abby-inc.com/assets/img/products/tiffany-curb-link-bracelet.webp</image:loc></image:image>
-    <image:image><image:loc>https://abby-inc.com/assets/img/products/chanel-coco-crush-ring.webp</image:loc></image:image>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://abby-inc.com/reuse/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://abby-inc.com/en/reuse/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://abby-inc.com/reuse/"/>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/chanel-coco-crush-ring.webp</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://abby-inc.com/wholesale/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://abby-inc.com/en/wholesale/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://abby-inc.com/wholesale/"/>
   </url>
   <url><loc>https://abby-inc.com/en/sales-support/</loc><lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://abby-inc.com/sales-support/"/>

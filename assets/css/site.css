@@ -961,3 +961,25 @@ body:has(main > .band:last-child) .site-footer { margin-top: 0; }
 /* short texts: break at phrases, no stray last character; level numerals in Japanese headings */
 .steps p, .prep dd, .prep p, .prep li, .why .reasons p { line-break: strict; word-break: auto-phrase; text-wrap: pretty; }
 .why h3 { font-feature-settings: "palt", "lnum"; }
+
+/* ---------- selling and wholesale pages ---------- */
+.co-band .actions-row { margin: 24px 0 0; }
+.co-band--sell { background: var(--mustard); color: var(--mustard-ink); }
+.co-band--sell .co-band__place { color: var(--mustard-ink); }
+.co-band--sell :focus-visible { outline-color: var(--ink); }
+.prep__list { margin: 0 0 24px; padding-left: 1.2em; line-height: 1.9; font-weight: 500; }
+.prep__line .btn { margin-top: 20px; }
+.prep__line ul + .btn { margin-top: 0; }
+.biz--doors h2 { font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem); margin-bottom: 12px; }
+.biz--doors > div { display: flex; flex-direction: column; }
+.biz--doors > div { padding: clamp(28px, 4vw, 64px); }
+.biz--doors .link-arrow { margin-top: auto; }
+.door__links { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: auto 0 0; }
+.door__links .link-arrow { margin: 0; }
+.results-more { margin: 24px 0 0; }
+.results-more[hidden] { display: none; }
+.results li:focus { outline: none; }
+.doors + .figures { margin-top: clamp(56px, 7vw, 104px); }
+.figures + .band { margin-top: clamp(56px, 7vw, 104px); }
+.prep__line .btn { white-space: nowrap; padding-inline: 20px; }
+.kaitori h2 { font-feature-settings: "palt", "lnum"; }

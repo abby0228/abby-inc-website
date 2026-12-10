@@ -108,14 +108,32 @@
   if (!box) return;
   var rows = document.querySelectorAll('.results li');
   var count = document.querySelector('.filter-count');
+  var EN = document.documentElement.lang === 'en', LIMIT = 12, current = 'all', open = false;
   box.hidden = false;
+  var more = document.createElement('p');
+  more.className = 'results-more';
+  more.innerHTML = '<button type="button" class="btn"></button>';
+  rows[0].parentNode.after(more);
+  var show = function () {
+    var n = 0;
+    rows.forEach(function (r) { var hit = current === 'all' || r.getAttribute('data-cat') === current; if (hit) n++; r.hidden = !hit || (!open && n > LIMIT); });
+    more.hidden = open || n <= LIMIT;
+    more.firstChild.textContent = EN ? 'Show all ' + n : 'すべて見る（' + n + '件）';
+    return n;
+  };
+  more.firstChild.addEventListener('click', function () {
+    var first = [].filter.call(rows, function (r) { return r.hidden && (current === 'all' || r.getAttribute('data-cat') === current); })[0];
+    open = true; show();
+    if (first) { first.tabIndex = -1; first.focus({ preventScroll: true }); }
+  });
+  show();
   box.addEventListener('click', function (e) {
     var b = e.target.closest('.filter__btn');
     if (!b) return;
-    var f = b.getAttribute('data-f'), n = 0;
+    current = b.getAttribute('data-f'); open = false;
     box.querySelectorAll('.filter__btn').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-    rows.forEach(function (r) { var show = f === 'all' || r.getAttribute('data-cat') === f; r.hidden = !show; if (show) n++; });
-    count.textContent = f === 'all' ? '' : (document.documentElement.lang === 'en' ? 'Showing ' + n + ' items' : n + '件を表示しています');
+    var n = show();
+    count.textContent = current === 'all' ? '' : (EN ? n + (n === 1 ? ' item' : ' items') : n + '件');
   });
 })();
 

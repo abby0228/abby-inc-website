@@ -22,9 +22,9 @@ node scripts/build.mjs
 
 ## Showcase pieces (live from the Shopify store)
 
-`assets/js/showcase.js` reads the store when a visitor opens the top page or the reuse page.
+`assets/js/showcase.js` reads the store when a visitor opens the top page or the wholesale page.
 
-- **Showcase tiles** (top page "在庫から", reuse page "おすすめの在庫"): products tagged
+- **Showcase tiles** (top page "在庫から", wholesale page "ただいまの在庫"): products tagged
   `website-showcase` that are still for sale, most valuable first. If fewer than 12 are tagged, the most
   valuable jewellery for sale fills the rest. Sold pieces drop out by themselves. Prices are never shown.
   To feature a piece, add the tag `website-showcase` to it in Shopify admin; remove the tag to take it off.
@@ -45,10 +45,10 @@ node scripts/build.mjs
 1. Pick pieces from the Shopify store that have a white studio photo (not the Drive intake photos, which show stock tags).
 2. Save each photo as an 800×800 WebP in `assets/img/products/`, named `brand-model-type.webp`
    (for example `cartier-love-bracelet-diamond.webp`): the name helps image search.
-3. Edit the `<figure class="tile">` entries in `index.html` and `reuse/index.html`: brand, name, spec line
+3. Edit the `<figure class="tile">` entries in `index.html` and `wholesale/index.html`: brand, name, spec line
    and an `alt` that says brand + model + type in Japanese.
 4. Add the English name, spec and alt to `tool/en/common.mjs`, then run `node tool/translate.mjs home`
-   and `node tool/translate.mjs reuse` from the parent folder.
+   and `node tool/translate.mjs wholesale` from the parent folder.
 5. Run `node scripts/build.mjs`. It also refreshes the image list in `sitemap.xml`.
 6. Record the photos in `_docs/image-sources.md`.
 
