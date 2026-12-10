@@ -142,7 +142,7 @@
 
 // live showcase tiles (only on pages that have them)
 if (document.querySelector('[data-showcase]')) {
-  var sc = document.createElement('script'); sc.src = '/assets/js/showcase.js?v=st6'; sc.defer = true; document.head.appendChild(sc);
+  var sc = document.createElement('script'); sc.src = '/assets/js/showcase.js?v=st7'; sc.defer = true; document.head.appendChild(sc);
 }
 
 // Instagram posts (only where there is a grid for them)

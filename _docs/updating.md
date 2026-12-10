@@ -73,3 +73,10 @@ account name and follow link still show.
 - `sitemap.xml` lists every page with its other-language version and the photos on it.
 - Old URLs from the previous site (`/reuse/inquiry.html` and so on) are small pages that send visitors
   to the new page and tell search engines not to index them. `404.html` handles everything else.
+
+## Fonts
+
+The fonts are saved in `assets/fonts/` and hold only the characters the site uses, which keeps pages fast.
+When new text uses a character they do not have, `node scripts/build.mjs` prints a `FONTS:` line. Then run
+`node scripts/fonts.mjs` (needs internet), raise the `?v=` number on `site.css`, and build again.
+Until then that one character shows in the phone's or computer's own font.

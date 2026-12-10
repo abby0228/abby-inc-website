@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { missing } from './fonts.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const read = n => fs.readFileSync(path.join(root, '_partials', n + '.html'), 'utf8').trim();
@@ -103,3 +104,7 @@ console.log(`updated ${changed} page(s)`);
   });
   fs.writeFileSync(smPath, sm);
 }
+
+// characters the small fonts in assets/fonts/ do not have yet
+const gap = missing();
+if (gap.text || gap.display) console.log('FONTS: run "node scripts/fonts.mjs" to add', gap.text, gap.display);

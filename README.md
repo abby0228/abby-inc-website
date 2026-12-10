@@ -69,7 +69,7 @@
 - **HTML5**: セマンティックマークアップ
 - **CSS3**: Flexbox、Grid、カスタムプロパティ
 - **JavaScript (Vanilla)**: タイピングアニメーション、フォーム制御
-- **Google Fonts**: Montserrat、Inter、Noto Sans JP
+- **フォント**: Young Serif、Shippori Mincho B1、Noto Sans JP（`assets/fonts/` に保存。使う文字だけを入れた軽量版。`node scripts/fonts.mjs` で作り直し）
 - **Font Awesome 6**: アイコンライブラリ
 - **Formspree**: お問い合わせフォーム送信
 
