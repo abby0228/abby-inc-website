@@ -3,6 +3,7 @@
 // and marks the current menu item with aria-current. Run after editing a partial:  node scripts/build.mjs
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const read = n => fs.readFileSync(path.join(root, '_partials', n + '.html'), 'utf8').trim();
@@ -75,9 +76,21 @@ console.log(`updated ${changed} page(s)`);
   if (!sm.includes('xmlns:image=')) sm = sm.replace('<urlset ', '<urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" ');
   sm = sm.replace(/\n    <image:image>.*?<\/image:image>/g, '');
   // images go after <lastmod>, as the sitemap schema requires
+  // lastmod: the day the page, the shared CSS or the partials last changed in git; today if there are unsaved changes
+  const today = new Date().toISOString().slice(0, 10);
+  const changedOn = rel => {
+    try {
+      if (execFileSync('git', ['status', '--porcelain', '--', rel], { cwd: root }).toString().trim()) return today;
+      return execFileSync('git', ['log', '-1', '--format=%cs', '--', rel], { cwd: root }).toString().trim() || today;
+    } catch (e) { return today; }
+  };
+  const latest = (...d) => d.filter(Boolean).sort().pop();
+  const shared = latest(changedOn('assets/css/site.css'), changedOn('_partials'));
   sm = sm.replace(/<url><loc>https:\/\/abby-inc\.com(\/[^<]*)<\/loc>(?:<lastmod>[^<]*<\/lastmod>)?/g, (m, url) => {
-    const file = path.join(root, url.replace(/^\//, ''), 'index.html');
+    const rel = path.posix.join(url.replace(/^\//, ''), 'index.html');
+    const file = path.join(root, rel);
     if (!fs.existsSync(file)) return m;
+    m = `<url><loc>${SITE}${url}</loc><lastmod>${latest(changedOn(rel), shared)}</lastmod>`;
     const html = fs.readFileSync(file, 'utf8');
     const srcs = [...new Set([...html.matchAll(/<img[^>]*src="(\/assets\/img\/(?:products\/[^"]+|brand\/cat-large\.webp))"/g)].map(x => x[1]))];
     return m + srcs.map(s => `\n    <image:image><image:loc>${SITE}${s}</image:loc></image:image>`).join('');
