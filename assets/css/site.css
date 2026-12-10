@@ -704,12 +704,44 @@ html[lang="en"] .hero h1 { font-size: min(calc((100vw - 2 * var(--margin)) / 10.
 .co-band__cat img { width: 78%; height: auto; display: block; }
 @media (max-width: 640px) { .co-band { grid-template-columns: 1fr; } .co-band__cat { order: -1; height: 240px; } .co-band__cat img { width: auto; height: 100%; } }
 
-/* reuse banner: one white showcase window, pieces at natural size with the brand underneath */
-.window-band { list-style: none; margin: 0 0 clamp(64px, 8vw, 120px); padding: clamp(20px, 3vw, 40px) clamp(12px, 2vw, 32px) clamp(16px, 2vw, 28px); background: var(--white); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(8px, 2vw, 32px); border-bottom: 6px solid var(--mustard); }
-.window-band li { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.window-band img { width: 100%; aspect-ratio: 1; object-fit: contain; }
-.window-band span { font-family: "Young Serif", serif; font-size: clamp(.8125rem, .7rem + .4vw, 1rem); text-align: center; }
-@media (max-width: 640px) { .window-band { grid-template-columns: repeat(3, minmax(0, 1fr)); } .window-band li:nth-child(n+4) { display: none; } }
-.js .co-band, .js .window-band { opacity: 0; transform: translateY(20px); transition: opacity .7s ease .2s, transform .8s var(--ease-out) .2s; }
-.js.is-ready .co-band, .js.is-ready .window-band { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .js .co-band, .js .window-band { opacity: 1; transform: none; } }
+.js .co-band { opacity: 0; transform: translateY(20px); transition: opacity .7s ease .2s, transform .8s var(--ease-out) .2s; }
+.js.is-ready .co-band { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js .co-band { opacity: 1; transform: none; } }
+
+/* ---- home hero as a banner, in the style of the company banner ----
+   navy text panel (headline, intro, the three enquiry buttons, LINE) beside the cat on mustard */
+.hero--band .hero__grid { background: var(--navy); color: var(--navy-ink); column-gap: 0; }
+.hero--band h1, .hero--band .hero__talk { padding-inline: clamp(24px, 4vw, 64px); }
+.hero--band h1 { color: var(--mustard); padding-top: clamp(28px, 4vw, 64px); }
+.hero--band .hero__talk { padding-bottom: clamp(28px, 4vw, 56px); }
+.hero--band .hero__talk p { color: var(--navy-ink); }
+.hero--band .paths a { background: rgba(247, 247, 244, .1); color: var(--paper); }
+.hero--band .paths a:hover { background: rgba(247, 247, 244, .16); }
+.hero--band .paths li:first-child a { background: var(--mustard); color: var(--mustard-ink); }
+.hero--band .paths a:focus-visible, .hero--band .link-arrow:focus-visible { outline-color: var(--mustard); }
+.hero--band .link-arrow { color: var(--paper); }
+.hero--band .link-arrow:hover { color: var(--mustard); }
+.hero--band .hero__visual { margin: 0; display: flex; flex-direction: column; height: 100%; }
+.hero--band .stage { flex: 1; aspect-ratio: auto; max-height: none; min-height: 320px; }
+@media (min-width: 761px) {
+  .hero--band .hero__grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .hero--band h1 { margin: 0; font-size: clamp(1.5rem, calc((100vw - 2 * var(--margin)) * 0.5 / 12.6), 4.25rem); }
+  html[lang="en"] .hero--band h1 { font-size: clamp(1.5rem, calc((100vw - 2 * var(--margin)) * 0.5 / 10.8), 4.75rem); }
+  .hero--band .hero__head { align-self: stretch; }
+  .hero--band .stage { min-height: 460px; }
+}
+@media (max-width: 760px) {
+  .hero--band .hero__visual { margin-inline: 0; }
+  .hero--band .stage { min-height: 0; aspect-ratio: 4 / 3; }
+  .hero--band h1 { margin-bottom: 0; }
+}
+
+/* reuse banner: same as the company banner, with one piece on white in place of the cat */
+.co-band__pic { background: var(--white); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.co-band__pic img { width: 100%; height: 100%; object-fit: contain; display: block; }
+@media (max-width: 640px) { .co-band__pic { order: -1; height: 260px; } }
+.hero--band { padding-top: clamp(16px, 2vw, 28px); }
+@media (max-width: 760px) {
+  .hero--band h1 { font-size: calc((100vw - 2 * var(--margin) - 48px) / 12.8); }
+  html[lang="en"] .hero--band h1 { font-size: calc((100vw - 2 * var(--margin) - 48px) / 11); }
+}
