@@ -745,3 +745,12 @@ html[lang="en"] .hero h1 { font-size: min(calc((100vw - 2 * var(--margin)) / 10.
   .hero--band h1 { font-size: calc((100vw - 2 * var(--margin) - 48px) / 12.8); }
   html[lang="en"] .hero--band h1 { font-size: calc((100vw - 2 * var(--margin) - 48px) / 11); }
 }
+
+/* Young Serif ships one weight; never let the browser fake a bold of it */
+h1, h2, h3, h4, strong, b, .latin, [lang="en"] { font-synthesis-weight: none; }
+
+/* the English phone number is longer: size it to the screen so it never scrolls sideways */
+.footer__tel { font-size: min(calc((100vw - 2 * var(--margin)) / 7.6), 1rem + 8vw, 9rem); }
+html[lang="en"] .footer__tel { font-size: min(calc((100vw - 2 * var(--margin)) / 8.4), 1rem + 8vw, 8rem); }
+/* footer links at the very bottom get a full tap area */
+.footer__meta a { display: inline-flex; align-items: center; min-height: 44px; }
