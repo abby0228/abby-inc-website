@@ -23,9 +23,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Shippori+Mincho+B1:wght@600&family=Noto+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/site.css?v=2f21ab2">
 <script>document.documentElement.classList.add('js')</script>
-<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/site.js?v=2f21ab2" defer></script>
+<link rel="alternate" hreflang="ja" href="https://abby-inc.com/">
+<link rel="alternate" hreflang="en" href="https://abby-inc.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://abby-inc.com/">
 <!-- /@head -->
 <script type="application/ld+json">
 {
@@ -64,6 +67,35 @@
 </head>
 <body>
 <!-- @header -->
+<a class="visually-hidden" href="#main">Skip to content</a>
+<div class="topbar">
+  <div class="wrap topbar__in">
+    <span class="topbar__item topbar__hours"><span class="topbar__label">HOURS</span><span class="num">9:00–20:00</span> JST</span>
+    <a class="topbar__item" href="tel:+81364163142"><span class="topbar__label">TEL</span><span class="num">+81 3-6416-3142</span></a>
+    <a class="topbar__item" href="mailto:info@abby-inc.com"><span class="topbar__label">MAIL</span>info@abby-inc.com</a>
+  </div>
+</div>
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="brand" href="/en/" aria-label="abby Inc. home">
+      <span class="brand__mark"><img src="/assets/img/brand/cat-mark.webp" alt="" width="44" height="44"></span>
+      <span class="brand__word">abby</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main menu">
+      <a href="/en/reuse/">Jewellery &amp; reuse</a>
+      <a href="/en/sales-support/">Sales support</a>
+      <a href="/en/company/">Company</a>
+      <a class="lang" href="/" lang="ja" hreflang="ja">日本語</a>
+      <a class="btn" href="/en/contact/">Contact</a>
+      <div class="nav__contact">
+        <a class="num" href="tel:+81364163142">+81 3-6416-3142</a>
+        <a href="mailto:info@abby-inc.com">info@abby-inc.com</a>
+        <span>9:00–20:00 JST</span>
+      </div>
+    </nav>
+  </div>
+</header>
 <!-- /@header -->
 
 <main id="main">
@@ -243,6 +275,62 @@
 </main>
 
 <!-- @footer -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer__main">
+      <div class="footer__lead">
+        <a class="footer__brand" href="/en/">
+          <span class="brand__mark"><img src="/assets/img/brand/cat-mark.webp" alt="" width="40" height="40" loading="lazy"></span>
+          <span class="brand__word">abby</span>
+        </a>
+        <p class="footer__tagline">Jewellery buying and wholesale, and sales support</p>
+        <p class="footer__label">Call us (9:00–20:00 JST)</p>
+        <a class="footer__tel num" href="tel:+81364163142">+81 3-6416-3142</a>
+        <div class="footer__actions">
+          <a class="btn btn--mustard" href="/en/contact/">Contact form</a>
+          <a class="btn btn--ghost" href="https://lin.ee/yBD59DW" rel="noopener">Message us on LINE</a>
+        </div>
+      </div>
+      <nav class="footer__nav" aria-label="Site links">
+        <div>
+          <h2>Business</h2>
+          <ul>
+            <li><a href="/en/reuse/">Jewellery &amp; reuse</a></li>
+            <li><a href="/en/sales-support/">Sales support</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Company</h2>
+          <ul>
+            <li><a href="/en/company/">Company profile</a></li>
+            <li><a href="/en/contact/">Contact</a></li>
+            <li><a href="/en/privacy/">Privacy policy</a></li>
+            <li><a href="/en/tokusho/">Legal notice</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h2>Social</h2>
+          <ul>
+            <li><a href="https://lin.ee/yBD59DW" rel="noopener">LINE official account</a></li>
+            <li><a href="https://www.instagram.com/_abby0228_" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.instagram.com/abby_auction" rel="noopener">Instagram (abbyAuction)</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <dl class="footer__facts">
+      <div><dt>abby Inc.</dt><dd>Cozy Place Daikanyama 5F, 11-12 Daikanyama-cho, Shibuya-ku, Tokyo 150-0034</dd></div>
+      <div><dt>Phone / Fax</dt><dd><a href="tel:+81364163142" class="num">+81 3-6416-3142</a> / <span class="num">+81 3-6416-3143</span></dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:info@abby-inc.com">info@abby-inc.com</a></dd></div>
+      <div><dt>Dealer licence</dt><dd>Tokyo Metropolitan Public Safety Commission No. 303312617887</dd></div>
+    </dl>
+    <div class="footer__meta">
+      <span>© 2026 abby Inc.</span>
+      <a href="/" lang="ja" hreflang="ja">日本語サイト</a>
+    </div>
+  </div>
+</footer>
 <!-- /@footer -->
 </body>
 </html>
