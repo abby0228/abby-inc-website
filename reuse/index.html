@@ -136,7 +136,7 @@
 
 
     <!-- track record (totals only, from the company ledger) -->
-    <section class="section-block" id="record" aria-labelledby="record-title">
+    <section class="section-block band band--stone" id="record" aria-labelledby="record-title">
       <div class="sec-head" data-reveal>
         <div></div>
         <div class="sec-head__body">
@@ -178,10 +178,9 @@
     <!-- picks -->
     <section class="section-block" aria-labelledby="picks-title">
       <div class="sec-head" data-reveal>
-        <p class="sec-head__note">在庫から</p>
-        <div class="sec-head__body"><h2 id="picks-title">おすすめの在庫</h2></div>
+        <div class="sec-head__body"><h2 id="picks-title">ただいまの在庫</h2><p class="lead">いまご購入いただける在庫を、新しく入った順に表示しています。</p></div>
       </div>
-      <div class="mosaic mosaic--picks" data-showcase data-showcase-offset="3">
+      <div class="mosaic mosaic--picks" data-showcase="new">
         <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/cartier-elephant-brooch.webp" width="800" height="800" loading="lazy" alt="カルティエ エレファント ブローチ"></div><figcaption><span class="tile__brand">Cartier</span><span class="tile__name">エレファント ブローチ</span><span class="tile__spec">ダイヤモンド・ルビー・エメラルド・750YG・22.9g</span></figcaption></figure>
         <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/van-cleef-sonate-solitaire-ring.webp" width="800" height="800" loading="lazy" alt="ヴァン クリーフ＆アーペル ソナタ ソリテール ダイヤモンド リング"></div><figcaption><span class="tile__brand">Van Cleef &amp; Arpels</span><span class="tile__name">ソナタ ソリテール リング</span><span class="tile__spec">1.37ct D/VS1・Pt950・4.2g</span></figcaption></figure>
         <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/harry-winston-lily-cluster-bracelet.webp" width="800" height="800" loading="lazy" alt="ハリー・ウィンストン リリークラスター ダイヤモンド ブレスレット"></div><figcaption><span class="tile__brand">Harry Winston</span><span class="tile__name">リリークラスター ブレスレット</span><span class="tile__spec">ダイヤモンド・Pt950・20g</span></figcaption></figure>
@@ -198,7 +197,7 @@
     </section>
 
     <!-- wholesale -->
-    <section class="section-block split" id="wholesale" aria-labelledby="wholesale-title" data-reveal>
+    <section class="section-block split band band--white" id="wholesale" aria-labelledby="wholesale-title" data-reveal>
       <div class="split__side">
         <h2 id="wholesale-title">業者様への卸販売</h2>
         <p>国内外の業者様に、在庫のジュエリーを卸しています。</p>
@@ -231,9 +230,9 @@
         </div>
       </div>
       <ol class="methods">
-        <li><h3>店頭買取</h3><p>代官山の店舗にお持ちください。その場で査定し、ご納得いただければ現金でお支払いします。</p></li>
-        <li><h3>出張買取</h3><p>ご自宅や指定の場所へ伺い、査定・買取します。お支払いはその場で現金です。</p></li>
-        <li><h3>宅配買取</h3><p>商品をお送りください。到着後に査定し、ご了承いただければ銀行振込でお支払いします（振込手数料は当社負担）。</p></li>
+        <li><img class="methods__pic" src="/assets/img/illust/store.svg" width="160" height="120" alt=""><h3>店頭買取</h3><p>代官山の店舗にお持ちください。その場で査定し、ご納得いただければ現金でお支払いします。</p></li>
+        <li><img class="methods__pic" src="/assets/img/illust/visit.svg" width="160" height="120" alt=""><h3>出張買取</h3><p>ご自宅や指定の場所へ伺い、査定・買取します。お支払いはその場で現金です。</p></li>
+        <li><img class="methods__pic" src="/assets/img/illust/parcel.svg" width="160" height="120" alt=""><h3>宅配買取</h3><p>商品をお送りください。到着後に査定し、ご了承いただければ銀行振込でお支払いします（振込手数料は当社負担）。</p></li>
       </ol>
       <dl class="terms">
         <div><dt>キャンセル</dt><dd>査定額にご納得いただけない場合はキャンセルできます。宅配買取は査定結果のご連絡から7日以内（返送料はお客様負担）。</dd></div>
@@ -335,7 +334,7 @@
     </section>
 
     <!-- faq -->
-    <section class="section-block split" id="faq" aria-labelledby="faq-title">
+    <section class="section-block split band band--stone" id="faq" aria-labelledby="faq-title">
       <div class="split__side"><h2 id="faq-title">よくある質問</h2></div>
       <div class="faq">
         <details><summary>査定だけでも大丈夫ですか？</summary><p>はい。査定料は無料で、査定額にご納得いただけない場合はキャンセルできます。</p></details>
@@ -368,6 +367,16 @@
 <!-- @footer -->
 <footer class="site-footer">
   <div class="wrap">
+    <div class="footer__call">
+      <div>
+        <p>お電話でのお問い合わせ（9:00–20:00・年中無休）</p>
+        <a class="footer__tel num" href="tel:0364163142">03-6416-3142</a>
+      </div>
+      <div class="footer__actions">
+        <a class="btn btn--mustard" href="/contact/">お問い合わせフォーム</a>
+        <a class="btn btn--ghost" href="https://lin.ee/yBD59DW" rel="noopener">LINEで相談する</a>
+      </div>
+    </div>
     <div class="footer__top">
       <div>
         <div class="footer__brand">
@@ -408,10 +417,6 @@
           </ul>
         </div>
       </div>
-    </div>
-    <div class="footer__call">
-      <p>お電話でのお問い合わせ（9:00–20:00）</p>
-      <a class="footer__tel num" href="tel:0364163142">03-6416-3142</a>
     </div>
     <div class="footer__meta">
       <span>© 2026 abby Inc.</span>

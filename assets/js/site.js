@@ -25,14 +25,31 @@
   }
 
   // Section entrances
-  var items = document.querySelectorAll('[data-reveal]');
+  // grids whose items enter one after another (tiles, Instagram posts, selling methods)
+  document.querySelectorAll('.mosaic, .ig-grid, .methods').forEach(function (el) { el.setAttribute('data-stagger', ''); });
+  var items = document.querySelectorAll('[data-reveal], [data-stagger]');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+        // in view, or already scrolled past (a fast flick or a jump link): show it
+        if (en.isIntersecting || en.boundingClientRect.top < 0) { en.target.classList.add('is-in'); io.unobserve(en.target); }
       });
     }, { rootMargin: '0px 0px -10% 0px' });
     items.forEach(function (el) { io.observe(el); });
+    // a fast flick can carry a section past the screen between two frames; show anything reached or passed
+    var pending = Array.prototype.slice.call(items), ticking = false;
+    var sweep = function () {
+      ticking = false;
+      pending = pending.filter(function (el) {
+        if (el.classList.contains('is-in')) return false;
+        var r = el.getBoundingClientRect();
+        if (r.height && r.top < window.innerHeight * 0.9) { el.classList.add('is-in'); io.unobserve(el); return false; }
+        return true;
+      });
+      if (!pending.length) window.removeEventListener('scroll', onScroll);
+    };
+    var onScroll = function () { if (!ticking) { ticking = true; requestAnimationFrame(sweep); } };
+    window.addEventListener('scroll', onScroll, { passive: true });
   } else {
     items.forEach(function (el) { el.classList.add('is-in'); });
   }

@@ -76,16 +76,16 @@
       '</figcaption></figure>';
   }
 
-  var QUERY = 'query($q:String!,$n:Int!) @inContext(country: JP, language: ' + (EN ? 'EN' : 'JA') + ') {' +
-    ' products(first:$n, query:$q, sortKey: PRICE, reverse: true) { nodes {' +
+  var QUERY = 'query($q:String!,$n:Int!,$s:ProductSortKeys!) @inContext(country: JP, language: ' + (EN ? 'EN' : 'JA') + ') {' +
+    ' products(first:$n, query:$q, sortKey: $s, reverse: true) { nodes {' +
     ' title vendor availableForSale tags' +
     ' featuredImage { url(transform:{maxWidth:800, maxHeight:800}) altText } } } }';
 
-  function ask(q, n) {
+  function ask(q, n, sort) {
     return fetch(API, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-Shopify-Storefront-Access-Token': TOKEN },
-      body: JSON.stringify({ query: QUERY, variables: { q: q, n: n } })
+      body: JSON.stringify({ query: QUERY, variables: { q: q, n: n, s: sort || 'PRICE' } })
     }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (j) { return (j.data && j.data.products && j.data.products.nodes) || []; });
   }
@@ -95,45 +95,62 @@
       !NOT_JEWELLERY.test(p.title);
   }
 
-  function load() {
-    var key = 'abby-showcase-' + (EN ? 'en' : 'ja');
+  function cached(key, make) {
     try {
       var c = JSON.parse(sessionStorage.getItem(key) || 'null');
       if (c && Date.now() - c.t < CACHE_MIN * 60000) return Promise.resolve(c.list);
     } catch (e) { /* no cache */ }
-    return ask('tag:' + TAG + ' AND available_for_sale:true', 30).then(function (list) {
-      list = list.filter(usable);
-      if (list.length >= 12) return list;
-      // top up with the most valuable pieces for sale, skipping any already picked
-      return ask('available_for_sale:true', 60).then(function (all) {
-        var seen = {};
-        list.forEach(function (p) { seen[p.title] = 1; });
-        return list.concat(all.filter(function (p) { return usable(p) && !seen[p.title]; }));
-      });
-    }).then(function (list) {
+    return make().then(function (list) {
       try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), list: list })); } catch (e) { /* full */ }
       return list;
     });
   }
 
-  function fill(list) {
-    var grids = document.querySelectorAll('[data-showcase]');
-    Array.prototype.forEach.call(grids, function (grid) {
-      var slots = grid.querySelectorAll('figure.tile');
-      var offset = +grid.getAttribute('data-showcase-offset') || 0;
-      var picks = list.slice(offset).concat(list.slice(0, offset));
-      if (picks.length < slots.length) return; // not enough pieces: keep the page's own tiles rather than mix
-      Array.prototype.forEach.call(slots, function (slot, i) {
-        slot.insertAdjacentHTML('afterend', tile(picks[i]));
-        slot.remove();
+  // featured: tagged pieces first, topped up with the most valuable pieces for sale
+  function loadFeatured() {
+    return cached('abby-showcase-' + (EN ? 'en' : 'ja'), function () {
+      return ask('tag:' + TAG + ' AND available_for_sale:true', 30).then(function (list) {
+        list = list.filter(usable);
+        if (list.length >= 12) return list;
+        return ask('available_for_sale:true', 60).then(function (all) {
+          var seen = {};
+          list.forEach(function (p) { seen[p.title] = 1; });
+          return list.concat(all.filter(function (p) { return usable(p) && !seen[p.title]; }));
+        });
       });
-      grid.setAttribute('data-showcase-live', 'true');
     });
   }
 
+  // new: everything in stock now, newest arrivals first
+  function loadNew() {
+    return cached('abby-showcase-new-' + (EN ? 'en' : 'ja'), function () {
+      return ask('available_for_sale:true', 60, 'CREATED_AT').then(function (all) {
+        var seen = {};
+        return all.filter(function (p) { if (!usable(p) || seen[p.title]) return false; seen[p.title] = 1; return true; });
+      });
+    });
+  }
+
+  function fill(grid, list) {
+    var slots = grid.querySelectorAll('figure.tile');
+    var offset = +grid.getAttribute('data-showcase-offset') || 0;
+    var picks = list.slice(offset).concat(list.slice(0, offset));
+    if (picks.length < slots.length) return; // not enough pieces: keep the page's own tiles rather than mix
+    Array.prototype.forEach.call(slots, function (slot, i) {
+      slot.insertAdjacentHTML('afterend', tile(picks[i]));
+      slot.remove();
+    });
+    grid.setAttribute('data-showcase-live', 'true');
+  }
+
   function run() {
-    if (!TOKEN || !document.querySelector('[data-showcase]') || !window.fetch) return Promise.resolve();
-    return load().then(fill).catch(function () { /* store unreachable: keep the static tiles */ });
+    var grids = document.querySelectorAll('[data-showcase]');
+    if (!TOKEN || !grids.length || !window.fetch) return Promise.resolve();
+    return Promise.all(Array.prototype.map.call(grids, function (grid) {
+      var load = grid.getAttribute('data-showcase') === 'new' ? loadNew : loadFeatured;
+      return load().then(function (list) { fill(grid, list); })
+        .catch(function () { /* store unreachable: keep the static tiles */ });
+    }));
   }
 
   window.abbyShowcase = { run: run, parse: parse, setToken: function (t) { TOKEN = t; } };

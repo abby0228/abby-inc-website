@@ -754,3 +754,101 @@ h1, h2, h3, h4, strong, b, .latin, [lang="en"] { font-synthesis-weight: none; }
 html[lang="en"] .footer__tel { font-size: min(calc((100vw - 2 * var(--margin)) / 8.4), 1rem + 8vw, 8rem); }
 /* footer links at the very bottom get a full tap area */
 .footer__meta a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* ===== fit pass: tighter rhythm, headings use the full width, tablets get one-column banners ===== */
+:root { --gap-section: clamp(64px, 8vw, 128px); --axis: 28%; }
+.section-block { margin-bottom: clamp(64px, 7vw, 112px); }
+.sec-head { grid-template-columns: minmax(0, 1fr) auto; align-items: end; margin-bottom: clamp(24px, 3vw, 44px); }
+.sec-head__body { grid-column: 1; grid-row: 1; max-width: 46em; }
+.sec-head__note { grid-column: 2; grid-row: 1; padding-bottom: 6px; text-align: right; }
+@media (min-width: 761px) { .sec-head__body { grid-column: 1; } }
+@media (max-width: 760px) { .sec-head { grid-template-columns: 1fr; } .sec-head__note { grid-column: 1; grid-row: 2; text-align: left; } }
+.page-head { padding-top: clamp(28px, 4vw, 64px); padding-bottom: clamp(24px, 3vw, 48px); }
+.page-head__grid { grid-template-columns: 1fr; row-gap: 16px; }
+.page-head__grid .crumbs { order: -1; }
+.paths a { flex-wrap: wrap; row-gap: 2px; }
+.paths span { white-space: nowrap; }
+@media (min-width: 761px) and (max-width: 1023px) {
+  .hero--band .hero__grid { grid-template-columns: 1fr; }
+  .hero--band .hero__head { grid-column: 1; grid-row: 3; }
+  .hero--band h1 { font-size: calc((100vw - 2 * var(--margin) - 96px) / 12.8); }
+  html[lang="en"] .hero--band h1 { font-size: calc((100vw - 2 * var(--margin) - 96px) / 11); }
+  .hero--band .hero__talk p { max-width: 36em; }
+  .hero--band .stage { min-height: 0; aspect-ratio: 16 / 9; }
+}
+@media (max-width: 860px) { .about__cat { max-height: 340px; } .about__cat img { width: auto; max-width: 70%; max-height: 300px; } }
+@media (min-width: 641px) and (max-width: 1023px) { .co-band { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); min-height: 0; } }
+/* labels sit under the heading text, not off to the side */
+.sec-head { grid-template-columns: 1fr; }
+.sec-head__note { grid-column: 1; grid-row: 2; text-align: left; padding: 10px 0 0; }
+
+/* drawings: selling methods and the contact panel */
+.methods__pic { display: block; width: clamp(112px, 10vw, 150px); height: auto; margin-bottom: 18px; }
+.contact-pic { display: none; }
+@media (min-width: 1100px) {
+  .split--contact { grid-template-columns: var(--axis) minmax(0, 600px) minmax(0, 1fr); }
+  .contact-pic { display: flex; align-items: flex-end; justify-content: center; align-self: start; position: sticky; top: 96px; background: var(--mustard); padding: 40px 28px 0; min-height: 360px; }
+  .contact-pic img { width: 100%; max-width: 300px; height: auto; }
+}
+
+/* ===== each section is its own band, full width, so scrolling reads as moving between sections ===== */
+.band { --band-bg: var(--paper); background: var(--band-bg); box-shadow: 0 0 0 100vmax var(--band-bg); clip-path: inset(0 -100vmax); padding-block: clamp(64px, 8vw, 120px); }
+.band--white { --band-bg: var(--white); }
+.band--stone { --band-bg: var(--stone); }
+.band--paper { --band-bg: var(--paper); }
+.band--navy { --band-bg: var(--navy); color: var(--navy-ink); }
+.band--navy a { color: var(--navy-ink); }
+.band--navy :focus-visible { outline-color: var(--mustard); }
+.band--navy .sec-head__body p, .band--navy .sec-head__note { color: var(--navy-soft); }
+.doors + .band { margin-top: 0; }
+body:has(main > .band:last-child) .site-footer { margin-top: 0; }
+
+/* ===== Instagram: a dark gallery wall, two account cards side by side ===== */
+.ig-section .sec-head { margin-bottom: clamp(28px, 3vw, 44px); }
+.ig-accounts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
+.ig-section .ig-account, .ig-section .ig-account + .ig-account { margin: 0; background: rgba(247, 247, 244, .05); padding: clamp(18px, 2.2vw, 28px); display: flex; flex-direction: column; }
+.ig-section .ig-account__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 16px; }
+.ig-section .ig-account__name { grid-column: 1; color: var(--paper); }
+.ig-section .ig-account__head p { grid-column: 1; grid-row: 2; color: var(--navy-soft); }
+.ig-section .ig-account__head .link-arrow { grid-column: 2; grid-row: 1 / span 2; margin: 0; color: var(--mustard); }
+.ig-section .ig-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 18px; }
+.ig-section .ig-grid a { background: rgba(247, 247, 244, .06); }
+@media (max-width: 900px) { .ig-accounts { grid-template-columns: 1fr; } }
+@media (max-width: 420px) { .ig-section .ig-account__head { grid-template-columns: 1fr; } .ig-section .ig-account__head .link-arrow { grid-column: 1; grid-row: 3; } }
+
+/* ===== footer: contact strip, then company details and links ===== */
+.footer__call { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px 40px; padding-block: clamp(36px, 4vw, 56px); border-bottom: 1px solid rgba(247, 247, 244, .14); }
+.footer__call p { margin: 0 0 6px; }
+.footer__tel, html[lang="en"] .footer__tel { font-size: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem); letter-spacing: 0; }
+.footer__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn--ghost { background: transparent; color: var(--navy-ink); box-shadow: inset 0 0 0 1px rgba(247, 247, 244, .45); }
+.btn--ghost:hover { background: rgba(247, 247, 244, .08); }
+.site-footer .btn--ghost { color: var(--navy-ink); }
+.site-footer .btn--mustard { color: var(--mustard-ink); }
+.footer__top { padding-block: clamp(40px, 5vw, 72px); }
+.footer__meta { border-top: 1px solid rgba(247, 247, 244, .14); padding-block: 8px 24px; }
+@media (max-width: 560px) { .footer__actions, .footer__actions .btn { width: 100%; } }
+.section-block.band { margin-bottom: 0; }
+.band + .section-block:not(.band), .band + .kaitori { margin-top: 0; padding-top: clamp(64px, 7vw, 112px); }
+.band + .kaitori { padding-top: clamp(72px, 9vw, 140px); }
+.section-block.band + .section-block.band { margin-top: 0; }
+
+/* ===== grid items enter in sequence as they scroll into view (only with JS; live tiles fade in when they arrive) ===== */
+@keyframes rise-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.js [data-stagger]:not(.is-in) > * { opacity: 0; }
+.js [data-stagger].is-in > * { animation: rise-in .6s var(--ease-out) both; }
+.js [data-stagger].is-in > :nth-child(2) { animation-delay: 50ms; }
+.js [data-stagger].is-in > :nth-child(3) { animation-delay: 100ms; }
+.js [data-stagger].is-in > :nth-child(4) { animation-delay: 150ms; }
+.js [data-stagger].is-in > :nth-child(5) { animation-delay: 200ms; }
+.js [data-stagger].is-in > :nth-child(6) { animation-delay: 250ms; }
+.js [data-stagger].is-in > :nth-child(7) { animation-delay: 300ms; }
+.js [data-stagger].is-in > :nth-child(8) { animation-delay: 350ms; }
+.js [data-stagger].is-in > :nth-child(n+9) { animation-delay: 400ms; }
+@media (prefers-reduced-motion: reduce) { .js [data-stagger].is-in > * { animation-name: fade-in; animation-duration: .3s; } }
+/* product photos lift slightly under a mouse pointer */
+@media (hover: hover) and (pointer: fine) {
+  .tile:not(.tile--live) .tile__ph img { transition: transform .6s var(--ease-out); }
+  .tile:not(.tile--live):hover .tile__ph img { transform: scale(1.03); }
+}

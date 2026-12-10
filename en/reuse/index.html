@@ -136,7 +136,7 @@
 
 
     <!-- track record (totals only, from the company ledger) -->
-    <section class="section-block" id="record" aria-labelledby="record-title">
+    <section class="section-block band band--stone" id="record" aria-labelledby="record-title">
       <div class="sec-head" data-reveal>
         <div></div>
         <div class="sec-head__body">
@@ -178,10 +178,9 @@
     <!-- picks -->
     <section class="section-block" aria-labelledby="picks-title">
       <div class="sec-head" data-reveal>
-        <p class="sec-head__note">From our stock</p>
-        <div class="sec-head__body"><h2 id="picks-title">Selected pieces</h2></div>
+        <div class="sec-head__body"><h2 id="picks-title">In stock now</h2><p class="lead">Pieces available now, newest arrivals first.</p></div>
       </div>
-      <div class="mosaic mosaic--picks" data-showcase data-showcase-offset="3">
+      <div class="mosaic mosaic--picks" data-showcase="new">
         <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/cartier-elephant-brooch.webp" width="800" height="800" loading="lazy" alt="Cartier elephant brooch"></div><figcaption><span class="tile__brand">Cartier</span><span class="tile__name">Elephant brooch</span><span class="tile__spec">Diamond · ruby · emerald · 750YG · 22.9g</span></figcaption></figure>
         <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/van-cleef-sonate-solitaire-ring.webp" width="800" height="800" loading="lazy" alt="Van Cleef &amp; Arpels Sonate solitaire diamond ring"></div><figcaption><span class="tile__brand">Van Cleef &amp; Arpels</span><span class="tile__name">Sonate solitaire ring</span><span class="tile__spec">1.37ct D/VS1 · Pt950 · 4.2g</span></figcaption></figure>
         <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/harry-winston-lily-cluster-bracelet.webp" width="800" height="800" loading="lazy" alt="Harry Winston Lily Cluster diamond bracelet"></div><figcaption><span class="tile__brand">Harry Winston</span><span class="tile__name">Lily Cluster bracelet</span><span class="tile__spec">Diamond · Pt950 · 20g</span></figcaption></figure>
@@ -198,7 +197,7 @@
     </section>
 
     <!-- wholesale -->
-    <section class="section-block split" id="wholesale" aria-labelledby="wholesale-title" data-reveal>
+    <section class="section-block split band band--white" id="wholesale" aria-labelledby="wholesale-title" data-reveal>
       <div class="split__side">
         <h2 id="wholesale-title">Wholesale for dealers</h2>
         <p>We supply jewellery from our stock to dealers in Japan and abroad.</p>
@@ -231,9 +230,9 @@
         </div>
       </div>
       <ol class="methods">
-        <li><h3>In store</h3><p>Bring your items to our Daikanyama office. We appraise them on the spot and pay in cash if you accept.</p></li>
-        <li><h3>Home visit</h3><p>We come to your home or another place you choose, appraise and buy. Payment is in cash on the spot.</p></li>
-        <li><h3>By post</h3><p>Send us your items. We appraise them on arrival and pay by bank transfer once you accept (we cover the transfer fee).</p></li>
+        <li><img class="methods__pic" src="/assets/img/illust/store.svg" width="160" height="120" alt=""><h3>In store</h3><p>Bring your items to our Daikanyama office. We appraise them on the spot and pay in cash if you accept.</p></li>
+        <li><img class="methods__pic" src="/assets/img/illust/visit.svg" width="160" height="120" alt=""><h3>Home visit</h3><p>We come to your home or another place you choose, appraise and buy. Payment is in cash on the spot.</p></li>
+        <li><img class="methods__pic" src="/assets/img/illust/parcel.svg" width="160" height="120" alt=""><h3>By post</h3><p>Send us your items. We appraise them on arrival and pay by bank transfer once you accept (we cover the transfer fee).</p></li>
       </ol>
       <dl class="terms">
         <div><dt>Cancelling</dt><dd>You can cancel if you are not happy with the offer. For postal sales, within 7 days of our appraisal (return postage paid by you).</dd></div>
@@ -335,7 +334,7 @@
     </section>
 
     <!-- faq -->
-    <section class="section-block split" id="faq" aria-labelledby="faq-title">
+    <section class="section-block split band band--stone" id="faq" aria-labelledby="faq-title">
       <div class="split__side"><h2 id="faq-title">FAQ</h2></div>
       <div class="faq">
         <details><summary>Can I get an appraisal without selling?</summary><p>Yes. Appraisal is free, and you can cancel if you are not happy with the offer.</p></details>
@@ -368,6 +367,16 @@
 <!-- @footer -->
 <footer class="site-footer">
   <div class="wrap">
+    <div class="footer__call">
+      <div>
+        <p>Call us (9:00–20:00 JST, open daily)</p>
+        <a class="footer__tel num" href="tel:+81364163142">+81 3-6416-3142</a>
+      </div>
+      <div class="footer__actions">
+        <a class="btn btn--mustard" href="/en/contact/">Contact form</a>
+        <a class="btn btn--ghost" href="https://lin.ee/yBD59DW" rel="noopener">Message us on LINE</a>
+      </div>
+    </div>
     <div class="footer__top">
       <div>
         <div class="footer__brand">
@@ -408,10 +417,6 @@
           </ul>
         </div>
       </div>
-    </div>
-    <div class="footer__call">
-      <p>Call us (9:00–20:00 JST)</p>
-      <a class="footer__tel num" href="tel:+81364163142">+81 3-6416-3142</a>
     </div>
     <div class="footer__meta">
       <span>© 2026 abby Inc.</span>
