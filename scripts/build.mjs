@@ -14,7 +14,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replac
 const related = [links.b2b, ...links.sites].filter(l => l && l.url);
 const relatedHtml = en => related.length
   ? `<div>
-          <h2>${en ? 'Related sites' : '関連サイト'}</h2>
+          <h2>${en ? 'Group' : 'グループ'}</h2>
           <ul>
 ${related.map(l => `            <li><a href="${esc(l.url)}" rel="noopener">${esc(en && l.label_en || l.label)}</a></li>`).join('\n')}
           </ul>
