@@ -23,9 +23,9 @@
 <link rel="icon" href="/assets/img/brand/icons/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/img/brand/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/css/site.css?v=a4">
+<link rel="stylesheet" href="/assets/css/site.css?v=a5">
 <script>document.documentElement.classList.add('js')</script>
-<script src="/assets/js/site.js?v=a4" defer></script>
+<script src="/assets/js/site.js?v=a5" defer></script>
 <link rel="alternate" hreflang="ja" href="https://abby-inc.com/kaitori/">
 <link rel="alternate" hreflang="en" href="https://abby-inc.com/en/kaitori/">
 <link rel="alternate" hreflang="x-default" href="https://abby-inc.com/kaitori/">
@@ -51,15 +51,19 @@
     <span class="brand__mark"><img src="/assets/img/brand/cat-mark.webp" alt="" width="88" height="88"></span>
     <span class="brand__word">abby</span>
   </a>
-  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle__label">Menu</span><span class="nav-toggle__icon" aria-hidden="true"></span></button>
   <nav class="nav" id="site-nav" aria-label="Main menu">
-    <a href="/en/wholesale/">Jewellery sales</a>
-    <a href="/en/stock/">In stock</a>
-    <a href="/en/kaitori/" aria-current="page">Sell to us</a>
-    <a href="/en/sales-support/">Sales support</a>
-    <a href="/en/company/">Company</a>
-    <a class="lang" href="/kaitori/" lang="ja" hreflang="ja">日本語</a>
-    <a href="/en/contact/">Contact</a>
+    <ul class="nav__main">
+      <li><a href="/en/wholesale/">Jewellery sales</a></li>
+      <li><a href="/en/stock/">In stock</a></li>
+      <li><a href="/en/kaitori/" aria-current="page">Sell to us</a></li>
+      <li><a href="/en/sales-support/">Sales support</a></li>
+      <li><a href="/en/company/">Company</a></li>
+    </ul>
+    <ul class="nav__side">
+      <li class="nav__lang"><a class="lang" href="/kaitori/" lang="ja" hreflang="ja">日本語</a></li>
+      <li class="nav__cta"><a href="/en/contact/">Contact</a></li>
+    </ul>
     <div class="nav__contact">
       <a class="num" href="tel:+81364163142">+81 3-6416-3142</a>
       <a href="mailto:info@abby-inc.com">info@abby-inc.com</a>
@@ -88,7 +92,7 @@
         <p class="co-band__since">Valuation, home visits and postage to us are free</p>
         <p class="actions-row"><a class="btn" href="/en/contact/?type=kaitori">Ask about selling</a><a class="link-arrow" href="https://lin.ee/yBD59DW" rel="noopener">Message us on LINE</a></p>
       </div>
-      <div class="co-band__pic"><img src="/assets/img/photos/van-cleef-zodiaque.webp" srcset="/assets/img/photos/van-cleef-zodiaque-800.webp 800w, /assets/img/photos/van-cleef-zodiaque.webp 1600w" sizes="(max-width: 760px) 100vw, 58vw" width="1600" height="2400" alt="Van Cleef &amp; Arpels Zodiaque Gemini necklace" fetchpriority="high"></div>
+      <div class="co-band__pic"><img src="/assets/img/photos/van-cleef-zodiaque-clean.webp" srcset="/assets/img/photos/van-cleef-zodiaque-clean-800.webp 800w, /assets/img/photos/van-cleef-zodiaque-clean.webp 1600w" sizes="(max-width: 760px) 100vw, 58vw" width="1600" height="2400" alt="Van Cleef &amp; Arpels Zodiaque Gemini necklace" fetchpriority="high"></div>
     </div>
   </div>
 
@@ -170,7 +174,7 @@
         </div>
       </div>
       <div class="mosaic mosaic--small mosaic--items">
-        <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/cartier-love-bracelet-diamond.webp" width="800" height="800" loading="lazy" alt="Cartier Love SM diamond bracelet"></div><figcaption><span class="tile__name">Jewellery</span><span class="tile__spec">Rings, necklaces, bracelets and more</span></figcaption></figure>
+        <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/cartier-love-bracelet-diamond-clean.webp" width="800" height="800" loading="lazy" alt="Cartier Love SM diamond bracelet"></div><figcaption><span class="tile__name">Jewellery</span><span class="tile__spec">Rings, necklaces, bracelets and more</span></figcaption></figure>
         <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/van-cleef-sonate-solitaire-ring.webp" width="800" height="800" loading="lazy" alt="Van Cleef &amp; Arpels Sonate solitaire diamond ring"></div><figcaption><span class="tile__name">Gemstones, 18k gold, platinum</span><span class="tile__spec">Unbranded pieces are welcome too</span></figcaption></figure>
         <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/rolex-daytona-116500ln.webp" width="800" height="800" loading="lazy" alt="Rolex Cosmograph Daytona 116500LN"></div><figcaption><span class="tile__name">Watches</span><span class="tile__spec">Rolex, Audemars Piguet and more</span></figcaption></figure>
         <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/hermes-birkin-25.webp" width="800" height="800" loading="lazy" alt="Hermès Birkin 25"></div><figcaption><span class="tile__name">Bags and accessories</span><span class="tile__spec">Hermès, Chanel and more</span></figcaption></figure>
@@ -182,8 +186,8 @@
     <section class="section-block" id="results" aria-labelledby="results-title">
       <div class="sec-head">
         <div class="sec-head__body">
-          <h2 id="results-title">What we have bought</h2>
-          <p>Some of the pieces we have bought so far. If yours is not here, please ask us anyway.</p>
+          <h2 id="results-title">What we have bought and handled</h2>
+          <p>Some of the pieces we have bought or handled so far. If yours is not here, please ask us anyway.</p>
         </div>
       </div>
       <div class="filter" role="group" aria-label="Filter by type" hidden>

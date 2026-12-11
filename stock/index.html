@@ -23,9 +23,9 @@
 <link rel="icon" href="/assets/img/brand/icons/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/img/brand/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/css/site.css?v=a4">
+<link rel="stylesheet" href="/assets/css/site.css?v=a5">
 <script>document.documentElement.classList.add('js')</script>
-<script src="/assets/js/site.js?v=a4" defer></script>
+<script src="/assets/js/site.js?v=a5" defer></script>
 <link rel="alternate" hreflang="ja" href="https://abby-inc.com/stock/">
 <link rel="alternate" hreflang="en" href="https://abby-inc.com/en/stock/">
 <link rel="alternate" hreflang="x-default" href="https://abby-inc.com/stock/">
@@ -42,15 +42,19 @@
     <span class="brand__mark"><img src="/assets/img/brand/cat-mark.webp" alt="" width="88" height="88"></span>
     <span class="brand__word">abby</span>
   </a>
-  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">メニュー</button>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle__label">メニュー</span><span class="nav-toggle__icon" aria-hidden="true"></span></button>
   <nav class="nav" id="site-nav" aria-label="メインメニュー">
-    <a href="/wholesale/">ジュエリー販売</a>
-    <a href="/stock/" aria-current="page">在庫</a>
-    <a href="/kaitori/">買取</a>
-    <a href="/sales-support/">営業支援</a>
-    <a href="/company/">会社情報</a>
-    <a class="lang" href="/en/stock/" lang="en" hreflang="en">English</a>
-    <a href="/contact/">お問い合わせ</a>
+    <ul class="nav__main">
+      <li><a href="/wholesale/">ジュエリー販売</a></li>
+      <li><a href="/stock/" aria-current="page">在庫</a></li>
+      <li><a href="/kaitori/">買取</a></li>
+      <li><a href="/sales-support/">営業支援</a></li>
+      <li><a href="/company/">会社情報</a></li>
+    </ul>
+    <ul class="nav__side">
+      <li class="nav__lang"><a class="lang" href="/en/stock/" lang="en" hreflang="en">English</a></li>
+      <li class="nav__cta"><a href="/contact/">お問い合わせ</a></li>
+    </ul>
     <div class="nav__contact">
       <a class="num" href="tel:0364163142">03-6416-3142</a>
       <a href="mailto:info@abby-inc.com">info@abby-inc.com</a>
@@ -83,15 +87,15 @@
     <div class="mosaic mosaic--stock" data-showcase="all">
       <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/bvlgari-bird-brooch-diamond.webp" width="800" height="800" loading="lazy" alt="ブルガリ バード マルチカラーストーン ダイヤモンド ブローチ"></div><figcaption><span class="tile__brand">BVLGARI</span><span class="tile__name">バード ブローチ</span><span class="tile__spec">マルチカラーストーン・ダイヤモンド・750・35.7g</span></figcaption></figure>
       <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/cartier-elephant-brooch.webp" width="800" height="800" loading="lazy" alt="カルティエ エレファント ブローチ"></div><figcaption><span class="tile__brand">Cartier</span><span class="tile__name">エレファント ブローチ</span><span class="tile__spec">ダイヤモンド・ルビー・エメラルド・750YG・22.9g</span></figcaption></figure>
-      <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/van-cleef-zodiaque-necklace.webp" width="800" height="800" loading="lazy" alt="ヴァン クリーフ＆アーペル ゾディアック 双子座 ネックレス"></div><figcaption><span class="tile__brand">Van Cleef &amp; Arpels</span><span class="tile__name">ゾディアック 双子座 ネックレス</span><span class="tile__spec">ラピスラズリ・750PG・52.9g</span></figcaption></figure>
+      <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/van-cleef-zodiaque-necklace-clean.webp" width="800" height="800" loading="lazy" alt="ヴァン クリーフ＆アーペル ゾディアック 双子座 ネックレス"></div><figcaption><span class="tile__brand">Van Cleef &amp; Arpels</span><span class="tile__name">ゾディアック 双子座 ネックレス</span><span class="tile__spec">ラピスラズリ・750PG・52.9g</span></figcaption></figure>
       <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/van-cleef-sonate-solitaire-ring.webp" width="800" height="800" loading="lazy" alt="ヴァン クリーフ＆アーペル ソナタ ソリテール ダイヤモンド リング"></div><figcaption><span class="tile__brand">Van Cleef &amp; Arpels</span><span class="tile__name">ソナタ ソリテール リング</span><span class="tile__spec">1.37ct D/VS1・Pt950・4.2g</span></figcaption></figure>
       <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/harry-winston-lily-cluster-bracelet.webp" width="800" height="800" loading="lazy" alt="ハリー・ウィンストン リリークラスター ダイヤモンド ブレスレット"></div><figcaption><span class="tile__brand">Harry Winston</span><span class="tile__name">リリークラスター ブレスレット</span><span class="tile__spec">ダイヤモンド・Pt950・20g</span></figcaption></figure>
       <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/van-cleef-alhambra-bracelet.webp" width="800" height="800" loading="lazy" alt="ヴァン クリーフ＆アーペル ヴィンテージ アルハンブラ ブレスレット"></div><figcaption><span class="tile__brand">Van Cleef &amp; Arpels</span><span class="tile__name">ヴィンテージ アルハンブラ 5モチーフ ブレスレット</span><span class="tile__spec">グレーマザーオブパール・ダイヤモンド・750PG・13g</span></figcaption></figure>
       <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/tiffany-curb-link-bracelet.webp" width="800" height="800" loading="lazy" alt="ティファニー カーブリンク ダイヤモンド ブレスレット"></div><figcaption><span class="tile__brand">Tiffany &amp; Co.</span><span class="tile__name">カーブリンク ブレスレット</span><span class="tile__spec">ダイヤモンド・750YG・156.1g</span></figcaption></figure>
       <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/van-cleef-frivole-ring.webp" width="800" height="800" loading="lazy" alt="ヴァン クリーフ＆アーペル フリヴォル ダイヤモンド リング"></div><figcaption><span class="tile__brand">Van Cleef &amp; Arpels</span><span class="tile__name">フリヴォル リング</span><span class="tile__spec">ダイヤモンド・750WG・4.1g</span></figcaption></figure>
-      <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/cartier-love-bracelet-diamond.webp" width="800" height="800" loading="lazy" alt="カルティエ ラブ SM ダイヤモンド ブレスレット"></div><figcaption><span class="tile__brand">Cartier</span><span class="tile__name">ラブ SM ブレスレット</span><span class="tile__spec">ダイヤモンド・750PG・18.8g</span></figcaption></figure>
+      <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/cartier-love-bracelet-diamond-clean.webp" width="800" height="800" loading="lazy" alt="カルティエ ラブ SM ダイヤモンド ブレスレット"></div><figcaption><span class="tile__brand">Cartier</span><span class="tile__name">ラブ SM ブレスレット</span><span class="tile__spec">ダイヤモンド・750PG・18.8g</span></figcaption></figure>
       <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/bvlgari-serpenti-viper-earrings.webp" width="800" height="800" loading="lazy" alt="ブルガリ セルペンティ ヴァイパー ダイヤモンド イヤリング"></div><figcaption><span class="tile__brand">BVLGARI</span><span class="tile__name">セルペンティ ヴァイパー イヤリング</span><span class="tile__spec">ダイヤモンド・750PG・8.2g</span></figcaption></figure>
-      <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/chanel-coco-crush-ring.webp" width="800" height="800" loading="lazy" alt="シャネル ココクラッシュ ラージ ダイヤモンド リング"></div><figcaption><span class="tile__brand">Chanel</span><span class="tile__name">ココクラッシュ ラージ リング</span><span class="tile__spec">ダイヤモンド・750WG・16g</span></figcaption></figure>
+      <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/chanel-coco-crush-ring-clean.webp" width="800" height="800" loading="lazy" alt="シャネル ココクラッシュ ラージ ダイヤモンド リング"></div><figcaption><span class="tile__brand">Chanel</span><span class="tile__name">ココクラッシュ ラージ リング</span><span class="tile__spec">ダイヤモンド・750WG・16g</span></figcaption></figure>
     </div>
   </section>
 

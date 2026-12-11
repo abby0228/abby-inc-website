@@ -27,6 +27,65 @@
     'FRED': 'フレッド', 'Christian Dior': 'クリスチャン ディオール', 'PICCHIOTTI': 'ピキョッティ',
     'AUDEMARS PIGUET': 'オーデマ・ピゲ', 'ROLEX': 'ロレックス'
   };
+  // Photos that have been looked at: no serial number, certificate or stock tag in view. Best one first for each piece.
+  // A photo that is not listed here is never shown, unless the product has the store tag "website-ok".
+  var OK_TAG = 'website-ok';
+  var CHECKED = [
+    '38328739889232', '38328739758160', // MIKIMOTO ミキモト 象モチーフ ダイヤモンド 0.03ct ネックレス 750
+    '38328739987536', '38328740020304', // TASAKI タサキ パライバトルマリン・ダイヤモンド ネックレス 750WG ホ
+    '38328739594320', '38328739627088', // TASAKI タサキ ラベッロ ダイヤモンド 0.20ct ネックレス 750PG
+    '38328739201104', '38328739233872', // BVLGARI ブルガリ ブルガリブルガリ ダイヤモンド・オニキス ネックレス 75
+    '38347272880208', '38347272912976', // HERMES エルメス シェーヌダンクルハート ネックレス 750PG ピンクゴー
+    '38328738644048', '38328738676816', // CHAUMET ショーメ アノー ルビー #52 リング 750YG イエローゴール
+    '38328738512976', '38328738578512', // BVLGARI ブルガリ パール・ダイヤモンド イヤリング 750WG ホワイトゴー
+    '38328736055376', '38328736120912', // BVLGARI ブルガリ ビーゼロワン #57 リング 750PG ピンクゴールド 
+    '38328736612432', '38328736677968', // Van Cleef & Arpels ヴァン クリーフ＆アーペル フラワー ダイヤモンド #47 リング 
+    '38328737366096', '38328737398864', // BOUCHERON ブシュロン ルビー・ダイヤモンド ネックレス 750YG イエローゴ
+    '38328735498320', '38328735563856', // DAMIANI ダミアーニ エメラルド・ダイヤモンド #56 リング 750WG ホ
+    '38328738316368', '38328738381904', // PICCHIOTTI ピキョッティ ダイヤモンド・オニキス #52 リング 750WG ホ
+    '38328735105104', '38328735170640', // Cartier カルティエ トリニティ #53 リング 750 ゴールド 9.1g
+    '38328737562704', // Gimel ギメル ダイヤモンド 0.471ct #53 リング 750YG イ
+    '38304109789264', // Van Cleef & Arpels ヴァン クリーフ＆アーペル ゾディアック ラピス 双子座 ネックレス
+    '38304036520016', // Cartier カルティエ ラブアンリミテッド フレキシブル ブレスレット 750P
+    '38374087589968', '38374087622736', // Louis Vuitton ルイ・ヴィトン アンプラント #49 リング 750WG ホワイトゴ
+    '38334769692752', '38334769725520', // BOUCHERON ブシュロン キャトル ラディアン ピアス 750 ゴールド【箱・保付
+    '38328741101648', '38328741134416', // BVLGARI ブルガリ スピガ リング 750YG イエローゴールド【ケース付き】
+    '38195619528784', '38195619561552', // BVLGARI ブルガリ バード マルチカラーストーン・ダイヤモンド ブローチ 75
+    '38235855192144', '38235855224912', // Tiffany & Co. ティファニー カーブリンク ダイヤモンド ブレスレット 750YG 
+    '38235842674768', '38235842707536', // BOUCHERON ブシュロン セルパンボエム ラージ ダイヤモンド ネックレス 750
+    '38195650134096', '38195650166864', // Van Cleef & Arpels ヴァン クリーフ＆アーペル ヴィンテージA グレーマザーオブパール・
+    '38235843002448', '38235842969680', // Cartier カルティエ ディアマンレジェ ダイヤモンド ピアス 750WG ホワ
+    '38198082535504', '38198082601040', // Harry Winston ハリー・ウィンストン リリークラスター 6モチーフ ダイヤモンド ブ
+    '38195680837712', // Van Cleef & Arpels ヴァン クリーフ＆アーペル ソナタソリティア ダイヤモンド 1.37
+    '38195678904400', // Cartier カルティエ ラブ SM ダイヤモンド 17cm ブレスレット 750
+    '38374087131216', '38374087163984', // Van Cleef & Arpels ヴァン クリーフ＆アーペル ヴィンテージA マザーオブパール・ダイヤ
+    '38374094569552', '38374094602320', // Cartier カルティエ マイヨンパンテール #51 リング 750WG ホワイト
+    '38374095978576', '38374095945808', // Cartier カルティエ C2 #51 リング 750WG ホワイトゴールド 12
+    '38195624050768', '38195624083536', // Van Cleef & Arpels ヴァン クリーフ＆アーペル スウィートAパピヨン マザーオブパール 
+    '38374095749200', '38374095814736', // Cartier カルティエ トリニティ #56 リング 750 ゴールド 12.2g
+    '38374088802384', '38374088835152', // Cartier カルティエ ラブ ハーフダイヤ ダイヤモンド #49 リング 750
+    '38374094798928', '38374094831696', // BVLGARI ブルガリ ビーゼロワン 3バンド #49 リング 750WG ホワイ
+    '38374095355984', '38374095421520', // Cartier カルティエ C2 #59 リング 750 ゴールド 7.3g
+    '38374094372944', '38374094405712', // BVLGARI ブルガリ ビーゼロワン 1バンド マルチカラーストーン #53 リン
+    '38374095585360', '38374095618128', // BVLGARI ブルガリ ビーゼロワン 2バンド #52 リング 750WG ホワイ
+    '38374088245328', '38374088278096', // Cartier カルティエ ラブ #50 リング 750WG ホワイトゴールド 6.
+    '38374095224912', '38374095257680', // Cartier カルティエ ラブ #49 リング 750WG ホワイトゴールド 6.
+    '38374095028304', // Cartier カルティエ ラブ #49 リング 750WG ホワイトゴールド 6.
+    '38374094209104', // BVLGARI ブルガリ ビーゼロワン 1バンド #49 リング 750WG ホワイ
+    '38195668222032', '38195668287568', // Tiffany & Co. ティファニー オープンアトラス #58 リング 750WG ホワイト
+    '38374088638544', // Cartier カルティエ ラブ #49 リング 750WG ホワイトゴールド 7g
+    '38374088015952', '38374088048720', // Cartier カルティエ ラブ #48 リング 750WG ホワイトゴールド 3.
+    '38374087819344', '38374087786576', // Cartier カルティエ ミニラブ ダイヤモンド #47 リング 750YG イエ
+    '38374088474704', '38374088441936', // Cartier カルティエ マイヨンパンテール ダイヤモンド #49 リング 750
+    '38374087327824', // GUCCI グッチ オクタゴナル #7 リング 750PG ピンクゴールド 2.
+    '38196264894544', '38196264960080', // Cartier カルティエ ジュストアンクル #55 リング 750PG ピンクゴー
+    '38196261748816', '38196261879888', // Van Cleef & Arpels ヴァン クリーフ＆アーペル ヴィンテージA ピンクエナメル ネックレ
+    '38240834256976', // Cartier カルティエ エレファント ダイヤモンド・ルビー・エメラルド ブローチ
+    '38240847364176', '38240847396944', // BVLGARI ブルガリ セルペンティ ヴァイパー ダイヤモンド イヤリング 750
+  ];
+  // the serial on this piece shows in every photo: use our own copy, where it has been smoothed over
+  var OWN_COPY = { '38304109789264': '/assets/img/photos/van-cleef-zodiaque-clean-800.webp' };
+
   var NOT_JEWELLERY = /時計|ウォッチ|バッグ|財布|watch|bag|wallet/i;
   var METAL = /\b(750\/SS|750[A-Z]{0,2}|K18[A-Z]{0,2}|K14[A-Z]{0,2}|Pt\d{3}|SV\d{0,3}|SS)\b/;
   var METAL_WORDS = /(イエロー|ホワイト|ピンク)?ゴールド|プラチナ|シルバー|ステンレス|\b(Yellow|White|Pink|Rose)\s+Gold\b|\bGold\b|\bPlatinum\b|\bSilver\b|\bStainless( Steel)?\b/gi;
@@ -90,7 +149,7 @@
     ' products(first:$n, query:$q, sortKey: $s, reverse: true) { nodes {' +
     ' title vendor availableForSale tags' +
     ' featuredImage { url(transform:{maxWidth:800}) altText }' +
-    ' images(first: 2) { nodes { url(transform:{maxWidth:800}) small: url(transform:{maxWidth:40}) } } } } }';
+    ' images(first: 12) { nodes { id url(transform:{maxWidth:800}) small: url(transform:{maxWidth:40}) } } } } }';
 
   function ask(q, n, sort) {
     return fetch(API, {
@@ -106,8 +165,8 @@
       !NOT_JEWELLERY.test(p.title);
   }
 
-  // Intake photos (dark tray, internal stock tag in view) must never appear here. Studio photos have a light
-  // background, so the edge of each picture is measured; anything dark, or that cannot be measured, is left out.
+  // A second safeguard for tagged products: intake photos (dark tray, stock tag in view) have a dark edge, studio
+  // photos a light one. Anything dark, or that cannot be measured, is left out.
   function isStudio(url) {
     return new Promise(function (done) {
       var img = new Image(), timer = setTimeout(function () { done(false); }, 8000);
@@ -131,12 +190,18 @@
     });
   }
 
-  function onlyStudio(list) {
+  // keeps the photos that may be shown, and leaves out pieces that have none
+  function onlyChecked(list) {
     return Promise.all(list.map(function (p) {
-      var im = (p.images && p.images.nodes) || [];
-      return Promise.all(im.map(function (i) { return isStudio(i.small); })).then(function (ok) {
-        if (!ok[0]) return null;
-        if (!ok[1]) im.length = 1;
+      var all = (p.images && p.images.nodes) || [];
+      var ok = all.map(function (i) { var n = String(i.id).split('/').pop(); return { url: OWN_COPY[n] || i.url, at: CHECKED.indexOf(n) }; })
+        .filter(function (i) { return i.at > -1; }).sort(function (x, y) { return x.at - y.at; });
+      if (ok.length) { p.images.nodes = ok.slice(0, 2); return p; }
+      if ((p.tags || []).indexOf(OK_TAG) < 0) return null;
+      var first = all.slice(0, 2);
+      return Promise.all(first.map(function (i) { return isStudio(i.small); })).then(function (light) {
+        if (!light[0]) return null;
+        p.images.nodes = light[1] ? first : first.slice(0, 1);
         return p;
       });
     })).then(function (l) { return l.filter(Boolean); });
@@ -155,14 +220,14 @@
 
   // featured: tagged pieces first, topped up with the most valuable pieces for sale
   function loadFeatured() {
-    return cached('abby-a4-' + (EN ? 'en' : 'ja'), function () {
+    return cached('abby-a5-' + (EN ? 'en' : 'ja'), function () {
       return ask('tag:' + TAG + ' AND available_for_sale:true', 30).then(function (list) {
         list = list.filter(usable);
-        if (list.length >= 12) return onlyStudio(list.slice(0, 24));
+        if (list.length >= 12) return onlyChecked(list.slice(0, 24));
         return ask('available_for_sale:true', 60).then(function (all) {
           var seen = {};
           list.forEach(function (p) { seen[p.title] = 1; });
-          return onlyStudio(list.concat(all.filter(function (p) { return usable(p) && !seen[p.title]; })).slice(0, 24));
+          return onlyChecked(list.concat(all.filter(function (p) { return usable(p) && !seen[p.title]; })).slice(0, 24));
         });
       });
     });
@@ -170,10 +235,10 @@
 
   // new: everything in stock now, newest arrivals first
   function loadNew(max) {
-    return cached('abby-a4-new-' + max + '-' + (EN ? 'en' : 'ja'), function () {
+    return cached('abby-a5-new-' + max + '-' + (EN ? 'en' : 'ja'), function () {
       return ask('available_for_sale:true', 250, 'CREATED_AT').then(function (all) {
         var seen = {};
-        return onlyStudio(all.filter(function (p) { if (!usable(p) || seen[p.title]) return false; seen[p.title] = 1; return true; }).slice(0, max));
+        return onlyChecked(all.filter(function (p) { if (!usable(p) || seen[p.title]) return false; seen[p.title] = 1; return true; }).slice(0, max));
       });
     });
   }
@@ -196,6 +261,7 @@
       var f = b.getAttribute('data-f');
       Array.prototype.forEach.call(box.querySelectorAll('.filter__btn'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
       Array.prototype.forEach.call(tiles, function (t) { t.hidden = f !== 'all' && t.getAttribute('data-type') !== f; });
+      if (grid.animate) grid.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
     });
   }
 
@@ -235,7 +301,7 @@
     if (!TOKEN || !grids.length || !window.fetch) return Promise.resolve();
     return Promise.all(Array.prototype.map.call(grids, function (grid) {
       var kind = grid.getAttribute('data-showcase'), job = kind === 'all' ? loadNew(250) : kind === 'new' ? loadNew(24) : loadFeatured();
-      return job.then(function (list) { (kind === 'all' ? fillAll : fill)(grid, list); addLinks(grid); })
+      return job.then(function (list) { (kind === 'all' ? fillAll : fill)(grid, list); addLinks(grid); if (window.abbyReveal) window.abbyReveal(grid.querySelectorAll('.tile')); })
         .catch(function () { /* store unreachable: keep the static tiles */ });
     }));
   }

@@ -23,9 +23,9 @@
 <link rel="icon" href="/assets/img/brand/icons/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/img/brand/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/css/site.css?v=a4">
+<link rel="stylesheet" href="/assets/css/site.css?v=a5">
 <script>document.documentElement.classList.add('js')</script>
-<script src="/assets/js/site.js?v=a4" defer></script>
+<script src="/assets/js/site.js?v=a5" defer></script>
 <link rel="alternate" hreflang="ja" href="https://abby-inc.com/sales-support/">
 <link rel="alternate" hreflang="en" href="https://abby-inc.com/en/sales-support/">
 <link rel="alternate" hreflang="x-default" href="https://abby-inc.com/sales-support/">
@@ -54,15 +54,19 @@
     <span class="brand__mark"><img src="/assets/img/brand/cat-mark.webp" alt="" width="88" height="88"></span>
     <span class="brand__word">abby</span>
   </a>
-  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">メニュー</button>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle__label">メニュー</span><span class="nav-toggle__icon" aria-hidden="true"></span></button>
   <nav class="nav" id="site-nav" aria-label="メインメニュー">
-    <a href="/wholesale/">ジュエリー販売</a>
-    <a href="/stock/">在庫</a>
-    <a href="/kaitori/">買取</a>
-    <a href="/sales-support/" aria-current="page">営業支援</a>
-    <a href="/company/">会社情報</a>
-    <a class="lang" href="/en/sales-support/" lang="en" hreflang="en">English</a>
-    <a href="/contact/">お問い合わせ</a>
+    <ul class="nav__main">
+      <li><a href="/wholesale/">ジュエリー販売</a></li>
+      <li><a href="/stock/">在庫</a></li>
+      <li><a href="/kaitori/">買取</a></li>
+      <li><a href="/sales-support/" aria-current="page">営業支援</a></li>
+      <li><a href="/company/">会社情報</a></li>
+    </ul>
+    <ul class="nav__side">
+      <li class="nav__lang"><a class="lang" href="/en/sales-support/" lang="en" hreflang="en">English</a></li>
+      <li class="nav__cta"><a href="/contact/">お問い合わせ</a></li>
+    </ul>
     <div class="nav__contact">
       <a class="num" href="tel:0364163142">03-6416-3142</a>
       <a href="mailto:info@abby-inc.com">info@abby-inc.com</a>

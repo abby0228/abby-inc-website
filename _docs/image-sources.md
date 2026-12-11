@@ -30,3 +30,5 @@ They remain in git history if ever needed.
 ## Not used: Google Drive 会社管理 商品写真
 
 The Drive folder (36 items) holds intake photos: each piece on a black tray with an internal stock tag attached. They were not used on the site, because the tags show internal stock numbers and the photos do not match the white studio shots. Use the Shopify studio photos instead.
+
+Files ending in `-clean` are the same photos with the engraved serial number smoothed over. Do not put the originals back.

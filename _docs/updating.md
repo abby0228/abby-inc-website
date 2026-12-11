@@ -44,7 +44,7 @@ node scripts/build.mjs
 
 1. Pick pieces from the Shopify store that have a white studio photo (not the Drive intake photos, which show stock tags).
 2. Save each photo as an 800×800 WebP in `assets/img/products/`, named `brand-model-type.webp`
-   (for example `cartier-love-bracelet-diamond.webp`): the name helps image search.
+   (for example `cartier-love-bracelet-diamond-clean.webp`): the name helps image search.
 3. Edit the `<figure class="tile">` entries in `index.html` and `wholesale/index.html`: brand, name, spec line
    and an `alt` that says brand + model + type in Japanese.
 4. Add the English name, spec and alt to `tool/en/common.mjs`, then run `node tool/translate.mjs home`
@@ -86,8 +86,9 @@ Until then that one character shows in the phone's or computer's own font.
 - `/stock/` (在庫) lists every piece for sale in the store that has a photo, newest first, with type filters. The type
   comes from the product title (リング, ネックレス, ブレスレット, ピアス/イヤリング, ブローチ). The wholesale page shows the newest few.
 - The second store photo of a piece appears when a mouse pointer is over it, so keep the first two photos clean
-  (no tags, certificates or serial numbers). Photos with a dark background (intake photos on the tray) are left out
-  automatically; the piece appears once its first photo is a light studio photo.
+  (no tags, certificates or serial numbers). A photo is shown only if it is on the checked list
+  (`CHECKED` in `assets/js/showcase.js`) or the product has the store tag `website-ok`. Add that tag only after looking at
+  its first two photos: no serial number, certificate or stock tag. New pieces stay off the site until then.
 - The large piece on the top page (Cartier elephant) is fixed. Its enquiry link hides once the piece is sold; replace
   the photo and text in `index.html` and `tool/en/home.mjs` when that happens.
 - Fonts: Zen Old Mincho (headings), Zen Kaku Gothic New (text), Young Serif (logo). Colours are at the top of `assets/css/site.css`.

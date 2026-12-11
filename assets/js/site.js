@@ -7,16 +7,56 @@
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('site-nav');
   if (toggle && nav) {
+    var label = toggle.querySelector('.nav-toggle__label');
     toggle.addEventListener('click', function () {
       var open = nav.classList.toggle('is-open');
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      toggle.textContent = EN ? (open ? 'Close' : 'Menu') : (open ? '閉じる' : 'メニュー');
+      label.textContent = EN ? (open ? 'Close' : 'Menu') : (open ? '閉じる' : 'メニュー');
       root.classList.toggle('menu-open', open);
+      [document.querySelector('main'), document.querySelector('.site-footer')].forEach(function (e) { if (e) e.inert = open; });
     });
     window.addEventListener('resize', function () { if (innerWidth > 900 && nav.classList.contains('is-open')) toggle.click(); });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && nav.classList.contains('is-open')) { toggle.click(); toggle.focus(); }
     });
+  }
+
+  // Phone header: steps aside while reading down, comes back on the way up or when a link in it gets focus
+  var header = document.querySelector('.site-header');
+  if (header) {
+    var lastY = window.scrollY, headTick = false;
+    var placeHeader = function () {
+      headTick = false;
+      var y = Math.max(0, window.scrollY);
+      if (Math.abs(y - lastY) < 8) return;
+      header.classList.toggle('is-away', y > lastY && y > 240 && !root.classList.contains('menu-open'));
+      lastY = y;
+    };
+    window.addEventListener('scroll', function () { if (!headTick) { headTick = true; requestAnimationFrame(placeHeader); } }, { passive: true });
+    header.addEventListener('focusin', function () { header.classList.remove('is-away'); });
+  }
+
+  // Things settle in once as they are reached (see "motion" in site.css). Only what is still below the screen
+  // is made to wait, so nothing is ever hidden without this script or with reduced motion.
+  window.abbyReveal = function () {};
+  if (window.IntersectionObserver && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    var seen = new IntersectionObserver(function (entries) {
+      var n = 0;
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.style.setProperty('--wait', Math.min(n++, 4) * 0.06 + 's');
+        e.target.classList.remove('is-waiting');
+        seen.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -6% 0px' });
+    window.abbyReveal = function (list) {
+      Array.prototype.forEach.call(list, function (e) {
+        if (e.getBoundingClientRect().top < window.innerHeight) return;
+        e.classList.add('is-waiting');
+        seen.observe(e);
+      });
+    };
+    window.abbyReveal(document.querySelectorAll('main section, .feature__ph, .company__cat, .co-band__cat, .tile'));
   }
 
   // Phone contact bar: appears after the first screen, steps aside for the enquiry form and the footer
@@ -99,12 +139,14 @@
     current = b.getAttribute('data-f'); open = false;
     box.querySelectorAll('.filter__btn').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
     show();
+    var list = rows[0].parentNode;
+    if (list.animate) list.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
   });
 })();
 
 // live showcase tiles (only on pages that have them)
 if (document.querySelector('[data-showcase]')) {
-  var sc = document.createElement('script'); sc.src = '/assets/js/showcase.js?v=a4'; sc.defer = true; document.head.appendChild(sc);
+  var sc = document.createElement('script'); sc.src = '/assets/js/showcase.js?v=a5'; sc.defer = true; document.head.appendChild(sc);
 }
 
 // Instagram posts (only where there is a grid for them)
