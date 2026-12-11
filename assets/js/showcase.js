@@ -31,6 +31,14 @@
   var METAL = /\b(750\/SS|750[A-Z]{0,2}|K18[A-Z]{0,2}|K14[A-Z]{0,2}|Pt\d{3}|SV\d{0,3}|SS)\b/;
   var METAL_WORDS = /(イエロー|ホワイト|ピンク)?ゴールド|プラチナ|シルバー|ステンレス|\b(Yellow|White|Pink|Rose)\s+Gold\b|\bGold\b|\bPlatinum\b|\bSilver\b|\bStainless( Steel)?\b/gi;
 
+  // how the store's brand names are written on this site
+  var BRAND = { 'HERMES': 'Hermès', 'CHANEL': 'Chanel', 'BOUCHERON': 'Boucheron', 'GRAFF': 'Graff', 'CHAUMET': 'Chaumet', 'PIAGET': 'Piaget',
+    'DAMIANI': 'Damiani', 'MIKIMOTO': 'Mikimoto', 'TASAKI': 'Tasaki', 'GUCCI': 'Gucci', 'FRED': 'Fred', 'PICCHIOTTI': 'Picchiotti',
+    'AUDEMARS PIGUET': 'Audemars Piguet', 'ROLEX': 'Rolex' };
+  // piece types for the filter on the stock page (first match wins: "earring" before "ring")
+  var TYPES = [['earrings', /ピアス|イヤリング|earring/i], ['necklace', /ネックレス|ペンダント|necklace|pendant/i], ['bracelet', /ブレス|バングル|bracelet|bangle/i], ['brooch', /ブローチ|brooch/i], ['ring', /リング|指輪|\bring\b/i]];
+  function typeOf(title) { for (var i = 0; i < TYPES.length; i++) if (TYPES[i][1].test(title)) return TYPES[i][0]; return 'other'; }
+
   function esc(s) {
     return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
   }
@@ -66,11 +74,13 @@
 
   function tile(p) {
     var info = parse(p.title, p.vendor);
-    var img = p.featuredImage;
-    var alt = (img && img.altText) || (p.vendor + ' ' + info.name);
-    return '<figure class="tile tile--live"><div class="tile__ph">' +
-      '<img src="' + esc(img.url) + '" width="800" height="800" loading="lazy" decoding="async" alt="' + esc(alt) + '">' +
-      '</div><figcaption><span class="tile__brand">' + esc(p.vendor) + '</span>' +
+    var img = { url: p.images.nodes[0].url, altText: p.featuredImage.altText }, brand = BRAND[p.vendor] || p.vendor;
+    var alt = (img && img.altText) || (brand + ' ' + info.name);
+    var second = p.images && p.images.nodes[1]; // another angle, shown under a mouse pointer
+    return '<figure class="tile tile--live" data-type="' + typeOf(p.title) + '"><div class="tile__ph">' +
+      '<img src="' + esc(img.url) + '" width="800" height="1000" loading="lazy" decoding="async" alt="' + esc(alt) + '">' +
+      (second ? '<img class="tile__alt" src="' + esc(second.url) + '" width="800" height="1000" loading="lazy" decoding="async" alt="">' : '') +
+      '</div><figcaption><span class="tile__brand" lang="en">' + esc(brand) + '</span>' +
       '<span class="tile__name">' + esc(info.name) + '</span>' +
       (info.spec ? '<span class="tile__spec">' + esc(info.spec) + '</span>' : '') +
       '</figcaption></figure>';
@@ -79,7 +89,8 @@
   var QUERY = 'query($q:String!,$n:Int!,$s:ProductSortKeys!) @inContext(country: JP, language: ' + (EN ? 'EN' : 'JA') + ') {' +
     ' products(first:$n, query:$q, sortKey: $s, reverse: true) { nodes {' +
     ' title vendor availableForSale tags' +
-    ' featuredImage { url(transform:{maxWidth:800, maxHeight:800}) altText } } } }';
+    ' featuredImage { url(transform:{maxWidth:800}) altText }' +
+    ' images(first: 2) { nodes { url(transform:{maxWidth:800}) small: url(transform:{maxWidth:40}) } } } } }';
 
   function ask(q, n, sort) {
     return fetch(API, {
@@ -95,6 +106,42 @@
       !NOT_JEWELLERY.test(p.title);
   }
 
+  // Intake photos (dark tray, internal stock tag in view) must never appear here. Studio photos have a light
+  // background, so the edge of each picture is measured; anything dark, or that cannot be measured, is left out.
+  function isStudio(url) {
+    return new Promise(function (done) {
+      var img = new Image(), timer = setTimeout(function () { done(false); }, 8000);
+      var end = function (ok) { clearTimeout(timer); done(ok); };
+      img.crossOrigin = 'anonymous';
+      img.onerror = function () { end(false); };
+      img.onload = function () {
+        try {
+          var S = 24, c = document.createElement('canvas'), x = c.getContext('2d');
+          c.width = c.height = S; x.drawImage(img, 0, 0, S, S);
+          var d = x.getImageData(0, 0, S, S).data, dark = 0, n = 0;
+          for (var i = 0; i < S * S; i++) {
+            var col = i % S, row = (i - col) / S;
+            if (col > 1 && col < S - 2 && row > 1 && row < S - 2) continue;
+            n++; if (d[i * 4] * 0.3 + d[i * 4 + 1] * 0.59 + d[i * 4 + 2] * 0.11 < 120) dark++;
+          }
+          end(dark / n < 0.25);
+        } catch (e) { end(false); }
+      };
+      img.src = url;
+    });
+  }
+
+  function onlyStudio(list) {
+    return Promise.all(list.map(function (p) {
+      var im = (p.images && p.images.nodes) || [];
+      return Promise.all(im.map(function (i) { return isStudio(i.small); })).then(function (ok) {
+        if (!ok[0]) return null;
+        if (!ok[1]) im.length = 1;
+        return p;
+      });
+    })).then(function (l) { return l.filter(Boolean); });
+  }
+
   function cached(key, make) {
     try {
       var c = JSON.parse(sessionStorage.getItem(key) || 'null');
@@ -108,30 +155,53 @@
 
   // featured: tagged pieces first, topped up with the most valuable pieces for sale
   function loadFeatured() {
-    return cached('abby-showcase-' + (EN ? 'en' : 'ja'), function () {
+    return cached('abby-a4-' + (EN ? 'en' : 'ja'), function () {
       return ask('tag:' + TAG + ' AND available_for_sale:true', 30).then(function (list) {
         list = list.filter(usable);
-        if (list.length >= 12) return list;
+        if (list.length >= 12) return onlyStudio(list.slice(0, 24));
         return ask('available_for_sale:true', 60).then(function (all) {
           var seen = {};
           list.forEach(function (p) { seen[p.title] = 1; });
-          return list.concat(all.filter(function (p) { return usable(p) && !seen[p.title]; }));
+          return onlyStudio(list.concat(all.filter(function (p) { return usable(p) && !seen[p.title]; })).slice(0, 24));
         });
       });
     });
   }
 
   // new: everything in stock now, newest arrivals first
-  function loadNew() {
-    return cached('abby-showcase-new-' + (EN ? 'en' : 'ja'), function () {
-      return ask('available_for_sale:true', 60, 'CREATED_AT').then(function (all) {
+  function loadNew(max) {
+    return cached('abby-a4-new-' + max + '-' + (EN ? 'en' : 'ja'), function () {
+      return ask('available_for_sale:true', 250, 'CREATED_AT').then(function (all) {
         var seen = {};
-        return all.filter(function (p) { if (!usable(p) || seen[p.title]) return false; seen[p.title] = 1; return true; });
+        return onlyStudio(all.filter(function (p) { if (!usable(p) || seen[p.title]) return false; seen[p.title] = 1; return true; }).slice(0, max));
       });
     });
   }
 
+  // the stock page shows every piece, with a filter by type
+  function fillAll(grid, list) {
+    if (!list.length) return;
+    grid.innerHTML = list.map(tile).join('');
+    var box = document.querySelector('[data-stock-filter]');
+    if (!box) return;
+    var tiles = grid.querySelectorAll('.tile');
+    Array.prototype.forEach.call(box.querySelectorAll('.filter__btn'), function (b) {
+      var f = b.getAttribute('data-f');
+      b.hidden = f !== 'all' && !grid.querySelector('[data-type="' + f + '"]');
+    });
+    box.hidden = false;
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('.filter__btn');
+      if (!b) return;
+      var f = b.getAttribute('data-f');
+      Array.prototype.forEach.call(box.querySelectorAll('.filter__btn'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      Array.prototype.forEach.call(tiles, function (t) { t.hidden = f !== 'all' && t.getAttribute('data-type') !== f; });
+    });
+  }
+
   function fill(grid, list) {
+    var skip = grid.getAttribute('data-showcase-skip'); // pieces already shown large on the same page
+    if (skip) { skip = new RegExp(skip, 'i'); list = list.filter(function (p) { return !skip.test(p.title); }); }
     var slots = grid.querySelectorAll('figure.tile');
     var offset = +grid.getAttribute('data-showcase-offset') || 0;
     var picks = list.slice(offset).concat(list.slice(0, offset));
@@ -164,10 +234,18 @@
     Array.prototype.forEach.call(grids, addLinks);
     if (!TOKEN || !grids.length || !window.fetch) return Promise.resolve();
     return Promise.all(Array.prototype.map.call(grids, function (grid) {
-      var load = grid.getAttribute('data-showcase') === 'new' ? loadNew : loadFeatured;
-      return load().then(function (list) { fill(grid, list); addLinks(grid); })
+      var kind = grid.getAttribute('data-showcase'), job = kind === 'all' ? loadNew(250) : kind === 'new' ? loadNew(24) : loadFeatured();
+      return job.then(function (list) { (kind === 'all' ? fillAll : fill)(grid, list); addLinks(grid); })
         .catch(function () { /* store unreachable: keep the static tiles */ });
     }));
+  }
+
+  // the large piece on the home page: once it is sold, drop its enquiry link
+  var feature = document.querySelector('[data-feature]');
+  if (feature && TOKEN && window.fetch) {
+    ask(feature.getAttribute('data-feature') + ' AND available_for_sale:true', 1).then(function (l) {
+      if (!l.length) feature.querySelector('.link').hidden = true;
+    }).catch(function () { /* store unreachable: leave it */ });
   }
 
   window.abbyShowcase = { run: run, parse: parse, setToken: function (t) { TOKEN = t; } };

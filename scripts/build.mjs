@@ -63,8 +63,8 @@ for (const file of pages(root)) {
       out = out.replace(/<a href="([^"]+)">/g, (m, href) => href === section && href !== '/' && href !== '/en/' ? `<a href="${href}" aria-current="page">` : m);
     }
     // phone contact bar: sales support and wholesale pages lead to their own enquiry, every other page to the selling enquiry
-    if (name === 'footer') out = out.replace('<!-- cta -->', jaUrl.startsWith('/wholesale/')
-      ? `<a class="callbar__cta" href="${en ? '/en' : ''}/contact/?type=wholesale">${en ? 'Wholesale enquiry' : '卸販売のご相談'}</a>`
+    if (name === 'footer') out = out.replace('<!-- cta -->', /^\/(wholesale|stock)\//.test(jaUrl)
+      ? `<a class="callbar__cta" href="${en ? '/en' : ''}/contact/?type=wholesale">${en ? 'Buying enquiry' : '販売のご相談'}</a>`
       : jaUrl.startsWith('/sales-support/')
       ? `<a class="callbar__cta" href="${en ? '/en' : ''}/contact/?type=sales">${en ? 'Sales enquiry' : '営業支援のご相談'}</a>`
       : `<a class="callbar__cta" href="${en ? '/en' : ''}/contact/?type=kaitori">${en ? 'Sell to us' : '買取のご相談'}</a>`);
@@ -99,7 +99,7 @@ console.log(`updated ${changed} page(s)`);
     if (!fs.existsSync(file)) return m;
     m = `<url><loc>${SITE}${url}</loc><lastmod>${latest(changedOn(rel), shared)}</lastmod>`;
     const html = fs.readFileSync(file, 'utf8');
-    const srcs = [...new Set([...html.matchAll(/<img[^>]*src="(\/assets\/img\/(?:products\/[^"]+|brand\/cat-large\.webp))"/g)].map(x => x[1]))];
+    const srcs = [...new Set([...html.matchAll(/<img[^>]*src="(\/assets\/img\/(?:(?:products|photos)\/[^"]+|brand\/cat-large\.webp))"/g)].map(x => x[1]))];
     return m + srcs.map(s => `\n    <image:image><image:loc>${SITE}${s}</image:loc></image:image>`).join('');
   });
   fs.writeFileSync(smPath, sm);

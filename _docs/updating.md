@@ -22,9 +22,9 @@ node scripts/build.mjs
 
 ## Showcase pieces (live from the Shopify store)
 
-`assets/js/showcase.js` reads the store when a visitor opens the top page or the wholesale page.
+`assets/js/showcase.js` reads the store when a visitor opens the top page, the stock page or the wholesale page.
 
-- **Showcase tiles** (top page "在庫から", wholesale page "ただいまの在庫"): products tagged
+- **Showcase tiles** (top page "在庫より"): products tagged
   `website-showcase` that are still for sale, most valuable first. If fewer than 12 are tagged, the most
   valuable jewellery for sale fills the rest. Sold pieces drop out by themselves. Prices are never shown.
   To feature a piece, add the tag `website-showcase` to it in Shopify admin; remove the tag to take it off.
@@ -80,3 +80,15 @@ The fonts are saved in `assets/fonts/` and hold only the characters the site use
 When new text uses a character they do not have, `node scripts/build.mjs` prints a `FONTS:` line. Then run
 `node scripts/fonts.mjs` (needs internet), raise the `?v=` number on `site.css`, and build again.
 Until then that one character shows in the phone's or computer's own font.
+
+## Design (catalogue look, from 2026-12-11)
+
+- `/stock/` (在庫) lists every piece for sale in the store that has a photo, newest first, with type filters. The type
+  comes from the product title (リング, ネックレス, ブレスレット, ピアス/イヤリング, ブローチ). The wholesale page shows the newest few.
+- The second store photo of a piece appears when a mouse pointer is over it, so keep the first two photos clean
+  (no tags, certificates or serial numbers). Photos with a dark background (intake photos on the tray) are left out
+  automatically; the piece appears once its first photo is a light studio photo.
+- The large piece on the top page (Cartier elephant) is fixed. Its enquiry link hides once the piece is sold; replace
+  the photo and text in `index.html` and `tool/en/home.mjs` when that happens.
+- Fonts: Zen Old Mincho (headings), Zen Kaku Gothic New (text), Young Serif (logo). Colours are at the top of `assets/css/site.css`.
+- Instagram posts are on the stock page.

@@ -1,4 +1,4 @@
-// Refresh the public figures (items handled, brands, jewellery share) from the sales ledger CSV.
+// Refresh the public figures (brands, jewellery share; the number of items is no longer shown) from the sales ledger CSV.
 //
 //   node scripts/update-figures.mjs "C:/Users/robin/Downloads/会社管理 売上YYYYMMDD.csv"
 //

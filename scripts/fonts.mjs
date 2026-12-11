@@ -91,6 +91,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   add(text, (await stockNames()).normalize('NFKC'));
   add(text, '，．：；！？（）「」『』【】〜～・…—–’“”éèêëÉÈàçöü×¥￥');
   const latin = ' ' + [...new Set([...display, ...text])].filter(c => c > ' ' && c !== '\u00a0' && c < '\u0250' || '–—’‘“”·•'.includes(c)).sort().join('');
+  for (let c = 0x21; c < 0x7f; c++) display.add(String.fromCharCode(c)); // brand names and figures
+  add(display, 'éèêëàçöü’–、。・ー');
   const mincho = sorted(display);
   // text font in three files: the English pages' characters, everyday Japanese, and the rest (legal pages, stock names).
   // A browser loads only the files a page needs.
@@ -99,17 +101,22 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   for (const c of en) main.delete(c);
   for (const c of en) text.add(c);
   const rest = new Set([...text].filter(c => !main.has(c) && !en.has(c)));
-  await font('noto-sans-jp-latin.woff2', 'Noto+Sans+JP:wght@400..600', sorted(en));
-  await font('noto-sans-jp.woff2', 'Noto+Sans+JP:wght@400..600', sorted(main));
-  await font('noto-sans-jp-more.woff2', 'Noto+Sans+JP:wght@400..600', sorted(rest));
+  const G = 'Zen+Kaku+Gothic+New:wght@';
+  await font('zen-gothic-latin.woff2', G + 400, sorted(en));
+  await font('zen-gothic.woff2', G + 400, sorted(main));
+  await font('zen-gothic-more.woff2', G + 400, sorted(rest));
+  await font('zen-gothic-medium-latin.woff2', G + 500, sorted(en));
+  await font('zen-gothic-medium.woff2', G + 500, sorted(main));
+  await font('zen-mincho.woff2', 'Zen+Old+Mincho:wght@400', mincho);
+  await font('young-serif.woff2', 'Young+Serif', latin);
   const range = set => [...set].map(c => c.codePointAt(0)).sort((a, b) => a - b).reduce((o, n) => { const l = o[o.length - 1]; if (l && l[1] === n - 1) l[1] = n; else o.push([n, n]); return o; }, []).map(([a, b]) => 'U+' + a.toString(16) + (b > a ? '-' + b.toString(16) : '')).join(',');
   const hash = f => createHash('sha1').update(fs.readFileSync(path.join(root, 'assets/fonts', f))).digest('hex').slice(0, 8);
   const face = (family, file, weight, set) => `@font-face{font-family:"${family}";src:url("/assets/fonts/${file}?${hash(file)}") format("woff2");font-weight:${weight};font-style:normal;font-display:swap;unicode-range:${range(set)}}\n`;
-  const css = '/* @fonts: written by scripts/fonts.mjs */\n' + face('Young Serif', 'young-serif.woff2', 400, latin) + face('Shippori Mincho B1', 'shippori-mincho.woff2', 600, mincho) +
-    face('Noto Sans JP', 'noto-sans-jp-latin.woff2', '400 600', en) + face('Noto Sans JP', 'noto-sans-jp.woff2', '400 600', main) + face('Noto Sans JP', 'noto-sans-jp-more.woff2', '400 600', rest) + '/* /@fonts */\n';
+  const Z = 'Zen Kaku Gothic New';
+  const css = '/* @fonts: written by scripts/fonts.mjs */\n' + face('Young Serif', 'young-serif.woff2', 400, latin) + face('Zen Old Mincho', 'zen-mincho.woff2', 400, mincho) +
+    face(Z, 'zen-gothic-latin.woff2', 400, en) + face(Z, 'zen-gothic.woff2', 400, main) + face(Z, 'zen-gothic-more.woff2', '400 500', rest) +
+    face(Z, 'zen-gothic-medium-latin.woff2', 500, en) + face(Z, 'zen-gothic-medium.woff2', 500, main) + '/* /@fonts */\n';
   const cssFile = path.join(root, 'assets/css/site.css');
   fs.writeFileSync(cssFile, css + fs.readFileSync(cssFile, 'utf8').replace(/\r\n/g, '\n').replace(/\/\* @fonts[\s\S]*?\/\* \/@fonts \*\/\n/, ''));
-  await font('shippori-mincho.woff2', 'Shippori+Mincho+B1:wght@600', mincho);
-  await font('young-serif.woff2', 'Young+Serif', latin);
   fs.writeFileSync(LIST, JSON.stringify({ text: sorted(text), display: mincho, none: '' }, null, 1) + '\n');
 }

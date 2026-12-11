@@ -1,20 +1,20 @@
 # 株式会社abby（アビー） / abby Inc.
 
-> 東京都渋谷区代官山の会社です。ブランドジュエリー・宝石の買取と業者様への卸販売（リユース事業）、企業の営業代行・営業支援（営業支援事業）を行っています。
-> abby Inc. is a company in Daikanyama, Shibuya, Tokyo. We buy branded jewellery and gemstones, supply dealers wholesale, and provide outsourced sales and sales support to companies.
+> 東京都渋谷区代官山の会社です。国内外の業者様へのブランドジュエリー販売と、ジュエリー・宝石の買取（リユース事業）、企業の営業代行・営業支援（営業支援事業）を行っています。
+> abby Inc. is a company in Daikanyama, Shibuya, Tokyo. We sell branded jewellery to dealers in Japan and abroad, buy jewellery and gemstones, and provide outsourced sales and sales support to companies.
 
 - 社名: 株式会社abby（アビー）。表記ゆれ: abby、ABBY、アビー、株式会社アビー、abby Inc.
 - 設立: 2026年2月
 - 本店: 〒150-0034 東京都渋谷区代官山町11-12 Cozy Place代官山 5階
-- 電話: 03-6416-3142（9:00–20:00） / メール: info@abby-inc.com / LINE: https://lin.ee/yBD59DW
+- 電話: 03-6416-3142（10:00–19:00） / メール: info@abby-inc.com / LINE: https://lin.ee/yBD59DW
 - 古物商許可: 東京都公安委員会 第303312617887号
 
-## リユース事業（買取・卸販売）
+## リユース事業（ブランドジュエリー販売・買取）
 
-- [リユース事業](https://abby-inc.com/reuse/): 買取と卸販売の概要、取扱ブランド、取扱実績。
+- [リユース事業](https://abby-inc.com/reuse/): 販売と買取の概要、取扱ブランド。
 - [買取](https://abby-inc.com/kaitori/): カルティエ、ヴァン クリーフ＆アーペル、ハリー・ウィンストン、ブルガリ、ティファニーなどのジュエリー、宝石、18金・プラチナ製品の買取。店頭買取（代官山・事前予約制）・出張買取・宅配買取。査定料・出張費・送料（当社への発送分）無料。査定後のキャンセル可、出張買取はクーリング・オフ対応。
-- [卸販売](https://abby-inc.com/wholesale/): 業者様・法人様向けの卸販売（国内外）。商品ごとにお見積り。法人様は与信審査のうえ後払い可。
-- 取扱実績: 買取・販売で11,000点以上のジュエリー・時計・バッグ。
+- [ブランドジュエリー販売](https://abby-inc.com/wholesale/): 業者様・法人様向けの卸販売（国内外）。商品ごとにお見積り。法人様は与信審査のうえ後払い可。
+- 取扱: 82ブランド。取り扱うお品物の98%がジュエリー。
 
 ## 営業支援事業
 
@@ -31,4 +31,4 @@
 - [トップ](https://abby-inc.com/) / [English](https://abby-inc.com/en/)
 - [会社情報](https://abby-inc.com/company/) / [Company profile](https://abby-inc.com/en/company/)
 - [お問い合わせ](https://abby-inc.com/contact/) / [Contact](https://abby-inc.com/en/contact/)
-- [Jewellery & reuse](https://abby-inc.com/en/reuse/) / [Sell to us](https://abby-inc.com/en/kaitori/) / [Wholesale](https://abby-inc.com/en/wholesale/) / [Sales support](https://abby-inc.com/en/sales-support/)
+- [Jewellery & reuse](https://abby-inc.com/en/reuse/) / [Sell to us](https://abby-inc.com/en/kaitori/) / [Jewellery sales](https://abby-inc.com/en/wholesale/) / [Sales support](https://abby-inc.com/en/sales-support/)

@@ -1,7 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://abby-inc.com/</loc><lastmod>2026-12-10</lastmod>
-    <image:image><image:loc>https://abby-inc.com/assets/img/brand/cat-large.webp</image:loc></image:image>
+  <url><loc>https://abby-inc.com/</loc><lastmod>2026-12-11</lastmod>
+    <image:image><image:loc>https://abby-inc.com/assets/img/photos/tiffany-curb-link.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/photos/cartier-elephant.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/bvlgari-bird-brooch-diamond.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/van-cleef-zodiaque-necklace.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/van-cleef-sonate-solitaire-ring.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/harry-winston-lily-cluster-bracelet.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/van-cleef-alhambra-bracelet.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/van-cleef-frivole-ring.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/cartier-love-bracelet-diamond.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/bvlgari-serpenti-viper-earrings.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/photos/harry-winston-lily.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/brand/cat-large.webp</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://abby-inc.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://abby-inc.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://abby-inc.com/"/>
+  </url>
+  <url><loc>https://abby-inc.com/reuse/</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://abby-inc.com/reuse/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://abby-inc.com/en/reuse/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://abby-inc.com/reuse/"/>
+  </url>
+  <url><loc>https://abby-inc.com/kaitori/</loc><lastmod>2026-12-11</lastmod>
+    <image:image><image:loc>https://abby-inc.com/assets/img/photos/van-cleef-zodiaque.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/cartier-love-bracelet-diamond.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/van-cleef-sonate-solitaire-ring.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/rolex-daytona-116500ln.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/hermes-birkin-25.webp</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://abby-inc.com/kaitori/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://abby-inc.com/en/kaitori/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://abby-inc.com/kaitori/"/>
+  </url>
+  <url><loc>https://abby-inc.com/wholesale/</loc><lastmod>2026-12-11</lastmod>
+    <image:image><image:loc>https://abby-inc.com/assets/img/photos/bvlgari-spiga.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/cartier-elephant-brooch.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/van-cleef-sonate-solitaire-ring.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/harry-winston-lily-cluster-bracelet.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/van-cleef-zodiaque-necklace.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/bvlgari-bird-brooch-diamond.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/van-cleef-alhambra-bracelet.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/tiffany-curb-link-bracelet.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/chanel-coco-crush-ring.webp</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://abby-inc.com/wholesale/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://abby-inc.com/en/wholesale/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://abby-inc.com/wholesale/"/>
+  </url>
+  <url><loc>https://abby-inc.com/stock/</loc><lastmod>2026-12-11</lastmod>
     <image:image><image:loc>https://abby-inc.com/assets/img/products/bvlgari-bird-brooch-diamond.webp</image:loc></image:image>
     <image:image><image:loc>https://abby-inc.com/assets/img/products/cartier-elephant-brooch.webp</image:loc></image:image>
     <image:image><image:loc>https://abby-inc.com/assets/img/products/van-cleef-zodiaque-necklace.webp</image:loc></image:image>
@@ -12,70 +57,84 @@
     <image:image><image:loc>https://abby-inc.com/assets/img/products/van-cleef-frivole-ring.webp</image:loc></image:image>
     <image:image><image:loc>https://abby-inc.com/assets/img/products/cartier-love-bracelet-diamond.webp</image:loc></image:image>
     <image:image><image:loc>https://abby-inc.com/assets/img/products/bvlgari-serpenti-viper-earrings.webp</image:loc></image:image>
-    <image:image><image:loc>https://abby-inc.com/assets/img/products/chanel-coco-crush-ring.webp</image:loc></image:image>
-    <image:image><image:loc>https://abby-inc.com/assets/img/products/rolex-daytona-116500ln.webp</image:loc></image:image>
-    <image:image><image:loc>https://abby-inc.com/assets/img/products/audemars-piguet-royal-oak-15550or.webp</image:loc></image:image>
-    <image:image><image:loc>https://abby-inc.com/assets/img/products/hermes-birkin-25.webp</image:loc></image:image>
-    <image:image><image:loc>https://abby-inc.com/assets/img/products/chanel-matelasse-30.webp</image:loc></image:image>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://abby-inc.com/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://abby-inc.com/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://abby-inc.com/"/>
-  </url>
-  <url><loc>https://abby-inc.com/reuse/</loc><lastmod>2026-12-10</lastmod>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://abby-inc.com/reuse/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://abby-inc.com/en/reuse/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://abby-inc.com/reuse/"/>
-  </url>
-  <url><loc>https://abby-inc.com/kaitori/</loc><lastmod>2026-12-10</lastmod>
-    <image:image><image:loc>https://abby-inc.com/assets/img/products/van-cleef-frivole-ring.webp</image:loc></image:image>
-    <image:image><image:loc>https://abby-inc.com/assets/img/products/cartier-love-bracelet-diamond.webp</image:loc></image:image>
-    <image:image><image:loc>https://abby-inc.com/assets/img/products/van-cleef-sonate-solitaire-ring.webp</image:loc></image:image>
-    <image:image><image:loc>https://abby-inc.com/assets/img/products/rolex-daytona-116500ln.webp</image:loc></image:image>
-    <image:image><image:loc>https://abby-inc.com/assets/img/products/hermes-birkin-25.webp</image:loc></image:image>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://abby-inc.com/kaitori/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://abby-inc.com/en/kaitori/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://abby-inc.com/kaitori/"/>
-  </url>
-  <url><loc>https://abby-inc.com/wholesale/</loc><lastmod>2026-12-10</lastmod>
-    <image:image><image:loc>https://abby-inc.com/assets/img/products/cartier-elephant-brooch.webp</image:loc></image:image>
-    <image:image><image:loc>https://abby-inc.com/assets/img/products/van-cleef-sonate-solitaire-ring.webp</image:loc></image:image>
-    <image:image><image:loc>https://abby-inc.com/assets/img/products/harry-winston-lily-cluster-bracelet.webp</image:loc></image:image>
-    <image:image><image:loc>https://abby-inc.com/assets/img/products/bvlgari-bird-brooch-diamond.webp</image:loc></image:image>
-    <image:image><image:loc>https://abby-inc.com/assets/img/products/van-cleef-alhambra-bracelet.webp</image:loc></image:image>
-    <image:image><image:loc>https://abby-inc.com/assets/img/products/tiffany-curb-link-bracelet.webp</image:loc></image:image>
-    <image:image><image:loc>https://abby-inc.com/assets/img/products/chanel-coco-crush-ring.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/chanel-coco-crush-ring.webp</image:loc></image:image>
     <xhtml:link rel="alternate" hreflang="ja" href="https://abby-inc.com/wholesale/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://abby-inc.com/en/wholesale/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://abby-inc.com/wholesale/"/>
   </url>
-  <url><loc>https://abby-inc.com/sales-support/</loc><lastmod>2026-12-10</lastmod>
+  <url><loc>https://abby-inc.com/sales-support/</loc><lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://abby-inc.com/sales-support/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://abby-inc.com/en/sales-support/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://abby-inc.com/sales-support/"/>
   </url>
-  <url><loc>https://abby-inc.com/company/</loc><lastmod>2026-12-10</lastmod>
+  <url><loc>https://abby-inc.com/company/</loc><lastmod>2026-12-11</lastmod>
     <image:image><image:loc>https://abby-inc.com/assets/img/brand/cat-large.webp</image:loc></image:image>
     <xhtml:link rel="alternate" hreflang="ja" href="https://abby-inc.com/company/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://abby-inc.com/en/company/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://abby-inc.com/company/"/>
   </url>
-  <url><loc>https://abby-inc.com/contact/</loc><lastmod>2026-12-10</lastmod>
+  <url><loc>https://abby-inc.com/contact/</loc><lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://abby-inc.com/contact/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://abby-inc.com/en/contact/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://abby-inc.com/contact/"/>
   </url>
-  <url><loc>https://abby-inc.com/privacy/</loc><lastmod>2026-12-10</lastmod>
+  <url><loc>https://abby-inc.com/privacy/</loc><lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://abby-inc.com/privacy/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://abby-inc.com/en/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://abby-inc.com/privacy/"/>
   </url>
-  <url><loc>https://abby-inc.com/tokusho/</loc><lastmod>2026-12-10</lastmod>
+  <url><loc>https://abby-inc.com/tokusho/</loc><lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://abby-inc.com/tokusho/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://abby-inc.com/en/tokusho/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://abby-inc.com/tokusho/"/>
   </url>
-  <url><loc>https://abby-inc.com/en/</loc><lastmod>2026-12-10</lastmod>
-    <image:image><image:loc>https://abby-inc.com/assets/img/brand/cat-large.webp</image:loc></image:image>
+  <url><loc>https://abby-inc.com/en/</loc><lastmod>2026-12-11</lastmod>
+    <image:image><image:loc>https://abby-inc.com/assets/img/photos/tiffany-curb-link.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/photos/cartier-elephant.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/bvlgari-bird-brooch-diamond.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/van-cleef-zodiaque-necklace.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/van-cleef-sonate-solitaire-ring.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/harry-winston-lily-cluster-bracelet.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/van-cleef-alhambra-bracelet.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/van-cleef-frivole-ring.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/cartier-love-bracelet-diamond.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/bvlgari-serpenti-viper-earrings.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/photos/harry-winston-lily.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/brand/cat-large.webp</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://abby-inc.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://abby-inc.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://abby-inc.com/"/>
+  </url>
+  <url><loc>https://abby-inc.com/en/reuse/</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://abby-inc.com/reuse/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://abby-inc.com/en/reuse/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://abby-inc.com/reuse/"/>
+  </url>
+  <url><loc>https://abby-inc.com/en/kaitori/</loc><lastmod>2026-12-11</lastmod>
+    <image:image><image:loc>https://abby-inc.com/assets/img/photos/van-cleef-zodiaque.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/cartier-love-bracelet-diamond.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/van-cleef-sonate-solitaire-ring.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/rolex-daytona-116500ln.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/hermes-birkin-25.webp</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://abby-inc.com/kaitori/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://abby-inc.com/en/kaitori/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://abby-inc.com/kaitori/"/>
+  </url>
+  <url><loc>https://abby-inc.com/en/wholesale/</loc><lastmod>2026-12-11</lastmod>
+    <image:image><image:loc>https://abby-inc.com/assets/img/photos/bvlgari-spiga.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/cartier-elephant-brooch.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/van-cleef-sonate-solitaire-ring.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/harry-winston-lily-cluster-bracelet.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/van-cleef-zodiaque-necklace.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/bvlgari-bird-brooch-diamond.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/van-cleef-alhambra-bracelet.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/tiffany-curb-link-bracelet.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/chanel-coco-crush-ring.webp</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://abby-inc.com/wholesale/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://abby-inc.com/en/wholesale/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://abby-inc.com/wholesale/"/>
+  </url>
+  <url><loc>https://abby-inc.com/en/stock/</loc><lastmod>2026-12-11</lastmod>
     <image:image><image:loc>https://abby-inc.com/assets/img/products/bvlgari-bird-brooch-diamond.webp</image:loc></image:image>
     <image:image><image:loc>https://abby-inc.com/assets/img/products/cartier-elephant-brooch.webp</image:loc></image:image>
     <image:image><image:loc>https://abby-inc.com/assets/img/products/van-cleef-zodiaque-necklace.webp</image:loc></image:image>
@@ -86,64 +145,33 @@
     <image:image><image:loc>https://abby-inc.com/assets/img/products/van-cleef-frivole-ring.webp</image:loc></image:image>
     <image:image><image:loc>https://abby-inc.com/assets/img/products/cartier-love-bracelet-diamond.webp</image:loc></image:image>
     <image:image><image:loc>https://abby-inc.com/assets/img/products/bvlgari-serpenti-viper-earrings.webp</image:loc></image:image>
-    <image:image><image:loc>https://abby-inc.com/assets/img/products/chanel-coco-crush-ring.webp</image:loc></image:image>
-    <image:image><image:loc>https://abby-inc.com/assets/img/products/rolex-daytona-116500ln.webp</image:loc></image:image>
-    <image:image><image:loc>https://abby-inc.com/assets/img/products/audemars-piguet-royal-oak-15550or.webp</image:loc></image:image>
-    <image:image><image:loc>https://abby-inc.com/assets/img/products/hermes-birkin-25.webp</image:loc></image:image>
-    <image:image><image:loc>https://abby-inc.com/assets/img/products/chanel-matelasse-30.webp</image:loc></image:image>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://abby-inc.com/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://abby-inc.com/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://abby-inc.com/"/>
-  </url>
-  <url><loc>https://abby-inc.com/en/reuse/</loc><lastmod>2026-12-10</lastmod>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://abby-inc.com/reuse/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://abby-inc.com/en/reuse/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://abby-inc.com/reuse/"/>
-  </url>
-  <url><loc>https://abby-inc.com/en/kaitori/</loc><lastmod>2026-12-10</lastmod>
-    <image:image><image:loc>https://abby-inc.com/assets/img/products/van-cleef-frivole-ring.webp</image:loc></image:image>
-    <image:image><image:loc>https://abby-inc.com/assets/img/products/cartier-love-bracelet-diamond.webp</image:loc></image:image>
-    <image:image><image:loc>https://abby-inc.com/assets/img/products/van-cleef-sonate-solitaire-ring.webp</image:loc></image:image>
-    <image:image><image:loc>https://abby-inc.com/assets/img/products/rolex-daytona-116500ln.webp</image:loc></image:image>
-    <image:image><image:loc>https://abby-inc.com/assets/img/products/hermes-birkin-25.webp</image:loc></image:image>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://abby-inc.com/kaitori/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://abby-inc.com/en/kaitori/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://abby-inc.com/kaitori/"/>
-  </url>
-  <url><loc>https://abby-inc.com/en/wholesale/</loc><lastmod>2026-12-10</lastmod>
-    <image:image><image:loc>https://abby-inc.com/assets/img/products/cartier-elephant-brooch.webp</image:loc></image:image>
-    <image:image><image:loc>https://abby-inc.com/assets/img/products/van-cleef-sonate-solitaire-ring.webp</image:loc></image:image>
-    <image:image><image:loc>https://abby-inc.com/assets/img/products/harry-winston-lily-cluster-bracelet.webp</image:loc></image:image>
-    <image:image><image:loc>https://abby-inc.com/assets/img/products/bvlgari-bird-brooch-diamond.webp</image:loc></image:image>
-    <image:image><image:loc>https://abby-inc.com/assets/img/products/van-cleef-alhambra-bracelet.webp</image:loc></image:image>
-    <image:image><image:loc>https://abby-inc.com/assets/img/products/tiffany-curb-link-bracelet.webp</image:loc></image:image>
-    <image:image><image:loc>https://abby-inc.com/assets/img/products/chanel-coco-crush-ring.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/products/chanel-coco-crush-ring.webp</image:loc></image:image>
     <xhtml:link rel="alternate" hreflang="ja" href="https://abby-inc.com/wholesale/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://abby-inc.com/en/wholesale/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://abby-inc.com/wholesale/"/>
   </url>
-  <url><loc>https://abby-inc.com/en/sales-support/</loc><lastmod>2026-12-10</lastmod>
+  <url><loc>https://abby-inc.com/en/sales-support/</loc><lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://abby-inc.com/sales-support/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://abby-inc.com/en/sales-support/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://abby-inc.com/sales-support/"/>
   </url>
-  <url><loc>https://abby-inc.com/en/company/</loc><lastmod>2026-12-10</lastmod>
+  <url><loc>https://abby-inc.com/en/company/</loc><lastmod>2026-12-11</lastmod>
     <image:image><image:loc>https://abby-inc.com/assets/img/brand/cat-large.webp</image:loc></image:image>
     <xhtml:link rel="alternate" hreflang="ja" href="https://abby-inc.com/company/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://abby-inc.com/en/company/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://abby-inc.com/company/"/>
   </url>
-  <url><loc>https://abby-inc.com/en/contact/</loc><lastmod>2026-12-10</lastmod>
+  <url><loc>https://abby-inc.com/en/contact/</loc><lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://abby-inc.com/contact/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://abby-inc.com/en/contact/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://abby-inc.com/contact/"/>
   </url>
-  <url><loc>https://abby-inc.com/en/privacy/</loc><lastmod>2026-12-10</lastmod>
+  <url><loc>https://abby-inc.com/en/privacy/</loc><lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://abby-inc.com/privacy/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://abby-inc.com/en/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://abby-inc.com/privacy/"/>
   </url>
-  <url><loc>https://abby-inc.com/en/tokusho/</loc><lastmod>2026-12-10</lastmod>
+  <url><loc>https://abby-inc.com/en/tokusho/</loc><lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://abby-inc.com/tokusho/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://abby-inc.com/en/tokusho/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://abby-inc.com/tokusho/"/>
