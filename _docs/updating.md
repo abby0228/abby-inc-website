@@ -4,6 +4,17 @@ Kept in `_docs/` so GitHub Pages does not publish it.
 
 ## News (top page)
 
+**Normal way: the Google Sheet.** Staff fill in one row per notice and set 表示 to はい. `assets/js/news.js` reads the sheet when a
+visitor opens the top page, so nothing needs publishing. The sheet's last column says if a row has a mistake.
+
+- The sheet's address is `SHEET` near the top of `assets/js/news.js`: File → Share → Publish to web → tab お知らせ → CSV. While it is empty, the list below is used.
+- 画像・動画 takes links: a Google Drive file (picture, PDF poster or video, shared with "Anyone with the link"), a YouTube video, or a picture's address. Up to 3. A file that cannot be opened is left out.
+- Do not rename the headings in row 1. The published tab is public: no prices, costs or customer details.
+- If the sheet cannot be read, visitors see the list below instead.
+- Letters the site did not use before come from `assets/fonts/news/` (made by `scripts/news-fonts.mjs`).
+
+**Built-in list (spare).**
+
 The お知らせ section is built from one list, `_partials/news.json`. To add, change or remove a notice:
 
 1. Open `_partials/news.json`. Copy a block, change the words and dates, or delete a block.

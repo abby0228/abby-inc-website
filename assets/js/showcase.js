@@ -236,7 +236,7 @@
 
   // featured: tagged pieces first, topped up with the most valuable pieces for sale
   function loadFeatured() {
-    return cached('abby-b9-' + (EN ? 'en' : 'ja'), function () {
+    return cached('abby-c3-' + (EN ? 'en' : 'ja'), function () {
       return ask('tag:' + TAG + ' AND available_for_sale:true', 30).then(function (list) {
         list = list.filter(usable);
         if (list.length >= 12) return onlyChecked(list.slice(0, 24));
@@ -251,7 +251,7 @@
 
   // new: everything in stock now, newest arrivals first
   function loadNew(max) {
-    return cached('abby-b9-new-' + max + '-' + (EN ? 'en' : 'ja'), function () {
+    return cached('abby-c3-new-' + max + '-' + (EN ? 'en' : 'ja'), function () {
       return ask('available_for_sale:true', 250, 'CREATED_AT').then(function (all) {
         var seen = {};
         return onlyChecked(all.filter(function (p) { if (!usable(p) || seen[p.title]) return false; seen[p.title] = 1; return true; }).slice(0, max));

@@ -148,7 +148,7 @@
 })();
 
 // news: mark what is on now, take down what has ended (dates are Japan time)
-(function () {
+window.abbyMarkNews = function () {
   var box = document.querySelector('.news');
   if (!box) return;
   var en = document.documentElement.lang === 'en', now = Date.now();
@@ -161,14 +161,18 @@
     li.querySelector('.news__label').appendChild(b);
   });
   if (!box.querySelector('li')) box.remove();
-})();
+};
+window.abbyMarkNews();
+if (document.body.classList.contains('home')) { // the team's news sheet
+  var ns = document.createElement('script'); ns.src = '/assets/js/news.js?v=c3'; ns.defer = true; document.head.appendChild(ns);
+}
 
 // live showcase tiles (only on pages that have them)
 if (document.querySelector('[data-showcase]')) {
-  var sc = document.createElement('script'); sc.src = '/assets/js/showcase.js?v=b9'; sc.defer = true; document.head.appendChild(sc);
+  var sc = document.createElement('script'); sc.src = '/assets/js/showcase.js?v=c3'; sc.defer = true; document.head.appendChild(sc);
 }
 
 // Instagram posts (only where there is a grid for them)
 if (document.querySelector('[data-instagram]')) {
-  var ig = document.createElement('script'); ig.src = '/assets/js/instagram.js?v=b9'; ig.defer = true; document.head.appendChild(ig);
+  var ig = document.createElement('script'); ig.src = '/assets/js/instagram.js?v=c3'; ig.defer = true; document.head.appendChild(ig);
 }
