@@ -1,24 +1,32 @@
 {
   "_note": "Fill in a url to show the link on every page, then run: node scripts/build.mjs  (an empty url keeps it hidden)",
   "b2b": {
-    "label": "B2Bオンラインストア",
-    "note": "業者様向けの在庫・ご購入はこちら",
+    "label": "業者様向けオンラインストア",
+    "label_en": "Online store for dealers",
+    "step": "オンラインストアへ",
+    "step_en": "Go to the online store",
     "url": ""
   },
   "sites": [
     {
       "label": "株式会社Abby auction",
       "label_en": "Abby auction Inc.",
+      "about": "オークション",
+      "about_en": "Auctions",
       "url": "https://abby-auction.com/"
     },
     {
       "label": "株式会社Abby Solution",
       "label_en": "Abby Solution Inc.",
+      "about": "営業支援・人材",
+      "about_en": "Sales support and HR",
       "url": "https://abby-hr.com/"
     },
     {
       "label": "abby GROUP",
       "label_en": "abby GROUP",
+      "about": "3社のグループサイト",
+      "about_en": "Our three companies",
       "url": "https://abbygroup-inc.com/"
     }
   ]

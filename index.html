@@ -23,9 +23,9 @@
 <link rel="icon" href="/assets/img/brand/icons/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/img/brand/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/css/site.css?v=a5">
+<link rel="stylesheet" href="/assets/css/site.css?v=b9">
 <script>document.documentElement.classList.add('js')</script>
-<script src="/assets/js/site.js?v=a5" defer></script>
+<script src="/assets/js/site.js?v=b9" defer></script>
 <link rel="alternate" hreflang="ja" href="https://abby-inc.com/">
 <link rel="alternate" hreflang="en" href="https://abby-inc.com/en/">
 <link rel="alternate" hreflang="x-default" href="https://abby-inc.com/">
@@ -68,19 +68,15 @@
     <span class="brand__mark"><img src="/assets/img/brand/cat-mark.webp" alt="" width="88" height="88"></span>
     <span class="brand__word">abby</span>
   </a>
-  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle__label">メニュー</span><span class="nav-toggle__icon" aria-hidden="true"></span></button>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">メニュー</button>
   <nav class="nav" id="site-nav" aria-label="メインメニュー">
-    <ul class="nav__main">
-      <li><a href="/wholesale/">ジュエリー販売</a></li>
-      <li><a href="/stock/">在庫</a></li>
-      <li><a href="/kaitori/">買取</a></li>
-      <li><a href="/sales-support/">営業支援</a></li>
-      <li><a href="/company/">会社情報</a></li>
-    </ul>
-    <ul class="nav__side">
-      <li class="nav__lang"><a class="lang" href="/en/" lang="en" hreflang="en">English</a></li>
-      <li class="nav__cta"><a href="/contact/">お問い合わせ</a></li>
-    </ul>
+    <a href="/wholesale/">販売</a>
+    <a href="/stock/">在庫</a>
+    <a href="/kaitori/">買取</a>
+    <a href="/sales-support/">営業支援</a>
+    <a href="/company/">会社情報</a>
+    <a class="lang" href="/en/" lang="en" hreflang="en">English</a>
+    <a href="/contact/">お問い合わせ</a>
     <div class="nav__contact">
       <a class="num" href="tel:0364163142">03-6416-3142</a>
       <a href="mailto:info@abby-inc.com">info@abby-inc.com</a>
@@ -96,11 +92,37 @@
     <img class="hero__img" src="/assets/img/photos/tiffany-curb-link.webp" srcset="/assets/img/photos/tiffany-curb-link-900.webp 900w, /assets/img/photos/tiffany-curb-link.webp 2000w" sizes="(max-width: 900px) 100vw, 60vw" width="2000" height="3000" fetchpriority="high" alt="ティファニー カーブリンク ダイヤモンド ブレスレット">
     <div class="hero__copy">
       <h1 id="hero-title">ジュエリーを見極め、<br>次の持ち主へ。</h1>
-      <p>東京・代官山のブランドジュエリー販売会社です。国内外の業者様への販売と、ジュエリーの買取、企業の営業支援を行っています。</p>
-      <div class="hero__links"><a class="link" href="/wholesale/">仕入れをお考えの業者様</a><a class="link" href="/kaitori/">ジュエリーを売りたい方</a></div>
+      <p>東京・代官山のブランドジュエリー<span class="nw">販売会社です。</span>国内外の業者様への販売と、ジュエリーの買取、企業の営業支援を行っています。</p>
+      <div class="hero__links"><a class="link" href="/wholesale/">業者様はこちら</a><a class="link" href="/kaitori/">買取査定はこちら</a></div>
     </div>
     <div class="hero__cap"><p class="piece-brand" lang="en">Tiffany &amp; Co.</p><p class="small">カーブリンク ブレスレット<br>750YG　156.1g</p></div>
   </section>
+
+  <!-- @news -->
+<section class="news wrap" aria-labelledby="news-title">
+    <h2 id="news-title">お知らせ</h2>
+    <ul class="news__list">
+      <li data-start="2026-12-13T00:00:00+09:00" data-end="2026-12-15T18:00:00+09:00">
+        <p class="news__when"><b>12月13日（日）–15日（火）</b><span>10:00–18:00</span></p>
+        <div>
+          <p class="news__label">下見会</p>
+          <h3>第2回 abbyオークション 下見会</h3>
+          <p>会場はJWA東京営業所（港区浜松町）です。</p>
+          <a class="link" href="https://abby-auction.com/auction" rel="noopener">開催概要を見る</a>
+        </div>
+      </li>
+      <li data-start="2026-12-16T00:00:00+09:00" data-end="2026-12-16T10:00:00+09:00">
+        <p class="news__when"><b>12月16日（水）</b><span>10:00 入札締切</span></p>
+        <div>
+          <p class="news__label">オークション</p>
+          <h3>第2回 abbyオークション</h3>
+          <p>グループ会社の株式会社Abby auctionが運営する、ブランドジュエリー専門のWEB入札オークションです。参加には会員登録が必要です。</p>
+          <a class="link" href="https://abby-auction.com/auction" rel="noopener">参加方法を見る</a>
+        </div>
+      </li>
+    </ul>
+  </section>
+<!-- /@news -->
 
   <section class="wrap" aria-labelledby="intro-title">
     <div class="intro">
@@ -113,8 +135,8 @@
       <p><span class="figures__label">取り扱うジュエリー</span><span class="figures__types"><span>リング</span><span>ネックレス</span><span>ブレスレット</span><span>ピアス</span><span>ブローチ</span></span></p>
     </div>
     <ul class="services">
-      <li><a href="/wholesale/"><h3>ブランドジュエリー販売</h3><p>在庫のブランドジュエリーを、商品ごとにお見積りします。</p><p class="small">業者様へ</p></a></li>
-      <li><a href="/kaitori/"><h3>ジュエリーの買取</h3><p>代官山での対面査定（予約制）、出張、宅配の3つの方法。査定料、出張費、当社への送料は無料です。</p><p class="small">売りたい方へ</p></a></li>
+      <li><a href="/wholesale/"><h3>ブランド品の販売</h3><p>ジュエリーを中心に、商品ごとにお見積りします。</p><p class="small">業者様へ</p></a></li>
+      <li><a href="/kaitori/"><h3>ジュエリーの買取</h3><p>代官山の本社での対面査定（予約制）、出張、宅配の3つの方法。査定料、出張費、当社への送料は無料です。</p><p class="small">売りたい方へ</p></a></li>
       <li><a href="/sales-support/"><h3>営業支援</h3><p>インサイドセールスから営業組織の立ち上げ、採用、教育まで。初回相談は無料です。</p><p class="small">企業のご担当者様へ</p></a></li>
     </ul>
   </section>
@@ -125,6 +147,26 @@
       <li>Cartier</li><li>Tiffany &amp; Co.</li><li>Van Cleef &amp; Arpels</li><li>BVLGARI</li><li>Harry Winston</li><li>Hermès</li><li>Boucheron</li><li>Graff</li><li>Mikimoto</li><li>Tasaki</li><li>Chanel</li><li>Chopard</li><li>Chaumet</li><li>Piaget</li>
     </ul>
     <p class="houses__also">ほかにも、国内外のブランドを幅広く取り扱っています。</p>
+    <h3 class="past-title">取扱例</h3>
+    <div class="mosaic past-more">
+      <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/past-cartier-nigeria.webp" width="800" height="1000" loading="lazy" alt="カルティエ ニジェリア ダイヤモンド リング"></div><figcaption><span class="tile__brand" lang="en">Cartier</span><span class="tile__name">ニジェリア リング</span><span class="tile__spec">ダイヤモンド・750YG・10.5g</span></figcaption></figure>
+      <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/past-tiffany-hardwear.webp" width="800" height="1000" loading="lazy" alt="ティファニー ハードウェア グラジュエイテッドリンク ネックレス"></div><figcaption><span class="tile__brand" lang="en">Tiffany &amp; Co.</span><span class="tile__name">ハードウェア グラジュエイテッド<wbr>リンク ネックレス</span><span class="tile__spec">ダイヤモンド 9.07ct・750YG・80.8g</span></figcaption></figure>
+      <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/past-chaumet-bee.webp" width="800" height="1000" loading="lazy" alt="ショーメ ビー マイ ラブ リング"></div><figcaption><span class="tile__brand" lang="en">Chaumet</span><span class="tile__name">ビー マイ ラブ リング</span><span class="tile__spec">750PG・12.9g</span></figcaption></figure>
+      <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/past-bvlgari-serpenti.webp" width="800" height="1000" loading="lazy" alt="ブルガリ セルペンティ ダイヤモンド ブレスレット"></div><figcaption><span class="tile__brand" lang="en">BVLGARI</span><span class="tile__name">セルペンティ ブレスレット</span><span class="tile__spec">ダイヤモンド・750PG・50.9g</span></figcaption></figure>
+      <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/past-hermes-ombre.webp" width="800" height="1000" loading="lazy" alt="エルメス シェーヌ ドゥ オンブル ピアス"></div><figcaption><span class="tile__brand" lang="en">Hermès</span><span class="tile__name">シェーヌ ドゥ オンブル ピアス</span><span class="tile__spec">750WG・17.4g</span></figcaption></figure>
+      <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/past-van-cleef-vintage.webp" width="800" height="1000" loading="lazy" alt="ヴァン クリーフ＆アーペル ヴィンテージ マルチカラーストーン ピアス"></div><figcaption><span class="tile__brand" lang="en">Van Cleef &amp; Arpels</span><span class="tile__name">ヴィンテージ ピアス</span><span class="tile__spec">マルチカラーストーン・750YG・35.7g</span></figcaption></figure>
+      <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/past-pomellato-heart.webp" width="800" height="1000" loading="lazy" alt="ポメラート ハート ダイヤモンド ネックレス"></div><figcaption><span class="tile__brand" lang="en">Pomellato</span><span class="tile__name">ハート ネックレス</span><span class="tile__spec">ダイヤモンド・750・136.3g</span></figcaption></figure>
+      <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/past-louis-vuitton-blason-clean.webp" width="800" height="1000" loading="lazy" alt="ルイ・ヴィトン ブラゾン ダイヤモンド ピアス"></div><figcaption><span class="tile__brand" lang="en">Louis Vuitton</span><span class="tile__name">ブラゾン ピアス</span><span class="tile__spec">ダイヤモンド・750WG・13.3g</span></figcaption></figure>
+      <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/past-harry-winston-pear.webp" width="800" height="1000" loading="lazy" alt="ハリー・ウィンストン ペアシェイプ ダイヤモンド ネックレス"></div><figcaption><span class="tile__brand" lang="en">Harry Winston</span><span class="tile__name">ペアシェイプ ネックレス</span><span class="tile__spec">ダイヤモンド・Pt950・6.4g</span></figcaption></figure>
+      <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/past-gimel-diamond.webp" width="800" height="1000" loading="lazy" alt="ギメル ダイヤモンド リング"></div><figcaption><span class="tile__brand" lang="en">Gimel</span><span class="tile__name">ダイヤモンド リング</span><span class="tile__spec">ダイヤモンド 3.085ct・Pt950・9.2g</span></figcaption></figure>
+      <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/past-piaget-sunflower.webp" width="800" height="1000" loading="lazy" alt="ピアジェ サンフラワー ネックレス"></div><figcaption><span class="tile__brand" lang="en">Piaget</span><span class="tile__name">サンフラワー ネックレス</span><span class="tile__spec">アマゾナイト・ダイヤモンド・750PG・10.8g</span></figcaption></figure>
+      <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/past-chanel-ruban.webp" width="800" height="1000" loading="lazy" alt="シャネル リュバン ダイヤモンド リング"></div><figcaption><span class="tile__brand" lang="en">Chanel</span><span class="tile__name">リュバン リング</span><span class="tile__spec">ダイヤモンド・750WG・8.6g</span></figcaption></figure>
+      <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/past-graff-icon.webp" width="800" height="1000" loading="lazy" alt="グラフ アイコン ダイヤモンド ピアス"></div><figcaption><span class="tile__brand" lang="en">Graff</span><span class="tile__name">アイコン ピアス</span><span class="tile__spec">ダイヤモンド・750WG</span></figcaption></figure>
+      <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/past-chopard-casmir.webp" width="800" height="1000" loading="lazy" alt="ショパール カシミール ネックレス"></div><figcaption><span class="tile__brand" lang="en">Chopard</span><span class="tile__name">カシミール ネックレス</span><span class="tile__spec">750YG・169.5g</span></figcaption></figure>
+      <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/past-tiffany-titan.webp" width="800" height="1000" loading="lazy" alt="ティファニー タイタン ダイヤモンド ブレスレット"></div><figcaption><span class="tile__brand" lang="en">Tiffany &amp; Co.</span><span class="tile__name">タイタン ブレスレット</span><span class="tile__spec">ダイヤモンド・750YG</span></figcaption></figure>
+      <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/past-boucheron-necklace.webp" width="800" height="1000" loading="lazy" alt="ブシュロン ダイヤモンド ネックレス"></div><figcaption><span class="tile__brand" lang="en">Boucheron</span><span class="tile__name">ネックレス</span><span class="tile__spec">ダイヤモンド・750WG・96g</span></figcaption></figure>
+    </div>
+    <p class="actions-row"><a class="link" href="/kaitori/#results">買取・取扱例を見る</a></p>
   </section>
 
   <section class="pieces wrap" aria-labelledby="pieces-title">
@@ -148,7 +190,7 @@
       <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/cartier-love-bracelet-diamond-clean.webp" width="800" height="800" loading="lazy" alt="カルティエ ラブ SM ダイヤモンド ブレスレット"></div><figcaption><span class="tile__brand">Cartier</span><span class="tile__name">ラブ SM ブレスレット</span><span class="tile__spec">ダイヤモンド・750PG・18.8g</span></figcaption></figure>
       <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/bvlgari-serpenti-viper-earrings.webp" width="800" height="800" loading="lazy" alt="ブルガリ セルペンティ ヴァイパー ダイヤモンド イヤリング"></div><figcaption><span class="tile__brand">BVLGARI</span><span class="tile__name">セルペンティ ヴァイパー イヤリング</span><span class="tile__spec">ダイヤモンド・750PG・8.2g</span></figcaption></figure>
     </div>
-    <p class="actions-row"><a class="link" href="/stock/">在庫をすべて見る</a></p>
+    <p class="actions-row"><a class="link" href="/stock/">在庫をもっと見る</a></p>
   </section>
 
   <section class="trade" aria-labelledby="trade-title">
@@ -162,7 +204,7 @@
         <div><dt>発送</dt><dd>ご入金確認後、在庫があれば最短翌日</dd></div>
         <div><dt>オークション</dt><dd>グループ会社が業者様向けWEB入札を運営</dd></div>
       </dl>
-      <p class="actions-row"><a class="btn" href="/contact/?type=wholesale">ジュエリー販売について問い合わせる</a><a class="link" href="/stock/">在庫を見る</a></p>
+      <p class="actions-row"><a class="btn" href="/contact/?type=wholesale">仕入れについて問い合わせる</a><a class="link" href="/wholesale/#order">お取引の流れを見る</a></p>
     </div>
   </section>
 
@@ -172,9 +214,10 @@
       <dl class="spec">
         <div><dt>設立</dt><dd>2026年2月</dd></div>
         <div><dt>代表取締役</dt><dd>阿部 充</dd></div>
-        <div><dt>本店</dt><dd>〒150-0034 東京都渋谷区<span class="nw">代官山町11-12</span><br>Cozy Place代官山 5階（ご来店は予約制）</dd></div>
+        <div><dt>本社</dt><dd>〒150-0034 東京都渋谷区<span class="nw">代官山町11-12</span><br>Cozy Place代官山 5階（ご来社は予約制）</dd></div>
         <div><dt>営業時間</dt><dd>10:00–19:00</dd></div>
         <div><dt>古物商許可</dt><dd>東京都公安委員会 <span class="nw">第303312617887号</span></dd></div>
+        <div><dt>グループ会社</dt><dd><a href="/company/#group">株式会社Abby auction<br>株式会社Abby Solution</a></dd></div>
       </dl>
       <a class="link" href="/company/">会社情報を見る</a>
     </div>
@@ -184,7 +227,7 @@
   <section class="contact wrap" id="contact" aria-labelledby="contact-title">
     <div class="contact__side">
       <h2 id="contact-title">お問い合わせ</h2>
-      <p>ブランドジュエリー販売、買取、営業支援のご相談を承ります。お電話とLINEでもご連絡いただけます。</p>
+      <p>ブランド品の販売・買取、営業支援のご相談を承ります。お電話とLINEでもご連絡いただけます。</p>
       <dl class="ways">
         <div class="way"><dt>お電話</dt><dd><a class="num" href="tel:0364163142">03-6416-3142</a><small>10:00–19:00</small></dd></div>
         <div class="way"><dt>LINE</dt><dd><a href="https://lin.ee/yBD59DW" rel="noopener">@310qcqmq</a></dd></div>
@@ -199,7 +242,7 @@
           <legend>ご用件<span class="req">必須</span></legend>
           <div class="choices">
             <label class="choice"><input type="radio" name="inquiry_type" value="買取のご相談" data-key="kaitori" required><span>買取のご相談</span></label>
-            <label class="choice"><input type="radio" name="inquiry_type" value="ジュエリーの購入・仕入れ" data-key="wholesale"><span>ジュエリーの購入・仕入れ</span></label>
+            <label class="choice"><input type="radio" name="inquiry_type" value="商品の購入・仕入れ" data-key="wholesale"><span>商品の購入・仕入れ</span></label>
             <label class="choice"><input type="radio" name="inquiry_type" value="営業支援" data-key="sales"><span>営業支援</span></label>
             <label class="choice"><input type="radio" name="inquiry_type" value="その他" data-key="other"><span>その他</span></label>
           </div>
@@ -252,7 +295,7 @@
           <h2>事業</h2>
           <ul>
             <li><a href="/reuse/">リユース事業</a></li>
-            <li><a href="/wholesale/">ジュエリー販売</a></li>
+            <li><a href="/wholesale/">販売</a></li>
             <li><a href="/stock/">在庫</a></li>
             <li><a href="/kaitori/">買取</a></li>
             <li><a href="/sales-support/">営業支援事業</a></li>
@@ -270,9 +313,9 @@
         <div>
           <h2>グループ</h2>
           <ul>
-            <li><a href="https://abby-auction.com/" rel="noopener">株式会社Abby auction</a></li>
-            <li><a href="https://abby-hr.com/" rel="noopener">株式会社Abby Solution</a></li>
-            <li><a href="https://abbygroup-inc.com/" rel="noopener">abby GROUP</a></li>
+            <li><a href="https://abby-auction.com/" rel="noopener"><span>株式会社Abby auction<small>オークション</small></span></a></li>
+            <li><a href="https://abby-hr.com/" rel="noopener"><span>株式会社Abby Solution<small>営業支援・人材</small></span></a></li>
+            <li><a href="https://abbygroup-inc.com/" rel="noopener"><span>abby GROUP<small>3社のグループサイト</small></span></a></li>
           </ul>
         </div>
         <div>

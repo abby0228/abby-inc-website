@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { missing } from './fonts.mjs';
+import { newsHtml } from './news.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const read = n => fs.readFileSync(path.join(root, '_partials', n + '.html'), 'utf8').trim();
@@ -17,14 +18,14 @@ const relatedHtml = en => related.length
   ? `<div>
           <h2>${en ? 'Group' : 'グループ'}</h2>
           <ul>
-${related.map(l => `            <li><a href="${esc(l.url)}" rel="noopener">${esc(en && l.label_en || l.label)}</a></li>`).join('\n')}
+${related.map(l => `            <li><a href="${esc(l.url)}" rel="noopener">${l.about ? `<span>${esc(en && l.label_en || l.label)}<small>${esc(en && l.about_en || l.about)}</small></span>` : esc(en && l.label_en || l.label)}</a></li>`).join('\n')}
           </ul>
         </div>`
   : '';
-const b2bHtml = en => links.b2b && links.b2b.url
-  ? `<p class="b2b-link"><a class="btn btn--light" href="${esc(links.b2b.url)}" rel="noopener">${esc(en && links.b2b.label_en || links.b2b.label)}</a><span>${esc(en && links.b2b.note_en || links.b2b.note)}</span></p>`
+const b2bStep = en => links.b2b && links.b2b.url
+  ? `<a class="link" href="${esc(links.b2b.url)}" rel="noopener">${esc(en && links.b2b.step_en || links.b2b.step)}</a>`
   : '';
-const partsFor = en => ({ head: read('head'), header: readLang('header', en), footer: readLang('footer', en).replace('<!-- @related -->', relatedHtml(en)), b2b: b2bHtml(en) });
+const partsFor = en => ({ head: read('head'), header: readLang('header', en), footer: readLang('footer', en).replace('<!-- @related -->', relatedHtml(en)), b2bstep: b2bStep(en), news: newsHtml(root, en) });
 const parts = { ja: partsFor(false), en: partsFor(true) };
 const exists = url => fs.existsSync(path.join(root, url.replace(/^\//, ''), 'index.html'));
 
@@ -71,6 +72,8 @@ for (const file of pages(root)) {
     const re = new RegExp(`<!-- @${name} -->[\\s\\S]*?<!-- /@${name} -->`);
     html = html.replace(re, () => out ? `<!-- @${name} -->\n${out}\n<!-- /@${name} -->` : `<!-- @${name} --><!-- /@${name} -->`);
   }
+  // pages that load the stock script early use the same version number as the stylesheet
+  html = html.replace(/(showcase\.js\?v=)\w+/g, '$1' + (read('head').match(/site\.css\?v=(\w+)/) || [])[1]);
   fs.writeFileSync(file, html);
   changed++;
 }

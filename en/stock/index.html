@@ -16,6 +16,9 @@
 <meta property="og:image:alt" content="abby Inc.">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://pdfypy-8e.myshopify.com" crossorigin>
+<link rel="preconnect" href="https://cdn.shopify.com">
+<link rel="preload" href="/assets/js/showcase.js?v=b9" as="script">
 <!-- @head -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#F8F6F1">
@@ -23,9 +26,9 @@
 <link rel="icon" href="/assets/img/brand/icons/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/img/brand/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/css/site.css?v=a5">
+<link rel="stylesheet" href="/assets/css/site.css?v=b9">
 <script>document.documentElement.classList.add('js')</script>
-<script src="/assets/js/site.js?v=a5" defer></script>
+<script src="/assets/js/site.js?v=b9" defer></script>
 <link rel="alternate" hreflang="ja" href="https://abby-inc.com/stock/">
 <link rel="alternate" hreflang="en" href="https://abby-inc.com/en/stock/">
 <link rel="alternate" hreflang="x-default" href="https://abby-inc.com/stock/">
@@ -42,19 +45,15 @@
     <span class="brand__mark"><img src="/assets/img/brand/cat-mark.webp" alt="" width="88" height="88"></span>
     <span class="brand__word">abby</span>
   </a>
-  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle__label">Menu</span><span class="nav-toggle__icon" aria-hidden="true"></span></button>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
   <nav class="nav" id="site-nav" aria-label="Main menu">
-    <ul class="nav__main">
-      <li><a href="/en/wholesale/">Jewellery sales</a></li>
-      <li><a href="/en/stock/" aria-current="page">In stock</a></li>
-      <li><a href="/en/kaitori/">Sell to us</a></li>
-      <li><a href="/en/sales-support/">Sales support</a></li>
-      <li><a href="/en/company/">Company</a></li>
-    </ul>
-    <ul class="nav__side">
-      <li class="nav__lang"><a class="lang" href="/stock/" lang="ja" hreflang="ja">日本語</a></li>
-      <li class="nav__cta"><a href="/en/contact/">Contact</a></li>
-    </ul>
+    <a href="/en/wholesale/">Buy from us</a>
+    <a href="/en/stock/" aria-current="page">In stock</a>
+    <a href="/en/kaitori/">Sell to us</a>
+    <a href="/en/sales-support/">Sales support</a>
+    <a href="/en/company/">Company</a>
+    <a class="lang" href="/stock/" lang="ja" hreflang="ja">日本語</a>
+    <a href="/en/contact/">Contact</a>
     <div class="nav__contact">
       <a class="num" href="tel:+81364163142">+81 3-6416-3142</a>
       <a href="mailto:info@abby-inc.com">info@abby-inc.com</a>
@@ -69,22 +68,26 @@
     <div class="page-head__grid">
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li aria-current="page">In stock</li></ol></nav>
       <div>
-        <h1>Jewellery in stock</h1>
-        <p class="lead">Pieces available to buy now, newest first. We quote each piece individually.</p>
-        <div class="filter" data-stock-filter role="group" aria-label="Filter by type" hidden>
-          <button type="button" class="filter__btn" data-f="all" aria-pressed="true">All</button>
-          <button type="button" class="filter__btn" data-f="ring" aria-pressed="false">Rings</button>
-          <button type="button" class="filter__btn" data-f="necklace" aria-pressed="false">Necklaces</button>
-          <button type="button" class="filter__btn" data-f="bracelet" aria-pressed="false">Bracelets</button>
-          <button type="button" class="filter__btn" data-f="earrings" aria-pressed="false">Earrings</button>
-          <button type="button" class="filter__btn" data-f="brooch" aria-pressed="false">Brooches</button>
-        </div>
+        <h1>From our stock</h1>
+        <p class="lead">A look at recent arrivals from our stock. If you are after something in particular, please ask. We quote each piece individually.</p>
       </div>
     </div>
   </div>
 
   <section class="wrap" aria-label="In stock">
-    <div class="mosaic mosaic--stock" data-showcase="all">
+    <div class="stock-bar" data-stock-filter hidden>
+      <div class="filter" role="group" aria-label="Filter by type">
+        <button type="button" class="filter__btn" data-f="all" aria-pressed="true">All</button>
+        <button type="button" class="filter__btn" data-f="ring" aria-pressed="false">Rings</button>
+        <button type="button" class="filter__btn" data-f="necklace" aria-pressed="false">Necklaces</button>
+        <button type="button" class="filter__btn" data-f="bracelet" aria-pressed="false">Bracelets</button>
+        <button type="button" class="filter__btn" data-f="earrings" aria-pressed="false">Earrings</button>
+        <button type="button" class="filter__btn" data-f="brooch" aria-pressed="false">Brooches</button>
+      </div>
+      <label class="stock-bar__brand"><span>Brand</span><select><option value="">All</option></select></label>
+    </div>
+    <div class="mosaic mosaic--stock" data-showcase="all" aria-busy="true">
+      <noscript>
       <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/bvlgari-bird-brooch-diamond.webp" width="800" height="800" loading="lazy" alt="BVLGARI bird brooch with multi-coloured stones and diamonds"></div><figcaption><span class="tile__brand">BVLGARI</span><span class="tile__name">Bird brooch</span><span class="tile__spec">Multi-stone · diamond · 750 · 35.7g</span></figcaption></figure>
       <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/cartier-elephant-brooch.webp" width="800" height="800" loading="lazy" alt="Cartier elephant brooch"></div><figcaption><span class="tile__brand">Cartier</span><span class="tile__name">Elephant brooch</span><span class="tile__spec">Diamond · ruby · emerald · 750YG · 22.9g</span></figcaption></figure>
       <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/van-cleef-zodiaque-necklace-clean.webp" width="800" height="800" loading="lazy" alt="Van Cleef &amp; Arpels Zodiaque Gemini necklace"></div><figcaption><span class="tile__brand">Van Cleef &amp; Arpels</span><span class="tile__name">Zodiaque Gemini necklace</span><span class="tile__spec">Lapis lazuli · 750PG · 52.9g</span></figcaption></figure>
@@ -96,6 +99,15 @@
       <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/cartier-love-bracelet-diamond-clean.webp" width="800" height="800" loading="lazy" alt="Cartier Love SM diamond bracelet"></div><figcaption><span class="tile__brand">Cartier</span><span class="tile__name">Love SM bracelet</span><span class="tile__spec">Diamond · 750PG · 18.8g</span></figcaption></figure>
       <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/bvlgari-serpenti-viper-earrings.webp" width="800" height="800" loading="lazy" alt="BVLGARI Serpenti Viper diamond earrings"></div><figcaption><span class="tile__brand">BVLGARI</span><span class="tile__name">Serpenti Viper earrings</span><span class="tile__spec">Diamond · 750PG · 8.2g</span></figcaption></figure>
       <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/chanel-coco-crush-ring-clean.webp" width="800" height="800" loading="lazy" alt="Chanel Coco Crush large diamond ring"></div><figcaption><span class="tile__brand">Chanel</span><span class="tile__name">Coco Crush large ring</span><span class="tile__spec">Diamond · 750WG · 16g</span></figcaption></figure>
+      </noscript>
+      <div class="tile tile--blank" aria-hidden="true"><div class="tile__ph"></div></div>
+      <div class="tile tile--blank" aria-hidden="true"><div class="tile__ph"></div></div>
+      <div class="tile tile--blank" aria-hidden="true"><div class="tile__ph"></div></div>
+      <div class="tile tile--blank" aria-hidden="true"><div class="tile__ph"></div></div>
+      <div class="tile tile--blank" aria-hidden="true"><div class="tile__ph"></div></div>
+      <div class="tile tile--blank" aria-hidden="true"><div class="tile__ph"></div></div>
+      <div class="tile tile--blank" aria-hidden="true"><div class="tile__ph"></div></div>
+      <div class="tile tile--blank" aria-hidden="true"><div class="tile__ph"></div></div>
     </div>
   </section>
 
@@ -158,7 +170,7 @@
           <h2>Business</h2>
           <ul>
             <li><a href="/en/reuse/">Jewellery &amp; reuse</a></li>
-            <li><a href="/en/wholesale/">Jewellery sales</a></li>
+            <li><a href="/en/wholesale/">Buy from us</a></li>
             <li><a href="/en/stock/">In stock</a></li>
             <li><a href="/en/kaitori/">Sell to us</a></li>
             <li><a href="/en/sales-support/">Sales support</a></li>
@@ -176,9 +188,9 @@
         <div>
           <h2>Group</h2>
           <ul>
-            <li><a href="https://abby-auction.com/" rel="noopener">Abby auction Inc.</a></li>
-            <li><a href="https://abby-hr.com/" rel="noopener">Abby Solution Inc.</a></li>
-            <li><a href="https://abbygroup-inc.com/" rel="noopener">abby GROUP</a></li>
+            <li><a href="https://abby-auction.com/" rel="noopener"><span>Abby auction Inc.<small>Auctions</small></span></a></li>
+            <li><a href="https://abby-hr.com/" rel="noopener"><span>Abby Solution Inc.<small>Sales support and HR</small></span></a></li>
+            <li><a href="https://abbygroup-inc.com/" rel="noopener"><span>abby GROUP<small>Our three companies</small></span></a></li>
           </ul>
         </div>
         <div>

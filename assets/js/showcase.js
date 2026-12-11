@@ -25,7 +25,7 @@
     'PIAGET': 'ピアジェ', 'Chopard': 'ショパール', 'DAMIANI': 'ダミアーニ', 'MIKIMOTO': 'ミキモト',
     'TASAKI': 'タサキ', 'Pomellato': 'ポメラート', 'GUCCI': 'グッチ', 'Louis Vuitton': 'ルイ・ヴィトン',
     'FRED': 'フレッド', 'Christian Dior': 'クリスチャン ディオール', 'PICCHIOTTI': 'ピキョッティ',
-    'AUDEMARS PIGUET': 'オーデマ・ピゲ', 'ROLEX': 'ロレックス'
+    'AUDEMARS PIGUET': 'オーデマ・ピゲ', 'ROLEX': 'ロレックス', 'Gimel': 'ギメル'
   };
   // Photos that have been looked at: no serial number, certificate or stock tag in view. Best one first for each piece.
   // A photo that is not listed here is never shown, unless the product has the store tag "website-ok".
@@ -98,6 +98,12 @@
   var TYPES = [['earrings', /ピアス|イヤリング|earring/i], ['necklace', /ネックレス|ペンダント|necklace|pendant/i], ['bracelet', /ブレス|バングル|bracelet|bangle/i], ['brooch', /ブローチ|brooch/i], ['ring', /リング|指輪|\bring\b/i]];
   function typeOf(title) { for (var i = 0; i < TYPES.length; i++) if (TYPES[i][1].test(title)) return TYPES[i][0]; return 'other'; }
 
+  // stones move from the name to the small line below it, so names stay short and cards line up
+  var STONE = '(?:ダイヤモンド|ルビー|サファイア|エメラルド|(?:グレー|ホワイト|ピンク)?マザーオブパール|パール|オニキス|ラピスラズリ|ラピス|マラカイト|カーネリアン|ターコイズ|オブシディアン|マルチカラーストーン|パライバトルマリン|トルマリン|アメシスト|シトリン|トパーズ|(?:ピンク|ブルー|グリーン)?エナメル)';
+  var STONES = EN
+    ? /\b(?:(?:Gr[ae]y|White|Pink)\s+)?Mother[\s-]of[\s-]Pearl\b|\bMulti[\s-]?colou?red\s+(?:Gem)?stones?\b|\bParaiba\s+Tourmaline\b|\b(?:Pink|Blue|Green)\s+Enamel\b|\b(?:Diamonds?|Rub(?:y|ies)|Sapphires?|Emeralds?|Pearls?|Onyx|Lapis\s+Lazuli|Lapis|Malachite|Carnelian|Turquoise|Obsidian|Tourmaline|Amethyst|Citrine|Topaz|Enamel)\b/gi
+    : new RegExp('(^|\\s)(' + STONE + '(?:・' + STONE + ')*)(?=\\s|$)', 'g');
+
   function esc(s) {
     return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
   }
@@ -106,13 +112,15 @@
   //   -> name "ラブ SM ダイヤモンド ブレスレット", spec "750PG・18.8g"
   function parse(title, vendor) {
     var t = title.replace(/【[^】]*】/g, '').replace(/\([^)]*\)\s*$/, '').trim();
-    var spec = [];
+    var spec = [], carat = [], stones = [];
+    var size = /リング|\bring\b/i.test(t) && t.match(/#\s?\d+/);
     var ct = t.match(/(\d+\.\d+)\s?ct/i);
     var grade = t.match(/\b([D-K]\/(?:VVS\d|VS\d|SI\d|IF|FL))\b/);
     var metal = t.match(METAL);
     var weight = t.match(/(\d+(?:\.\d+)?)\s?g\b/);
-    if (ct || grade) spec.push([ct ? ct[1] + 'ct' : '', grade ? grade[1] : ''].join(' ').trim());
+    if (ct || grade) carat.push([ct ? ct[1] + 'ct' : '', grade ? grade[1] : ''].join(' ').trim());
     if (metal) spec.push(metal[1]);
+    if (size) spec.push(size[0].replace(/\s/, ''));
     if (weight) spec.push(weight[1] + 'g');
     var name = t
       .replace(/(\d+\.\d+)\s?ct/i, '').replace(/\b[D-K]\/(?:VVS\d|VS\d|SI\d|IF|FL)\b/, '')
@@ -127,18 +135,26 @@
     else if (first.length > 3 && lower.indexOf(first) === 0) name = name.slice(first.length);
     else if (lower.indexOf('bvlgari') === 0) name = name.slice(7);
     name = name.replace(/その他|\bOther\b/g, '');
+    name = name.replace(STONES, function (m) { stones.push(m.trim()); return ' '; });
+    if (EN) name = name.replace(/(?:\s*[,&・]\s*)+(?=\s|$)|\s+and\s+(?=\s|$)/g, ' ').replace(/\s[,&・]\s/g, ' ');
+    spec = [stones.concat(carat).join(stones.length && carat.length ? ' ' : (EN ? ' · ' : '・'))].concat(spec).filter(Boolean);
+    if (EN) name = name.replace(/^HERM[EÈ]S\s+/i, '').replace(/\s+\/\s+/g, ' ').replace(/\s+\/\s+/g, ' ');
+    else name = name.replace(/(ヴィンテージ|スウィート|マジック|ラッキー)A(?=\s|$)/, '$1 アルハンブラ').replace(/スウィートA(?=パピヨン)/, 'スウィート アルハンブラ ');
     name = name.replace(/\s*\/\s*/g, ' / ').replace(/\s{2,}/g, ' ').replace(/^[\s・\/-]+|[\s・\/-]+$/g, '');
     return { name: name || t, spec: spec.join(EN ? ' · ' : '・') };
   }
 
-  function tile(p) {
+  function sized(u, w) { return /^https:\/\/cdn\.shopify/.test(u) ? u.replace(/([?&]width=)\d+/, '$1' + w) : u; }
+
+  function tile(p, i, list, soon) {
     var info = parse(p.title, p.vendor);
     var img = { url: p.images.nodes[0].url, altText: p.featuredImage.altText }, brand = BRAND[p.vendor] || p.vendor;
     var alt = (img && img.altText) || (brand + ' ' + info.name);
-    var second = p.images && p.images.nodes[1]; // another angle, shown under a mouse pointer
-    return '<figure class="tile tile--live" data-type="' + typeOf(p.title) + '"><div class="tile__ph">' +
-      '<img src="' + esc(img.url) + '" width="800" height="1000" loading="lazy" decoding="async" alt="' + esc(alt) + '">' +
-      (second ? '<img class="tile__alt" src="' + esc(second.url) + '" width="800" height="1000" loading="lazy" decoding="async" alt="">' : '') +
+    var second = p.images && p.images.nodes[1]; // another angle: loaded only once a mouse pointer is over the piece
+    var set = sized(img.url, 400) !== img.url ? ' srcset="' + esc(sized(img.url, 400)) + ' 400w, ' + esc(sized(img.url, 600)) + ' 600w, ' + esc(img.url) + ' 800w" sizes="(max-width: 600px) 46vw, (max-width: 900px) 30vw, 23vw"' : '';
+    return '<figure class="tile tile--live" data-type="' + typeOf(p.title) + '" data-brand="' + esc(brand) + '"><div class="tile__ph">' +
+      '<img src="' + esc(img.url) + '"' + set + ' width="800" height="1000" ' + (soon ? (i < 2 ? 'fetchpriority="high" ' : '') : 'loading="lazy" ') + 'decoding="async" alt="' + esc(alt) + '">' +
+      (second ? '<img class="tile__alt" data-src="' + esc(sized(second.url, 600)) + '" width="800" height="1000" alt="">' : '') +
       '</div><figcaption><span class="tile__brand" lang="en">' + esc(brand) + '</span>' +
       '<span class="tile__name">' + esc(info.name) + '</span>' +
       (info.spec ? '<span class="tile__spec">' + esc(info.spec) + '</span>' : '') +
@@ -149,7 +165,7 @@
     ' products(first:$n, query:$q, sortKey: $s, reverse: true) { nodes {' +
     ' title vendor availableForSale tags' +
     ' featuredImage { url(transform:{maxWidth:800}) altText }' +
-    ' images(first: 12) { nodes { id url(transform:{maxWidth:800}) small: url(transform:{maxWidth:40}) } } } } }';
+    ' images(first: 12) { nodes { id url(transform:{maxWidth:800, preferredContentType: WEBP}) small: url(transform:{maxWidth:40}) } } } } }';
 
   function ask(q, n, sort) {
     return fetch(API, {
@@ -220,7 +236,7 @@
 
   // featured: tagged pieces first, topped up with the most valuable pieces for sale
   function loadFeatured() {
-    return cached('abby-a5-' + (EN ? 'en' : 'ja'), function () {
+    return cached('abby-b9-' + (EN ? 'en' : 'ja'), function () {
       return ask('tag:' + TAG + ' AND available_for_sale:true', 30).then(function (list) {
         list = list.filter(usable);
         if (list.length >= 12) return onlyChecked(list.slice(0, 24));
@@ -235,7 +251,7 @@
 
   // new: everything in stock now, newest arrivals first
   function loadNew(max) {
-    return cached('abby-a5-new-' + max + '-' + (EN ? 'en' : 'ja'), function () {
+    return cached('abby-b9-new-' + max + '-' + (EN ? 'en' : 'ja'), function () {
       return ask('available_for_sale:true', 250, 'CREATED_AT').then(function (all) {
         var seen = {};
         return onlyChecked(all.filter(function (p) { if (!usable(p) || seen[p.title]) return false; seen[p.title] = 1; return true; }).slice(0, max));
@@ -243,27 +259,61 @@
     });
   }
 
-  // the stock page shows every piece, with a filter by type
+  // the stock page shows every piece, filtered by type and brand. The choice is kept in the address (?type=ring&brand=Cartier).
   function fillAll(grid, list) {
-    if (!list.length) return;
-    grid.innerHTML = list.map(tile).join('');
+    if (!list.length) return fallback(grid);
+    grid.innerHTML = list.map(function (p, i) { return tile(p, i, list, i < 4); }).join('');
+    grid.removeAttribute('aria-busy');
+    stockFilter(grid);
+  }
+
+  // store unreachable: show the page's own pieces, kept in <noscript>
+  function fallback(grid) {
+    var own = grid.querySelector('noscript');
+    if (own) grid.innerHTML = own.textContent;
+    grid.removeAttribute('aria-busy');
+  }
+
+  function stockFilter(grid) {
     var box = document.querySelector('[data-stock-filter]');
     if (!box) return;
-    var tiles = grid.querySelectorAll('.tile');
-    Array.prototype.forEach.call(box.querySelectorAll('.filter__btn'), function (b) {
-      var f = b.getAttribute('data-f');
-      b.hidden = f !== 'all' && !grid.querySelector('[data-type="' + f + '"]');
-    });
-    box.hidden = false;
-    box.addEventListener('click', function (e) {
-      var b = e.target.closest('.filter__btn');
-      if (!b) return;
-      var f = b.getAttribute('data-f');
-      Array.prototype.forEach.call(box.querySelectorAll('.filter__btn'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      Array.prototype.forEach.call(tiles, function (t) { t.hidden = f !== 'all' && t.getAttribute('data-type') !== f; });
+    var tiles = [].slice.call(grid.querySelectorAll('.tile')), buttons = [].slice.call(box.querySelectorAll('.filter__btn')), select = box.querySelector('select');
+    var q = new URLSearchParams(location.search), type = q.get('type') || 'all', brand = q.get('brand') || '';
+    var is = function (t, k, v) { return t.getAttribute('data-' + k) === v; };
+    var has = function (f, b) { return tiles.some(function (t) { return (f === 'all' || is(t, 'type', f)) && (!b || is(t, 'brand', b)); }); };
+    if (!has(type, brand)) { type = 'all'; brand = ''; }
+    var show = function () {
+      // only what is in stock can be chosen
+      var names = {};
+      tiles.forEach(function (t) { if (type === 'all' || is(t, 'type', type)) names[t.getAttribute('data-brand')] = 1; });
+      if (brand && !names[brand]) brand = '';
+      while (select.options.length > 1) select.remove(1);
+      Object.keys(names).sort(function (x, y) { return x.localeCompare(y, 'en', { sensitivity: 'base' }); }).forEach(function (n) { select.add(new Option(n, n)); });
+      select.value = brand;
+      buttons.forEach(function (b) { var f = b.getAttribute('data-f'); b.hidden = !has(f, ''); b.setAttribute('aria-pressed', f === type ? 'true' : 'false'); });
+      tiles.forEach(function (t) { t.hidden = !((type === 'all' || is(t, 'type', type)) && (!brand || is(t, 'brand', brand))); if (!t.hidden) t.classList.remove('is-waiting'); });
+    };
+    var changed = function () {
+      show();
+      var p = new URLSearchParams(); if (type !== 'all') p.set('type', type); if (brand) p.set('brand', brand);
+      history.replaceState(null, '', location.pathname + (String(p) ? '?' + p : ''));
+      if (box.getBoundingClientRect().top <= 0) grid.parentNode.scrollIntoView(); // the bar is pinned: go back to the first piece
       if (grid.animate) grid.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
-    });
+    };
+    box.addEventListener('click', function (e) { var b = e.target.closest('.filter__btn'); if (b) { type = b.getAttribute('data-f'); changed(); } });
+    select.addEventListener('change', function () { brand = select.value; changed(); });
+    show();
+    box.hidden = false;
   }
+
+  // the second photo is fetched the first time a mouse pointer reaches the piece
+  document.addEventListener('pointerover', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var t = e.target.closest && e.target.closest('.tile'), alt = t && t.querySelector('.tile__alt[data-src]');
+    if (!alt) return;
+    alt.onload = function () { alt.classList.add('is-loaded'); };
+    alt.src = alt.getAttribute('data-src'); alt.removeAttribute('data-src');
+  });
 
   function fill(grid, list) {
     var skip = grid.getAttribute('data-showcase-skip'); // pieces already shown large on the same page
@@ -285,7 +335,7 @@
       var cap = t.querySelector('figcaption');
       if (!cap || cap.querySelector('.tile__ask')) return;
       var part = function (c) { var e = cap.querySelector(c); return e ? e.textContent.trim() : ''; };
-      var item = (part('.tile__brand') + ' ' + part('.tile__name')).trim();
+      var spec = part('.tile__spec'), item = (part('.tile__brand') + ' ' + part('.tile__name')).trim() + (spec ? (EN ? ' (' + spec + ')' : '（' + spec + '）') : '');
       var a = document.createElement('a');
       a.className = 'tile__ask';
       a.href = (EN ? '/en' : '') + '/contact/?type=wholesale&item=' + encodeURIComponent(item);
@@ -298,11 +348,11 @@
   function run() {
     var grids = document.querySelectorAll('[data-showcase]');
     Array.prototype.forEach.call(grids, addLinks);
-    if (!TOKEN || !grids.length || !window.fetch) return Promise.resolve();
+    if (!TOKEN || !grids.length || !window.fetch) { Array.prototype.forEach.call(document.querySelectorAll('[data-showcase=all]'), fallback); Array.prototype.forEach.call(grids, addLinks); return Promise.resolve(); }
     return Promise.all(Array.prototype.map.call(grids, function (grid) {
       var kind = grid.getAttribute('data-showcase'), job = kind === 'all' ? loadNew(250) : kind === 'new' ? loadNew(24) : loadFeatured();
       return job.then(function (list) { (kind === 'all' ? fillAll : fill)(grid, list); addLinks(grid); if (window.abbyReveal) window.abbyReveal(grid.querySelectorAll('.tile')); })
-        .catch(function () { /* store unreachable: keep the static tiles */ });
+        .catch(function () { if (kind === 'all') { fallback(grid); addLinks(grid); } /* store unreachable: keep the static tiles */ });
     }));
   }
 

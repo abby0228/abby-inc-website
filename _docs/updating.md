@@ -2,6 +2,20 @@
 
 Kept in `_docs/` so GitHub Pages does not publish it.
 
+## News (top page)
+
+The お知らせ section is built from one list, `_partials/news.json`. To add, change or remove a notice:
+
+1. Open `_partials/news.json`. Copy a block, change the words and dates, or delete a block.
+2. Run `node scripts/build.mjs`. Both languages are updated. A wrong date stops the build and says which notice.
+3. If it prints a `FONTS:` line, follow "Fonts" below. Look at the top page, then publish.
+
+Events are marked 開催予定 or 開催中 by themselves and disappear after the end date (Japan time), even if nobody
+publishes. With no notices, the section hides. Use only dates that have been announced; the auction is run by
+株式会社Abby auction, so do not write that abby Inc. holds it.
+
+Next auction: the dates are on https://abby-auction.com/auction and @abby_auction (viewing 13–15, auction on the 16th each month; check before adding).
+
 ## Figures (items handled, brands, jewellery share)
 
 These come from the sales ledger CSV. Export a new one, then run from this folder:
@@ -83,7 +97,7 @@ Until then that one character shows in the phone's or computer's own font.
 
 ## Design (catalogue look, from 2026-12-11)
 
-- `/stock/` (在庫) lists every piece for sale in the store that has a photo, newest first, with type filters. The type
+- `/stock/` (在庫) lists every piece for sale in the store that has a photo, newest first, with type and brand filters (only types and brands in stock can be chosen). Stones, metal, ring size and weight are read from the product title and shown on the small line. If the store cannot be reached, the pieces inside `<noscript>` in the page are shown instead. The type
   comes from the product title (リング, ネックレス, ブレスレット, ピアス/イヤリング, ブローチ). The wholesale page shows the newest few.
 - The second store photo of a piece appears when a mouse pointer is over it, so keep the first two photos clean
   (no tags, certificates or serial numbers). A photo is shown only if it is on the checked list
@@ -93,3 +107,8 @@ Until then that one character shows in the phone's or computer's own font.
   the photo and text in `index.html` and `tool/en/home.mjs` when that happens.
 - Fonts: Zen Old Mincho (headings), Zen Kaku Gothic New (text), Young Serif (logo). Colours are at the top of `assets/css/site.css`.
 - Instagram posts are on the stock page.
+
+## Online store link
+
+To show the link to the dealer online store, put its address in `url` under `b2b` in `_partials/links.json` and run
+`node scripts/build.mjs`. It then appears in step 1 on the wholesale page and in the footer, in both languages. Leave it empty to hide it.

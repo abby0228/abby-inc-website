@@ -23,9 +23,9 @@
 <link rel="icon" href="/assets/img/brand/icons/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/img/brand/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/css/site.css?v=a5">
+<link rel="stylesheet" href="/assets/css/site.css?v=b9">
 <script>document.documentElement.classList.add('js')</script>
-<script src="/assets/js/site.js?v=a5" defer></script>
+<script src="/assets/js/site.js?v=b9" defer></script>
 <link rel="alternate" hreflang="ja" href="https://abby-inc.com/">
 <link rel="alternate" hreflang="en" href="https://abby-inc.com/en/">
 <link rel="alternate" hreflang="x-default" href="https://abby-inc.com/">
@@ -68,19 +68,15 @@
     <span class="brand__mark"><img src="/assets/img/brand/cat-mark.webp" alt="" width="88" height="88"></span>
     <span class="brand__word">abby</span>
   </a>
-  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle__label">Menu</span><span class="nav-toggle__icon" aria-hidden="true"></span></button>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
   <nav class="nav" id="site-nav" aria-label="Main menu">
-    <ul class="nav__main">
-      <li><a href="/en/wholesale/">Jewellery sales</a></li>
-      <li><a href="/en/stock/">In stock</a></li>
-      <li><a href="/en/kaitori/">Sell to us</a></li>
-      <li><a href="/en/sales-support/">Sales support</a></li>
-      <li><a href="/en/company/">Company</a></li>
-    </ul>
-    <ul class="nav__side">
-      <li class="nav__lang"><a class="lang" href="/" lang="ja" hreflang="ja">日本語</a></li>
-      <li class="nav__cta"><a href="/en/contact/">Contact</a></li>
-    </ul>
+    <a href="/en/wholesale/">Buy from us</a>
+    <a href="/en/stock/">In stock</a>
+    <a href="/en/kaitori/">Sell to us</a>
+    <a href="/en/sales-support/">Sales support</a>
+    <a href="/en/company/">Company</a>
+    <a class="lang" href="/" lang="ja" hreflang="ja">日本語</a>
+    <a href="/en/contact/">Contact</a>
     <div class="nav__contact">
       <a class="num" href="tel:+81364163142">+81 3-6416-3142</a>
       <a href="mailto:info@abby-inc.com">info@abby-inc.com</a>
@@ -97,10 +93,36 @@
     <div class="hero__copy">
       <h1 id="hero-title">Fine jewellery,<br>on to its next owner.</h1>
       <p>We sell branded jewellery from Daikanyama, Tokyo. We supply dealers in Japan and abroad, buy jewellery, and support companies with their sales.</p>
-      <div class="hero__links"><a class="link" href="/en/wholesale/">Buy as a dealer</a><a class="link" href="/en/kaitori/">Sell your jewellery</a></div>
+      <div class="hero__links"><a class="link" href="/en/wholesale/">For dealers</a><a class="link" href="/en/kaitori/">Get a valuation</a></div>
     </div>
     <div class="hero__cap"><p class="piece-brand" lang="en">Tiffany &amp; Co.</p><p class="small">Curb link bracelet<br>750YG　156.1g</p></div>
   </section>
+
+  <!-- @news -->
+<section class="news wrap" aria-labelledby="news-title">
+    <h2 id="news-title">News</h2>
+    <ul class="news__list">
+      <li data-start="2026-12-13T00:00:00+09:00" data-end="2026-12-15T18:00:00+09:00">
+        <p class="news__when"><b>13–15 December</b><span>10:00–18:00</span></p>
+        <div>
+          <p class="news__label">Viewing</p>
+          <h3>2nd abby auction: viewing days</h3>
+          <p>At the JWA Tokyo office in Hamamatsucho, Minato-ku.</p>
+          <a class="link" href="https://abby-auction.com/auction" rel="noopener">Auction details (in Japanese)</a>
+        </div>
+      </li>
+      <li data-start="2026-12-16T00:00:00+09:00" data-end="2026-12-16T10:00:00+09:00">
+        <p class="news__when"><b>Wed 16 December</b><span>bidding closes 10:00</span></p>
+        <div>
+          <p class="news__label">Auction</p>
+          <h3>2nd abby auction</h3>
+          <p>An online-bid auction for branded jewellery, run by our group company Abby auction Inc. Membership is required to take part.</p>
+          <a class="link" href="https://abby-auction.com/auction" rel="noopener">How to take part (in Japanese)</a>
+        </div>
+      </li>
+    </ul>
+  </section>
+<!-- /@news -->
 
   <section class="wrap" aria-labelledby="intro-title">
     <div class="intro">
@@ -113,8 +135,8 @@
       <p><span class="figures__label">Jewellery we handle</span><span class="figures__types"><span>Rings</span><span>Necklaces</span><span>Bracelets</span><span>Earrings</span><span>Brooches</span></span></p>
     </div>
     <ul class="services">
-      <li><a href="/en/wholesale/"><h3>Branded jewellery sales</h3><p>We quote each piece of branded jewellery in stock individually.</p><p class="small">For dealers</p></a></li>
-      <li><a href="/en/kaitori/"><h3>Selling to us</h3><p>Three ways: by appointment in Daikanyama, a home visit, or by post. Valuation, visits and shipping to us are free.</p><p class="small">For owners</p></a></li>
+      <li><a href="/en/wholesale/"><h3>Buy from us</h3><p>Mainly jewellery, quoted piece by piece.</p><p class="small">For dealers</p></a></li>
+      <li><a href="/en/kaitori/"><h3>Selling to us</h3><p>Three ways: by appointment at our Daikanyama office, a home visit, or by post. Valuation, visits and shipping to us are free.</p><p class="small">For owners</p></a></li>
       <li><a href="/en/sales-support/"><h3>Sales support</h3><p>From inside sales to building a sales team, hiring and training. The first consultation is free.</p><p class="small">For companies</p></a></li>
     </ul>
   </section>
@@ -125,6 +147,26 @@
       <li>Cartier</li><li>Tiffany &amp; Co.</li><li>Van Cleef &amp; Arpels</li><li>BVLGARI</li><li>Harry Winston</li><li>Hermès</li><li>Boucheron</li><li>Graff</li><li>Mikimoto</li><li>Tasaki</li><li>Chanel</li><li>Chopard</li><li>Chaumet</li><li>Piaget</li>
     </ul>
     <p class="houses__also">And many other brands from Japan and abroad.</p>
+    <h3 class="past-title">Past pieces</h3>
+    <div class="mosaic past-more">
+      <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/past-cartier-nigeria.webp" width="800" height="1000" loading="lazy" alt="Cartier Nigeria diamond ring"></div><figcaption><span class="tile__brand">Cartier</span><span class="tile__name">Nigeria ring</span><span class="tile__spec">Diamond, 18K yellow gold, 10.5g</span></figcaption></figure>
+      <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/past-tiffany-hardwear.webp" width="800" height="1000" loading="lazy" alt="Tiffany &amp; Co. HardWear graduated link necklace"></div><figcaption><span class="tile__brand">Tiffany &amp; Co.</span><span class="tile__name">HardWear graduated link necklace</span><span class="tile__spec">Diamond 9.07ct, 18K yellow gold, 80.8g</span></figcaption></figure>
+      <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/past-chaumet-bee.webp" width="800" height="1000" loading="lazy" alt="Chaumet Bee My Love ring"></div><figcaption><span class="tile__brand">Chaumet</span><span class="tile__name">Bee My Love ring</span><span class="tile__spec">18K rose gold, 12.9g</span></figcaption></figure>
+      <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/past-bvlgari-serpenti.webp" width="800" height="1000" loading="lazy" alt="BVLGARI Serpenti diamond bracelet"></div><figcaption><span class="tile__brand">BVLGARI</span><span class="tile__name">Serpenti bracelet</span><span class="tile__spec">Diamond, 18K rose gold, 50.9g</span></figcaption></figure>
+      <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/past-hermes-ombre.webp" width="800" height="1000" loading="lazy" alt="Hermès Chaîne d'Ombre earrings"></div><figcaption><span class="tile__brand" lang="en">Hermès</span><span class="tile__name">Chaîne d'Ombre earrings</span><span class="tile__spec">18K white gold, 17.4g</span></figcaption></figure>
+      <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/past-van-cleef-vintage.webp" width="800" height="1000" loading="lazy" alt="Van Cleef &amp; Arpels vintage multi-stone earrings"></div><figcaption><span class="tile__brand" lang="en">Van Cleef &amp; Arpels</span><span class="tile__name">Vintage earrings</span><span class="tile__spec">Multi-coloured stones, 18K yellow gold, 35.7g</span></figcaption></figure>
+      <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/past-pomellato-heart.webp" width="800" height="1000" loading="lazy" alt="Pomellato heart necklace with diamonds"></div><figcaption><span class="tile__brand" lang="en">Pomellato</span><span class="tile__name">Heart necklace</span><span class="tile__spec">Diamond, 18K gold, 136.3g</span></figcaption></figure>
+      <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/past-louis-vuitton-blason-clean.webp" width="800" height="1000" loading="lazy" alt="Louis Vuitton Blason diamond earrings"></div><figcaption><span class="tile__brand" lang="en">Louis Vuitton</span><span class="tile__name">Blason earrings</span><span class="tile__spec">Diamond, 18K white gold, 13.3g</span></figcaption></figure>
+      <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/past-harry-winston-pear.webp" width="800" height="1000" loading="lazy" alt="Harry Winston pear-shaped diamond necklace"></div><figcaption><span class="tile__brand" lang="en">Harry Winston</span><span class="tile__name">Pear-shaped diamond necklace</span><span class="tile__spec">Diamond, platinum, 6.4g</span></figcaption></figure>
+      <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/past-gimel-diamond.webp" width="800" height="1000" loading="lazy" alt="Gimel diamond ring"></div><figcaption><span class="tile__brand" lang="en">Gimel</span><span class="tile__name">Diamond ring</span><span class="tile__spec">Diamond 3.085ct, platinum, 9.2g</span></figcaption></figure>
+      <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/past-piaget-sunflower.webp" width="800" height="1000" loading="lazy" alt="Piaget Sunflower necklace"></div><figcaption><span class="tile__brand" lang="en">Piaget</span><span class="tile__name">Sunflower necklace</span><span class="tile__spec">Amazonite, diamond, 18K rose gold, 10.8g</span></figcaption></figure>
+      <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/past-chanel-ruban.webp" width="800" height="1000" loading="lazy" alt="Chanel Ruban diamond ring"></div><figcaption><span class="tile__brand" lang="en">Chanel</span><span class="tile__name">Ruban ring</span><span class="tile__spec">Diamond, 18K white gold, 8.6g</span></figcaption></figure>
+      <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/past-graff-icon.webp" width="800" height="1000" loading="lazy" alt="Graff Icon diamond earrings"></div><figcaption><span class="tile__brand">Graff</span><span class="tile__name">Icon earrings</span><span class="tile__spec">Diamond, 18K white gold</span></figcaption></figure>
+      <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/past-chopard-casmir.webp" width="800" height="1000" loading="lazy" alt="Chopard Casmir necklace"></div><figcaption><span class="tile__brand">Chopard</span><span class="tile__name">Casmir necklace</span><span class="tile__spec">18K yellow gold, 169.5g</span></figcaption></figure>
+      <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/past-tiffany-titan.webp" width="800" height="1000" loading="lazy" alt="Tiffany &amp; Co. Titan diamond bracelet"></div><figcaption><span class="tile__brand">Tiffany &amp; Co.</span><span class="tile__name">Titan bracelet</span><span class="tile__spec">Diamond, 18K yellow gold</span></figcaption></figure>
+      <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/past-boucheron-necklace.webp" width="800" height="1000" loading="lazy" alt="Boucheron diamond necklace"></div><figcaption><span class="tile__brand">Boucheron</span><span class="tile__name">Necklace</span><span class="tile__spec">Diamond, 18K white gold, 96g</span></figcaption></figure>
+    </div>
+    <p class="actions-row"><a class="link" href="/en/kaitori/#results">See more past pieces</a></p>
   </section>
 
   <section class="pieces wrap" aria-labelledby="pieces-title">
@@ -148,7 +190,7 @@
       <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/cartier-love-bracelet-diamond-clean.webp" width="800" height="800" loading="lazy" alt="Cartier Love SM diamond bracelet"></div><figcaption><span class="tile__brand">Cartier</span><span class="tile__name">Love SM bracelet</span><span class="tile__spec">Diamond · 750PG · 18.8g</span></figcaption></figure>
       <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/bvlgari-serpenti-viper-earrings.webp" width="800" height="800" loading="lazy" alt="BVLGARI Serpenti Viper diamond earrings"></div><figcaption><span class="tile__brand">BVLGARI</span><span class="tile__name">Serpenti Viper earrings</span><span class="tile__spec">Diamond · 750PG · 8.2g</span></figcaption></figure>
     </div>
-    <p class="actions-row"><a class="link" href="/en/stock/">See all pieces in stock</a></p>
+    <p class="actions-row"><a class="link" href="/en/stock/">See more of our stock</a></p>
   </section>
 
   <section class="trade" aria-labelledby="trade-title">
@@ -162,7 +204,7 @@
         <div><dt>Shipping</dt><dd>As early as the day after payment, if in stock</dd></div>
         <div><dt>Auction</dt><dd>Our group company runs online bidding for dealers</dd></div>
       </dl>
-      <p class="actions-row"><a class="btn" href="/en/contact/?type=wholesale">Ask about buying jewellery</a><a class="link" href="/en/stock/">See our stock</a></p>
+      <p class="actions-row"><a class="btn" href="/en/contact/?type=wholesale">Ask about buying</a><a class="link" href="/en/wholesale/#order">See how to buy</a></p>
     </div>
   </section>
 
@@ -175,6 +217,7 @@
         <div><dt>Head office</dt><dd>Cozy Place Daikanyama 5F, 11-12 Daikanyama-cho, Shibuya-ku, Tokyo 150-0034 (by appointment)</dd></div>
         <div><dt>Hours</dt><dd>10:00–19:00 JST</dd></div>
         <div><dt>Licence</dt><dd>Secondhand dealer, Tokyo Metropolitan Public Safety Commission No. 303312617887</dd></div>
+        <div><dt>Group companies</dt><dd><a href="/en/company/#group">Abby auction Inc.<br>Abby Solution Inc.</a></dd></div>
       </dl>
       <a class="link" href="/en/company/">Company profile</a>
     </div>
@@ -184,7 +227,7 @@
   <section class="contact wrap" id="contact" aria-labelledby="contact-title">
     <div class="contact__side">
       <h2 id="contact-title">Contact us</h2>
-      <p>Write to us about buying jewellery, selling to us or sales support. You can also reach us by phone or LINE.</p>
+      <p>Write to us about buying, selling to us or sales support. You can also reach us by phone or LINE.</p>
       <dl class="ways">
         <div class="way"><dt>Phone</dt><dd><a class="num" href="tel:+81364163142">+81 3-6416-3142</a><small>10:00–19:00</small></dd></div>
         <div class="way"><dt>LINE</dt><dd><a href="https://lin.ee/yBD59DW" rel="noopener">@310qcqmq</a></dd></div>
@@ -199,7 +242,7 @@
           <legend>Your enquiry<span class="req">Required</span></legend>
           <div class="choices">
             <label class="choice"><input type="radio" name="inquiry_type" value="Selling (買取)" data-key="kaitori" required><span>Selling to abby</span></label>
-            <label class="choice"><input type="radio" name="inquiry_type" value="Buying jewellery (購入・仕入れ)" data-key="wholesale"><span>Buying jewellery</span></label>
+            <label class="choice"><input type="radio" name="inquiry_type" value="Buying from us (購入・仕入れ)" data-key="wholesale"><span>Buying from abby</span></label>
             <label class="choice"><input type="radio" name="inquiry_type" value="Sales support (営業支援)" data-key="sales"><span>Sales support</span></label>
             <label class="choice"><input type="radio" name="inquiry_type" value="Other (その他)" data-key="other"><span>Other</span></label>
           </div>
@@ -252,7 +295,7 @@
           <h2>Business</h2>
           <ul>
             <li><a href="/en/reuse/">Jewellery &amp; reuse</a></li>
-            <li><a href="/en/wholesale/">Jewellery sales</a></li>
+            <li><a href="/en/wholesale/">Buy from us</a></li>
             <li><a href="/en/stock/">In stock</a></li>
             <li><a href="/en/kaitori/">Sell to us</a></li>
             <li><a href="/en/sales-support/">Sales support</a></li>
@@ -270,9 +313,9 @@
         <div>
           <h2>Group</h2>
           <ul>
-            <li><a href="https://abby-auction.com/" rel="noopener">Abby auction Inc.</a></li>
-            <li><a href="https://abby-hr.com/" rel="noopener">Abby Solution Inc.</a></li>
-            <li><a href="https://abbygroup-inc.com/" rel="noopener">abby GROUP</a></li>
+            <li><a href="https://abby-auction.com/" rel="noopener"><span>Abby auction Inc.<small>Auctions</small></span></a></li>
+            <li><a href="https://abby-hr.com/" rel="noopener"><span>Abby Solution Inc.<small>Sales support and HR</small></span></a></li>
+            <li><a href="https://abbygroup-inc.com/" rel="noopener"><span>abby GROUP<small>Our three companies</small></span></a></li>
           </ul>
         </div>
         <div>

@@ -7,11 +7,10 @@
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('site-nav');
   if (toggle && nav) {
-    var label = toggle.querySelector('.nav-toggle__label');
     toggle.addEventListener('click', function () {
       var open = nav.classList.toggle('is-open');
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      label.textContent = EN ? (open ? 'Close' : 'Menu') : (open ? '閉じる' : 'メニュー');
+      toggle.textContent = EN ? (open ? 'Close' : 'Menu') : (open ? '閉じる' : 'メニュー');
       root.classList.toggle('menu-open', open);
       [document.querySelector('main'), document.querySelector('.site-footer')].forEach(function (e) { if (e) e.inert = open; });
     });
@@ -19,21 +18,6 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && nav.classList.contains('is-open')) { toggle.click(); toggle.focus(); }
     });
-  }
-
-  // Phone header: steps aside while reading down, comes back on the way up or when a link in it gets focus
-  var header = document.querySelector('.site-header');
-  if (header) {
-    var lastY = window.scrollY, headTick = false;
-    var placeHeader = function () {
-      headTick = false;
-      var y = Math.max(0, window.scrollY);
-      if (Math.abs(y - lastY) < 8) return;
-      header.classList.toggle('is-away', y > lastY && y > 240 && !root.classList.contains('menu-open'));
-      lastY = y;
-    };
-    window.addEventListener('scroll', function () { if (!headTick) { headTick = true; requestAnimationFrame(placeHeader); } }, { passive: true });
-    header.addEventListener('focusin', function () { header.classList.remove('is-away'); });
   }
 
   // Things settle in once as they are reached (see "motion" in site.css). Only what is still below the screen
@@ -144,12 +128,47 @@
   });
 })();
 
+// past pieces: four at first, the rest on request
+(function () {
+  var box = document.querySelector('.past-more');
+  if (!box) return;
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'link more-btn';
+  b.textContent = document.documentElement.lang === 'en' ? 'Show more' : 'もっと見る';
+  b.addEventListener('click', function () {
+    var y = window.scrollY;
+    box.classList.add('is-open');
+    var rest = [].slice.call(box.children, 4);
+    rest.forEach(function (t) { if (t.animate) t.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: 'ease-out' }); });
+    b.remove();
+    rest[0].tabIndex = -1; rest[0].focus({ preventScroll: true });
+    window.scrollTo({ top: y, behavior: 'instant' }); // stay at the first new row
+  });
+  box.nextElementSibling.prepend(b);
+})();
+
+// news: mark what is on now, take down what has ended (dates are Japan time)
+(function () {
+  var box = document.querySelector('.news');
+  if (!box) return;
+  var en = document.documentElement.lang === 'en', now = Date.now();
+  [].forEach.call(box.querySelectorAll('li'), function (li) {
+    var start = li.getAttribute('data-start'), end = li.getAttribute('data-end');
+    if (end && now > Date.parse(end)) { li.remove(); return; }
+    if (!start) return;
+    var b = document.createElement('b');
+    b.textContent = now >= Date.parse(start) ? (en ? 'On now' : '開催中') : (en ? 'Upcoming' : '開催予定');
+    li.querySelector('.news__label').appendChild(b);
+  });
+  if (!box.querySelector('li')) box.remove();
+})();
+
 // live showcase tiles (only on pages that have them)
 if (document.querySelector('[data-showcase]')) {
-  var sc = document.createElement('script'); sc.src = '/assets/js/showcase.js?v=a5'; sc.defer = true; document.head.appendChild(sc);
+  var sc = document.createElement('script'); sc.src = '/assets/js/showcase.js?v=b9'; sc.defer = true; document.head.appendChild(sc);
 }
 
 // Instagram posts (only where there is a grid for them)
 if (document.querySelector('[data-instagram]')) {
-  var ig = document.createElement('script'); ig.src = '/assets/js/instagram.js'; ig.defer = true; document.head.appendChild(ig);
+  var ig = document.createElement('script'); ig.src = '/assets/js/instagram.js?v=b9'; ig.defer = true; document.head.appendChild(ig);
 }

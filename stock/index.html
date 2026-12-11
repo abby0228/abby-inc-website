@@ -2,13 +2,13 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>ブランドジュエリーの在庫｜株式会社abby（アビー）</title>
+<title>在庫のご紹介｜ブランドジュエリーほか｜株式会社abby（アビー）</title>
 <meta name="description" content="株式会社abby（アビー）の在庫ジュエリー。カルティエ、ヴァン クリーフ＆アーペル、ブルガリなど、いまご購入いただける商品を写真でご覧いただけます。業者様へ商品ごとにお見積りします。">
 <link rel="canonical" href="https://abby-inc.com/stock/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="株式会社abby">
 <meta property="og:url" content="https://abby-inc.com/stock/">
-<meta property="og:title" content="ブランドジュエリーの在庫｜株式会社abby（アビー）">
+<meta property="og:title" content="在庫のご紹介｜ブランドジュエリーほか｜株式会社abby（アビー）">
 <meta property="og:description" content="株式会社abby（アビー）の在庫ジュエリー。カルティエ、ヴァン クリーフ＆アーペル、ブルガリなど、いまご購入いただける商品を写真でご覧いただけます。業者様へ商品ごとにお見積りします。">
 <meta property="og:image" content="https://abby-inc.com/assets/img/brand/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -16,6 +16,9 @@
 <meta property="og:image:alt" content="株式会社abby">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://pdfypy-8e.myshopify.com" crossorigin>
+<link rel="preconnect" href="https://cdn.shopify.com">
+<link rel="preload" href="/assets/js/showcase.js?v=b9" as="script">
 <!-- @head -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#F8F6F1">
@@ -23,9 +26,9 @@
 <link rel="icon" href="/assets/img/brand/icons/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/img/brand/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/css/site.css?v=a5">
+<link rel="stylesheet" href="/assets/css/site.css?v=b9">
 <script>document.documentElement.classList.add('js')</script>
-<script src="/assets/js/site.js?v=a5" defer></script>
+<script src="/assets/js/site.js?v=b9" defer></script>
 <link rel="alternate" hreflang="ja" href="https://abby-inc.com/stock/">
 <link rel="alternate" hreflang="en" href="https://abby-inc.com/en/stock/">
 <link rel="alternate" hreflang="x-default" href="https://abby-inc.com/stock/">
@@ -42,19 +45,15 @@
     <span class="brand__mark"><img src="/assets/img/brand/cat-mark.webp" alt="" width="88" height="88"></span>
     <span class="brand__word">abby</span>
   </a>
-  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle__label">メニュー</span><span class="nav-toggle__icon" aria-hidden="true"></span></button>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">メニュー</button>
   <nav class="nav" id="site-nav" aria-label="メインメニュー">
-    <ul class="nav__main">
-      <li><a href="/wholesale/">ジュエリー販売</a></li>
-      <li><a href="/stock/" aria-current="page">在庫</a></li>
-      <li><a href="/kaitori/">買取</a></li>
-      <li><a href="/sales-support/">営業支援</a></li>
-      <li><a href="/company/">会社情報</a></li>
-    </ul>
-    <ul class="nav__side">
-      <li class="nav__lang"><a class="lang" href="/en/stock/" lang="en" hreflang="en">English</a></li>
-      <li class="nav__cta"><a href="/contact/">お問い合わせ</a></li>
-    </ul>
+    <a href="/wholesale/">販売</a>
+    <a href="/stock/" aria-current="page">在庫</a>
+    <a href="/kaitori/">買取</a>
+    <a href="/sales-support/">営業支援</a>
+    <a href="/company/">会社情報</a>
+    <a class="lang" href="/en/stock/" lang="en" hreflang="en">English</a>
+    <a href="/contact/">お問い合わせ</a>
     <div class="nav__contact">
       <a class="num" href="tel:0364163142">03-6416-3142</a>
       <a href="mailto:info@abby-inc.com">info@abby-inc.com</a>
@@ -69,22 +68,26 @@
     <div class="page-head__grid">
       <nav class="crumbs" aria-label="現在地"><ol><li><a href="/">トップ</a></li><li aria-current="page">在庫</li></ol></nav>
       <div>
-        <h1>在庫のジュエリー</h1>
-        <p class="lead">いまご購入いただける在庫を、新しく入った順に表示しています。価格は商品ごとにお見積りします。</p>
-        <div class="filter" data-stock-filter role="group" aria-label="種類で絞り込む" hidden>
-          <button type="button" class="filter__btn" data-f="all" aria-pressed="true">すべて</button>
-          <button type="button" class="filter__btn" data-f="ring" aria-pressed="false">リング</button>
-          <button type="button" class="filter__btn" data-f="necklace" aria-pressed="false">ネックレス</button>
-          <button type="button" class="filter__btn" data-f="bracelet" aria-pressed="false">ブレスレット</button>
-          <button type="button" class="filter__btn" data-f="earrings" aria-pressed="false">ピアス・イヤリング</button>
-          <button type="button" class="filter__btn" data-f="brooch" aria-pressed="false">ブローチ</button>
-        </div>
+        <h1>在庫のご紹介</h1>
+        <p class="lead">在庫の中から、新しく入ったお品物を中心にご紹介しています。お探しのものがありましたら、お気軽にお尋ねください。価格は商品ごとにお見積りします。</p>
       </div>
     </div>
   </div>
 
   <section class="wrap" aria-label="在庫">
-    <div class="mosaic mosaic--stock" data-showcase="all">
+    <div class="stock-bar" data-stock-filter hidden>
+      <div class="filter" role="group" aria-label="種類で絞り込む">
+        <button type="button" class="filter__btn" data-f="all" aria-pressed="true">すべて</button>
+        <button type="button" class="filter__btn" data-f="ring" aria-pressed="false">リング</button>
+        <button type="button" class="filter__btn" data-f="necklace" aria-pressed="false">ネックレス</button>
+        <button type="button" class="filter__btn" data-f="bracelet" aria-pressed="false">ブレスレット</button>
+        <button type="button" class="filter__btn" data-f="earrings" aria-pressed="false">ピアス・イヤリング</button>
+        <button type="button" class="filter__btn" data-f="brooch" aria-pressed="false">ブローチ</button>
+      </div>
+      <label class="stock-bar__brand"><span>ブランド</span><select><option value="">すべて</option></select></label>
+    </div>
+    <div class="mosaic mosaic--stock" data-showcase="all" aria-busy="true">
+      <noscript>
       <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/bvlgari-bird-brooch-diamond.webp" width="800" height="800" loading="lazy" alt="ブルガリ バード マルチカラーストーン ダイヤモンド ブローチ"></div><figcaption><span class="tile__brand">BVLGARI</span><span class="tile__name">バード ブローチ</span><span class="tile__spec">マルチカラーストーン・ダイヤモンド・750・35.7g</span></figcaption></figure>
       <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/cartier-elephant-brooch.webp" width="800" height="800" loading="lazy" alt="カルティエ エレファント ブローチ"></div><figcaption><span class="tile__brand">Cartier</span><span class="tile__name">エレファント ブローチ</span><span class="tile__spec">ダイヤモンド・ルビー・エメラルド・750YG・22.9g</span></figcaption></figure>
       <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/van-cleef-zodiaque-necklace-clean.webp" width="800" height="800" loading="lazy" alt="ヴァン クリーフ＆アーペル ゾディアック 双子座 ネックレス"></div><figcaption><span class="tile__brand">Van Cleef &amp; Arpels</span><span class="tile__name">ゾディアック 双子座 ネックレス</span><span class="tile__spec">ラピスラズリ・750PG・52.9g</span></figcaption></figure>
@@ -96,6 +99,15 @@
       <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/cartier-love-bracelet-diamond-clean.webp" width="800" height="800" loading="lazy" alt="カルティエ ラブ SM ダイヤモンド ブレスレット"></div><figcaption><span class="tile__brand">Cartier</span><span class="tile__name">ラブ SM ブレスレット</span><span class="tile__spec">ダイヤモンド・750PG・18.8g</span></figcaption></figure>
       <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/bvlgari-serpenti-viper-earrings.webp" width="800" height="800" loading="lazy" alt="ブルガリ セルペンティ ヴァイパー ダイヤモンド イヤリング"></div><figcaption><span class="tile__brand">BVLGARI</span><span class="tile__name">セルペンティ ヴァイパー イヤリング</span><span class="tile__spec">ダイヤモンド・750PG・8.2g</span></figcaption></figure>
       <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/chanel-coco-crush-ring-clean.webp" width="800" height="800" loading="lazy" alt="シャネル ココクラッシュ ラージ ダイヤモンド リング"></div><figcaption><span class="tile__brand">Chanel</span><span class="tile__name">ココクラッシュ ラージ リング</span><span class="tile__spec">ダイヤモンド・750WG・16g</span></figcaption></figure>
+      </noscript>
+      <div class="tile tile--blank" aria-hidden="true"><div class="tile__ph"></div></div>
+      <div class="tile tile--blank" aria-hidden="true"><div class="tile__ph"></div></div>
+      <div class="tile tile--blank" aria-hidden="true"><div class="tile__ph"></div></div>
+      <div class="tile tile--blank" aria-hidden="true"><div class="tile__ph"></div></div>
+      <div class="tile tile--blank" aria-hidden="true"><div class="tile__ph"></div></div>
+      <div class="tile tile--blank" aria-hidden="true"><div class="tile__ph"></div></div>
+      <div class="tile tile--blank" aria-hidden="true"><div class="tile__ph"></div></div>
+      <div class="tile tile--blank" aria-hidden="true"><div class="tile__ph"></div></div>
     </div>
   </section>
 
@@ -158,7 +170,7 @@
           <h2>事業</h2>
           <ul>
             <li><a href="/reuse/">リユース事業</a></li>
-            <li><a href="/wholesale/">ジュエリー販売</a></li>
+            <li><a href="/wholesale/">販売</a></li>
             <li><a href="/stock/">在庫</a></li>
             <li><a href="/kaitori/">買取</a></li>
             <li><a href="/sales-support/">営業支援事業</a></li>
@@ -176,9 +188,9 @@
         <div>
           <h2>グループ</h2>
           <ul>
-            <li><a href="https://abby-auction.com/" rel="noopener">株式会社Abby auction</a></li>
-            <li><a href="https://abby-hr.com/" rel="noopener">株式会社Abby Solution</a></li>
-            <li><a href="https://abbygroup-inc.com/" rel="noopener">abby GROUP</a></li>
+            <li><a href="https://abby-auction.com/" rel="noopener"><span>株式会社Abby auction<small>オークション</small></span></a></li>
+            <li><a href="https://abby-hr.com/" rel="noopener"><span>株式会社Abby Solution<small>営業支援・人材</small></span></a></li>
+            <li><a href="https://abbygroup-inc.com/" rel="noopener"><span>abby GROUP<small>3社のグループサイト</small></span></a></li>
           </ul>
         </div>
         <div>

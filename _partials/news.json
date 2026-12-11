@@ -1,0 +1,43 @@
+{
+  "_how": [
+    "One block per notice. Copy a block, change the words, save, then run: node scripts/build.mjs",
+    "Event (auction, viewing, exhibition): give start and end as YYYY-MM-DD. One day: use the same date twice. The site writes 'upcoming' or 'on now' by itself and removes the notice after the end date (Japan time).",
+    "Event that closes at a set time on its last day: add closes, for example \"10:00\".",
+    "Other news: leave start and end out and give date instead. Add until to take it down by itself.",
+    "label, title and link are needed; text, time and the _en versions are optional. If an _en version is missing, the English page leaves that notice out.",
+    "No notices left: the whole section hides."
+  ],
+  "items": [
+    {
+      "label": "下見会",
+      "label_en": "Viewing",
+      "start": "2026-12-13",
+      "end": "2026-12-15",
+      "closes": "18:00",
+      "time": "10:00–18:00",
+      "title": "第2回 abbyオークション 下見会",
+      "title_en": "2nd abby auction: viewing days",
+      "text": "会場はJWA東京営業所（港区浜松町）です。",
+      "text_en": "At the JWA Tokyo office in Hamamatsucho, Minato-ku.",
+      "link": "https://abby-auction.com/auction",
+      "link_text": "開催概要を見る",
+      "link_text_en": "Auction details (in Japanese)"
+    },
+    {
+      "label": "オークション",
+      "label_en": "Auction",
+      "start": "2026-12-16",
+      "end": "2026-12-16",
+      "closes": "10:00",
+      "time": "10:00 入札締切",
+      "time_en": "bidding closes 10:00",
+      "title": "第2回 abbyオークション",
+      "title_en": "2nd abby auction",
+      "text": "グループ会社の株式会社Abby auctionが運営する、ブランドジュエリー専門のWEB入札オークションです。参加には会員登録が必要です。",
+      "text_en": "An online-bid auction for branded jewellery, run by our group company Abby auction Inc. Membership is required to take part.",
+      "link": "https://abby-auction.com/auction",
+      "link_text": "参加方法を見る",
+      "link_text_en": "How to take part (in Japanese)"
+    }
+  ]
+}
