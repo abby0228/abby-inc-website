@@ -23,9 +23,9 @@
 <link rel="icon" href="/assets/img/brand/icons/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/img/brand/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/css/site.css?v=c3">
+<link rel="stylesheet" href="/assets/css/site.css?v=c6">
 <script>document.documentElement.classList.add('js')</script>
-<script src="/assets/js/site.js?v=c3" defer></script>
+<script src="/assets/js/site.js?v=c6" defer></script>
 <link rel="alternate" hreflang="ja" href="https://abby-inc.com/wholesale/">
 <link rel="alternate" hreflang="en" href="https://abby-inc.com/en/wholesale/">
 <link rel="alternate" hreflang="x-default" href="https://abby-inc.com/wholesale/">
@@ -54,7 +54,6 @@
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">メニュー</button>
   <nav class="nav" id="site-nav" aria-label="メインメニュー">
     <a href="/wholesale/" aria-current="page">販売</a>
-    <a href="/stock/">在庫</a>
     <a href="/kaitori/">買取</a>
     <a href="/sales-support/">営業支援</a>
     <a href="/company/">会社情報</a>
@@ -99,7 +98,7 @@
         <div class="sec-head__body"><h2 id="order-title">お取引の流れ</h2></div>
       </div>
       <ol class="steps steps--3">
-        <li><h3>商品を探す</h3><p>このサイトの在庫、会員制の業者様向けオンラインストア、または代官山の本社（予約制）でお探しください。</p><a class="link" href="/stock/">在庫を見る</a><!-- @b2bstep --><!-- /@b2bstep --></li>
+        <li><h3>商品を探す</h3><p>このサイトの在庫、会員制の業者様向けオンラインストア、または代官山の本社（予約制）でお探しください。</p><a class="link" href="#stock">在庫を見る</a><!-- @b2bstep --><!-- /@b2bstep --></li>
         <li><h3>お問い合わせ</h3><p>気になる商品や、お探しのブランドをお知らせください。ここにない商品も、お気軽にお尋ねください。</p><a class="link" href="/contact/?type=wholesale">仕入れのお問い合わせ</a></li>
         <li><h3>お取引・発送</h3><p>金額と送料をご確認いただき、銀行振込でお支払いください。ご入金の確認後に発送します。</p><a class="link" href="#terms">お取引条件を見る</a></li>
       </ol>
@@ -112,7 +111,18 @@
       <div class="sec-head">
         <div class="sec-head__body"><h2 id="picks-title">在庫のご紹介</h2><p class="lead">在庫の中から、新しく入ったお品物をご紹介しています。ここにないものも、お気軽にお尋ねください。</p></div>
       </div>
-      <div class="mosaic mosaic--picks" data-showcase="new">
+      <div class="stock-bar" data-stock-filter hidden>
+        <div class="filter" role="group" aria-label="種類で絞り込む">
+          <button type="button" class="filter__btn" data-f="all" aria-pressed="true">すべて</button>
+          <button type="button" class="filter__btn" data-f="ring" aria-pressed="false">リング</button>
+          <button type="button" class="filter__btn" data-f="necklace" aria-pressed="false">ネックレス</button>
+          <button type="button" class="filter__btn" data-f="bracelet" aria-pressed="false">ブレスレット</button>
+          <button type="button" class="filter__btn" data-f="earrings" aria-pressed="false">ピアス・イヤリング</button>
+          <button type="button" class="filter__btn" data-f="brooch" aria-pressed="false">ブローチ</button>
+        </div>
+        <label class="stock-bar__brand"><span>ブランド</span><select><option value="">すべて</option></select></label>
+      </div>
+      <div class="mosaic mosaic--stock is-short" data-showcase="all">
         <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/cartier-elephant-brooch.webp" width="800" height="800" loading="lazy" alt="カルティエ エレファント ブローチ"></div><figcaption><span class="tile__brand">Cartier</span><span class="tile__name">エレファント ブローチ</span><span class="tile__spec">ダイヤモンド・ルビー・エメラルド・750YG・22.9g</span></figcaption></figure>
         <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/van-cleef-sonate-solitaire-ring.webp" width="800" height="800" loading="lazy" alt="ヴァン クリーフ＆アーペル ソナタ ソリテール ダイヤモンド リング"></div><figcaption><span class="tile__brand">Van Cleef &amp; Arpels</span><span class="tile__name">ソナタ ソリテール リング</span><span class="tile__spec">1.37ct D/VS1・Pt950・4.2g</span></figcaption></figure>
         <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/harry-winston-lily-cluster-bracelet.webp" width="800" height="800" loading="lazy" alt="ハリー・ウィンストン リリークラスター ダイヤモンド ブレスレット"></div><figcaption><span class="tile__brand">Harry Winston</span><span class="tile__name">リリークラスター ブレスレット</span><span class="tile__spec">ダイヤモンド・Pt950・20g</span></figcaption></figure>
@@ -122,7 +132,7 @@
         <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/tiffany-curb-link-bracelet.webp" width="800" height="800" loading="lazy" alt="ティファニー カーブリンク ダイヤモンド ブレスレット"></div><figcaption><span class="tile__brand">Tiffany &amp; Co.</span><span class="tile__name">カーブリンク ブレスレット</span><span class="tile__spec">ダイヤモンド・750YG・156.1g</span></figcaption></figure>
         <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/chanel-coco-crush-ring-clean.webp" width="800" height="800" loading="lazy" alt="シャネル ココクラッシュ ラージ ダイヤモンド リング"></div><figcaption><span class="tile__brand">Chanel</span><span class="tile__name">ココクラッシュ ラージ リング</span><span class="tile__spec">ダイヤモンド・750WG・16g</span></figcaption></figure>
       </div>
-      <p class="actions-row"><a class="link-arrow" href="/stock/">在庫をもっと見る</a></p>
+      <p class="actions-row" data-stock-more hidden><button type="button" class="link more-btn">もっと見る</button></p>
     </section>
 
   </div>
@@ -174,6 +184,32 @@
       </div>
     </section>
 
+    <!-- instagram -->
+    <section class="section-block" aria-labelledby="ig-title">
+      <div class="sec-head">
+        <h2 id="ig-title">販売商品とオークション情報</h2>
+        <p>販売中のジュエリー・時計と、業者様向けオークションのお知らせをInstagramで発信しています。</p>
+      </div>
+      <div class="ig-accounts">
+      <div class="ig-account">
+        <div class="ig-account__head">
+          <a class="ig-account__name" href="https://www.instagram.com/_abby0228_" rel="noopener">@_abby0228_</a>
+          <p>販売中のジュエリー・時計</p>
+          <a class="link-arrow" href="https://www.instagram.com/_abby0228_" rel="noopener">フォローする</a>
+        </div>
+        <ul class="ig-grid" data-instagram="https://feeds.behold.so/v96Yg5Hn5Mdod9QlzXiX" hidden></ul>
+      </div>
+      <div class="ig-account">
+        <div class="ig-account__head">
+          <a class="ig-account__name" href="https://www.instagram.com/abby_auction" rel="noopener">@abby_auction</a>
+          <p>業者様向けオークション「abby Auction by OKURA」</p>
+          <a class="link-arrow" href="https://www.instagram.com/abby_auction" rel="noopener">フォローする</a>
+        </div>
+        <ul class="ig-grid" data-instagram="https://feeds.behold.so/TOfC3VDT3docLmU1M5yi" hidden></ul>
+      </div>
+      </div>
+    </section>
+
     <section class="section-block" aria-labelledby="contact-title">
       <div class="contact-band">
         <div>
@@ -210,7 +246,6 @@
           <ul>
             <li><a href="/reuse/">リユース事業</a></li>
             <li><a href="/wholesale/">販売</a></li>
-            <li><a href="/stock/">在庫</a></li>
             <li><a href="/kaitori/">買取</a></li>
             <li><a href="/sales-support/">営業支援事業</a></li>
           </ul>

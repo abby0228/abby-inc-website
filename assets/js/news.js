@@ -1,32 +1,16 @@
-/* News (top page) from a Google Sheet. Staff fill in one row per notice; the site reads the sheet itself.
- *
- * SHEET is the sheet's "Publish to web" link (one tab, CSV). Empty = the list in _partials/news.json is used.
- * If the sheet cannot be read, the built-in list stays. A row with a mistake is left out (the sheet's last column says why).
+/* News (top page). The list and its pictures are the website's own copies, made from the staff's Google Sheet by scripts/news-sync.mjs.
+ * Visitors never contact the sheet or Google Drive, so do not put a Google address in this file.
+ * If the list cannot be read, the built-in one (_partials/news.json) stays. A row with a mistake is left out (the sheet's last column says why).
  */
 (function () {
   'use strict';
-  var SHEET = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRN-6sTXSWqQ_1HhMHr4EcmE-DVmF9LcuVk9dPcvYoXPiePAeNFcG85nDkSbWAYiRtDI5-ETutv8lkP/pub?gid=583357738&single=true&output=csv';
-  var KEY = 'abby-news', DAY = 864e5;
+  var LIST = '/assets/news/news.json';
+  var KEY = 'abby-news-2', DAY = 864e5;
   var EN = document.documentElement.lang === 'en';
 
   var KINDS = { 'オークション': ['Auction', 1], '下見会': ['Viewing', 1], '展示会': ['Exhibition', 1], 'イベント': ['Event', 1], '休業': ['Closed', 0], 'お知らせ': ['News', 0] };
   var WD = EN ? ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] : ['日', '月', '火', '水', '木', '金', '土'];
   var MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-
-  function csv(s) {
-    var rows = [], row = [], cell = '', q = false;
-    s = s.replace(/^﻿/, '').replace(/\r\n?/g, '\n');
-    for (var i = 0; i < s.length; i++) {
-      var c = s[i];
-      if (q) { if (c !== '"') cell += c; else if (s[i + 1] === '"') { cell += c; i++; } else q = false; }
-      else if (c === '"') q = true;
-      else if (c === ',') { row.push(cell); cell = ''; }
-      else if (c === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
-      else cell += c;
-    }
-    row.push(cell); rows.push(row);
-    return rows;
-  }
 
   // 2026-12-31, 2026/12/31 or 2026年12月31日
   function day(s) {
@@ -63,52 +47,48 @@
     return /[぀-ヿ一-鿿]/.test(t) ? (t.match(/\d{1,2}:\d{2}(?:–\d{1,2}:\d{2})?/) || [''])[0] : t;
   }
 
-  // a link to a picture, a Google Drive file (picture, PDF poster or video) or a YouTube video: what to show and what to open
-  function media(u) {
-    if (!/^https:\/\/[^\s"<>]+$/.test(u)) return null;
-    var m = /^https:\/\/(?:drive|docs)\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:.*&)?id=)([\w-]{10,})/.exec(u);
-    if (m) return { img: 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w800', open: 'https://drive.google.com/file/d/' + m[1] + '/view' };
-    m = /^https:\/\/(?:(?:www\.|m\.)?youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/.exec(u);
-    if (m) return { img: 'https://i.ytimg.com/vi/' + m[1] + '/hqdefault.jpg', open: 'https://www.youtube.com/watch?v=' + m[1], video: true };
-    return { img: u, open: u };
-  }
-
+  // a picture or video opens larger on this page; a YouTube video opens on YouTube
   function pictures(n) {
-    var row = el('div', 'news__media');
+    var row = el('div', 'news__media' + (n.media.length > 1 ? ' news__media--row' : ''));
     n.media.forEach(function (p, i) {
-      var a = el('a'), img = el('img');
-      a.href = p.open; a.target = '_blank'; a.rel = 'noopener';
-      img.alt = n.title + (EN ? (p.video ? ' (video' : ' (image') : (p.video ? '（動画' : '（画像')) + (n.media.length > 1 ? (EN ? ' ' : '') + (i + 1) : '') + (EN ? ')' : '）');
-      img.decoding = 'async'; img.referrerPolicy = 'no-referrer';
-      // a picture that is not shared or does not exist is left out
+      var a = el(p.youtube ? 'a' : 'button', 'news__pic'), img = el('img'), film = p.youtube || p.video;
+      var name = n.title + (EN ? (film ? ' (video' : ' (image') : (film ? '（動画' : '（画像')) + (n.media.length > 1 ? (EN ? ' ' : '') + (i + 1) : '') + (EN ? ')' : '）');
+      if (p.youtube) { a.href = 'https://www.youtube.com/watch?v=' + p.youtube; a.target = '_blank'; a.rel = 'noopener'; }
+      else { a.type = 'button'; a.setAttribute('aria-haspopup', 'dialog'); a.setAttribute('aria-label', name + (EN ? ': enlarge' : 'を拡大')); a.addEventListener('click', function () { enlarge(p, name); }); }
+      img.alt = name; img.decoding = 'async';
       img.onerror = function () { a.remove(); if (!row.children.length) row.remove(); };
-      img.src = p.img;
+      img.src = p.small;
       a.appendChild(img);
-      if (p.video) a.appendChild(el('span', 'news__play'));
+      if (film) a.appendChild(el('span', 'news__play'));
       row.appendChild(a);
     });
     return row;
   }
 
-  // returns null when this is not the news sheet (an error page, the wrong tab)
-  function notices(text) {
-    var rows = csv(text), head = -1, col = {};
-    var names = { show: '表示', kind: '種類', title: 'タイトル', start: '開始日', end: '終了日', time: '時間', text: '説明', link: 'リンク', media: '画像・動画', titleEn: '英語タイトル', textEn: '英語説明' };
-    for (var i = 0; i < Math.min(rows.length, 6) && head < 0; i++) {
-      var cells = rows[i].map(function (c) { return c.split('\n')[0].trim(); });
-      if (cells.indexOf(names.title) >= 0 && cells.indexOf(names.start) >= 0 && cells.indexOf(names.show) >= 0) {
-        head = i;
-        Object.keys(names).forEach(function (k) { col[k] = cells.indexOf(names[k]); });
-        if (col.media < 0) col.media = cells.indexOf('画像');
-      }
-    }
-    if (head < 0) return null;
+  function enlarge(p, name) {
+    var box = el('dialog', 'viewer'), close = el('button', 'viewer__close', EN ? 'Close' : '閉じる'), big = el(p.video ? 'video' : 'img');
+    box.setAttribute('aria-label', name); close.type = 'button';
+    if (p.video) { big.controls = true; big.playsInline = true; big.poster = p.big; big.setAttribute('controlslist', 'nodownload'); big.setAttribute('disablepictureinpicture', ''); big.src = p.video; }
+    else { big.alt = name; big.src = p.big; }
+    box.appendChild(close); box.appendChild(big);
+    box.addEventListener('click', function (e) { if (!p.video || e.target !== big) box.close(); });
+    box.addEventListener('close', function () { document.documentElement.classList.remove('is-viewing'); box.remove(); });
+    document.body.appendChild(box);
+    document.documentElement.style.setProperty('--scrollbar', window.innerWidth - document.documentElement.clientWidth + 'px'); // the page keeps its width
+    document.documentElement.classList.add('is-viewing');
+    box.showModal(); // Esc closes it, and the focus goes back to the small picture
+  }
+
+  // returns null when this is not the news list
+  function notices(rows) {
+    if (!Array.isArray(rows)) return null;
+    var names = { kind: '種類', title: 'タイトル', start: '開始日', end: '終了日', time: '時間', text: '説明', link: 'リンク', titleEn: '英語タイトル', textEn: '英語説明' };
     var now = Date.now(), list = [];
-    rows.slice(head + 1).forEach(function (r) {
-      function v(k) { return (col[k] >= 0 && r[col[k]] || '').trim(); }
+    rows.forEach(function (r) {
+      function v(k) { return String(r[names[k]] || '').trim(); }
       function n(k) { return v(k).normalize('NFKC'); }
       var kind = KINDS[v('kind')], a = day(n('start')), b = n('end') ? day(n('end')) : a, link = v('link');
-      if (v('show') !== 'はい' || !kind || !v('title') || !a || !b || b.iso < a.iso) return;
+      if (!kind || !v('title') || !a || !b || b.iso < a.iso) return;
       if (link && !/^https:\/\/[^\s"<>]+$/.test(link)) return;
       var title = EN ? v('titleEn') : v('title');
       if (!title) return; // no English title: not on the English page
@@ -116,7 +96,7 @@
       var end = stays ? '' : b.iso + 'T' + (event ? closing(time) : '23:59') + ':00+09:00';
       if (end && now > Date.parse(end)) return;
       list.push({ event: event, iso: a.iso, start: event ? a.iso + 'T00:00:00+09:00' : '', end: end, label: EN ? kind[0] : v('kind'),
-        when: dates(a, v('kind') === 'お知らせ' ? a : b, event || v('kind') === '休業'), time: timeText(time), title: title, text: EN ? v('textEn') : v('text'), link: link, media: v('media').split(/[\s,、]+/).map(media).filter(Boolean).slice(0, 3) });
+        when: dates(a, v('kind') === 'お知らせ' ? a : b, event || v('kind') === '休業'), time: timeText(time), title: title, text: EN ? v('textEn') : v('text'), link: link, media: r['画像・動画'] || [] });
     });
     // events first, soonest first; then other news, newest first
     return list.sort(function (x, y) { return x.event !== y.event ? (x.event ? -1 : 1) : x.event ? (x.iso < y.iso ? -1 : 1) : (x.iso > y.iso ? -1 : 1); }).slice(0, 6);
@@ -139,8 +119,8 @@
       div.appendChild(el('h3', '', n.title));
       if (n.text) div.appendChild(el('p', '', n.text));
       if (n.link) { var a = el('a', 'link', EN ? 'See details' : '詳しく見る'); a.href = n.link; a.rel = 'noopener'; a.setAttribute('aria-label', a.textContent + (EN ? ': ' : '：') + n.title); div.appendChild(a); }
-      if (n.media.length) div.appendChild(pictures(n));
-      li.appendChild(when); li.appendChild(div); ul.appendChild(li);
+      li.appendChild(when); li.appendChild(div);
+      if (n.media.length) li.appendChild(pictures(n)); ul.appendChild(li);
     });
     box.appendChild(h2); box.appendChild(ul);
     if (old) old.replaceWith(box); else if (hero) hero.after(box); else return;
@@ -150,18 +130,16 @@
     }
   }
 
-  function use(text) { var list = notices(text); if (list) draw(list); return !!list; }
-
   function run(url) {
-    var kept = null;
-    try { kept = JSON.parse(localStorage.getItem(KEY)); } catch (e) { /* storage is off */ }
-    if (kept && kept.url === url && Date.now() - kept.t < DAY) use(kept.text); else kept = null;
-    return fetch(url, { credentials: 'omit' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (text) {
-      if (text.length > 2e5) return;
-      if ((kept && kept.text === text) || use(text)) try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), url: url, text: text })); } catch (e) { /* fine without */ }
+    var kept = null, text = '';
+    try { localStorage.removeItem('abby-news'); kept = JSON.parse(localStorage.getItem(KEY)); } catch (e) { /* storage is off */ }
+    var use = function (t) { var list = notices(JSON.parse(t)); if (list) draw(list); return !!list; };
+    try { if (kept && Date.now() - kept.t < DAY) use(text = kept.text); } catch (e) { text = ''; }
+    return fetch(url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (t) {
+      if (t === text || use(t)) try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), text: t })); } catch (e) { /* fine without */ }
     }).catch(function () { /* the built-in list stays */ });
   }
 
-  window.abbyNews = { run: run, notices: notices };
-  if (SHEET && window.fetch) run(SHEET);
+  window.abbyNews = { run: run, notices: notices, draw: draw };
+  if (window.fetch) run(LIST);
 })();

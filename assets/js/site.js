@@ -3,6 +3,11 @@
   var root = document.documentElement;
   var EN = root.lang === 'en';
 
+  // The header follows the page; after the first few pixels it gets a ground and a smaller mark
+  var markHeader = function () { root.classList.toggle('is-scrolled', window.scrollY > 24); };
+  window.addEventListener('scroll', markHeader, { passive: true });
+  markHeader();
+
   // Mobile menu
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('site-nav');
@@ -164,15 +169,22 @@ window.abbyMarkNews = function () {
 };
 window.abbyMarkNews();
 if (document.body.classList.contains('home')) { // the team's news sheet
-  var ns = document.createElement('script'); ns.src = '/assets/js/news.js?v=c3'; ns.defer = true; document.head.appendChild(ns);
+  var ns = document.createElement('script'); ns.src = '/assets/js/news.js?v=c6'; ns.defer = true; document.head.appendChild(ns);
 }
+
+// pictures and videos: no right-click or long-press menu and no dragging, so they are not saved by the usual ways
+['contextmenu', 'dragstart'].forEach(function (type) {
+  document.addEventListener(type, function (e) {
+    if (e.target.closest && e.target.closest('img, video, picture, .tile__ph, .ig-grid, .news__pic, .viewer')) e.preventDefault();
+  });
+});
 
 // live showcase tiles (only on pages that have them)
 if (document.querySelector('[data-showcase]')) {
-  var sc = document.createElement('script'); sc.src = '/assets/js/showcase.js?v=c3'; sc.defer = true; document.head.appendChild(sc);
+  var sc = document.createElement('script'); sc.src = '/assets/js/showcase.js?v=c6'; sc.defer = true; document.head.appendChild(sc);
 }
 
 // Instagram posts (only where there is a grid for them)
 if (document.querySelector('[data-instagram]')) {
-  var ig = document.createElement('script'); ig.src = '/assets/js/instagram.js?v=c3'; ig.defer = true; document.head.appendChild(ig);
+  var ig = document.createElement('script'); ig.src = '/assets/js/instagram.js?v=c6'; ig.defer = true; document.head.appendChild(ig);
 }

@@ -4,13 +4,16 @@ Kept in `_docs/` so GitHub Pages does not publish it.
 
 ## News (top page)
 
-**Normal way: the Google Sheet.** Staff fill in one row per notice and set 表示 to はい. `assets/js/news.js` reads the sheet when a
-visitor opens the top page, so nothing needs publishing. The sheet's last column says if a row has a mistake.
+**Normal way: the Google Sheet.** Staff fill in one row per notice and set 表示 to はい. About every 15 minutes GitHub runs
+`scripts/news-sync.mjs` (`.github/workflows/news.yml`), which copies the rows and pictures to `assets/news/`. Visitors only ever
+load those copies: no page, script or log shows the sheet's or Drive's address. Keep it that way. The sheet's last column says if a row has a mistake.
 
-- The sheet's address is `SHEET` near the top of `assets/js/news.js`: File → Share → Publish to web → tab お知らせ → CSV. While it is empty, the list below is used.
-- 画像・動画 takes links: a Google Drive file (picture, PDF poster or video, shared with "Anyone with the link"), a YouTube video, or a picture's address. Up to 3. A file that cannot be opened is left out.
-- Do not rename the headings in row 1. The published tab is public: no prices, costs or customer details.
-- If the sheet cannot be read, visitors see the list below instead.
+- The sheet's address is the GitHub secret `NEWS_SHEET` (repository Settings → Secrets and variables → Actions): File → Share → Publish to web → tab お知らせ → CSV. Never write it in a file: this repository is public.
+- To update at once: GitHub → Actions → "News from the sheet" → Run workflow. GitHub pauses the timer after 60 days without any change; the same page has the button to turn it on again.
+- 画像・動画 takes links: a Google Drive file (picture, PDF poster, or MP4 video up to 25 MB, shared with "Anyone with the link"), a YouTube video, or a picture's address. Up to 3. A file that cannot be opened is left out. Clicking a picture enlarges it on the page.
+- Only rows set to はい are copied, so drafts stay private. Do not rename the headings in row 1. No prices, costs or customer details.
+- Before publishing other work, run `git pull` first: GitHub saves news updates to `main`.
+- If the list cannot be read, visitors see the list below instead.
 - Letters the site did not use before come from `assets/fonts/news/` (made by `scripts/news-fonts.mjs`).
 
 **Built-in list (spare).**
@@ -47,7 +50,7 @@ node scripts/build.mjs
 
 ## Showcase pieces (live from the Shopify store)
 
-`assets/js/showcase.js` reads the store when a visitor opens the top page, the stock page or the wholesale page.
+`assets/js/showcase.js` reads the store when a visitor opens the top page or the 販売 page.
 
 - **Showcase tiles** (top page "在庫より"): products tagged
   `website-showcase` that are still for sale, most valuable first. If fewer than 12 are tagged, the most
@@ -108,8 +111,8 @@ Until then that one character shows in the phone's or computer's own font.
 
 ## Design (catalogue look, from 2026-12-11)
 
-- `/stock/` (在庫) lists every piece for sale in the store that has a photo, newest first, with type and brand filters (only types and brands in stock can be chosen). Stones, metal, ring size and weight are read from the product title and shown on the small line. If the store cannot be reached, the pieces inside `<noscript>` in the page are shown instead. The type
-  comes from the product title (リング, ネックレス, ブレスレット, ピアス/イヤリング, ブローチ). The wholesale page shows the newest few.
+- The 販売 page (`/wholesale/#stock`) shows the newest eight pieces; もっと見る or a filter opens the whole list in place: every piece for sale in the store that has a photo, newest first, with type and brand filters (only types and brands in stock can be chosen). Stones, metal, ring size and weight are read from the product title and shown on the small line. If the store cannot be reached, the eight pieces written in the page stay. The type
+  comes from the product title (リング, ネックレス, ブレスレット, ピアス/イヤリング, ブローチ). The old address `/stock/` forwards there.
 - The second store photo of a piece appears when a mouse pointer is over it, so keep the first two photos clean
   (no tags, certificates or serial numbers). A photo is shown only if it is on the checked list
   (`CHECKED` in `assets/js/showcase.js`) or the product has the store tag `website-ok`. Add that tag only after looking at
@@ -117,7 +120,7 @@ Until then that one character shows in the phone's or computer's own font.
 - The large piece on the top page (Cartier elephant) is fixed. Its enquiry link hides once the piece is sold; replace
   the photo and text in `index.html` and `tool/en/home.mjs` when that happens.
 - Fonts: Zen Old Mincho (headings), Zen Kaku Gothic New (text), Young Serif (logo). Colours are at the top of `assets/css/site.css`.
-- Instagram posts are on the stock page.
+- Instagram posts are on the 販売 page, above the contact section.
 
 ## Online store link
 

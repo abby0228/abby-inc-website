@@ -23,9 +23,9 @@
 <link rel="icon" href="/assets/img/brand/icons/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/img/brand/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/css/site.css?v=c3">
+<link rel="stylesheet" href="/assets/css/site.css?v=c6">
 <script>document.documentElement.classList.add('js')</script>
-<script src="/assets/js/site.js?v=c3" defer></script>
+<script src="/assets/js/site.js?v=c6" defer></script>
 <link rel="alternate" hreflang="ja" href="https://abby-inc.com/wholesale/">
 <link rel="alternate" hreflang="en" href="https://abby-inc.com/en/wholesale/">
 <link rel="alternate" hreflang="x-default" href="https://abby-inc.com/wholesale/">
@@ -54,7 +54,6 @@
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
   <nav class="nav" id="site-nav" aria-label="Main menu">
     <a href="/en/wholesale/" aria-current="page">Buy from us</a>
-    <a href="/en/stock/">In stock</a>
     <a href="/en/kaitori/">Sell to us</a>
     <a href="/en/sales-support/">Sales support</a>
     <a href="/en/company/">Company</a>
@@ -99,7 +98,7 @@
         <div class="sec-head__body"><h2 id="order-title">How to buy</h2></div>
       </div>
       <ol class="steps steps--3">
-        <li><h3>Find a piece</h3><p>Browse the stock on this site or our members-only online store for dealers, or visit our Daikanyama office by appointment.</p><a class="link" href="/en/stock/">See our stock</a><!-- @b2bstep --><!-- /@b2bstep --></li>
+        <li><h3>Find a piece</h3><p>Browse the stock on this site or our members-only online store for dealers, or visit our Daikanyama office by appointment.</p><a class="link" href="#stock">See our stock</a><!-- @b2bstep --><!-- /@b2bstep --></li>
         <li><h3>Get in touch</h3><p>Tell us which pieces or brands interest you. If you do not see what you want, please ask.</p><a class="link" href="/en/contact/?type=wholesale">Wholesale enquiry</a></li>
         <li><h3>Payment and shipping</h3><p>Once you have agreed the price and shipping cost, pay by bank transfer. We ship after payment is confirmed.</p><a class="link" href="#terms">See our terms</a></li>
       </ol>
@@ -112,7 +111,18 @@
       <div class="sec-head">
         <div class="sec-head__body"><h2 id="picks-title">From our stock</h2><p class="lead">A few recent arrivals from our stock. If you do not see what you want, please ask.</p></div>
       </div>
-      <div class="mosaic mosaic--picks" data-showcase="new">
+      <div class="stock-bar" data-stock-filter hidden>
+        <div class="filter" role="group" aria-label="Filter by type">
+          <button type="button" class="filter__btn" data-f="all" aria-pressed="true">All</button>
+          <button type="button" class="filter__btn" data-f="ring" aria-pressed="false">Rings</button>
+          <button type="button" class="filter__btn" data-f="necklace" aria-pressed="false">Necklaces</button>
+          <button type="button" class="filter__btn" data-f="bracelet" aria-pressed="false">Bracelets</button>
+          <button type="button" class="filter__btn" data-f="earrings" aria-pressed="false">Earrings</button>
+          <button type="button" class="filter__btn" data-f="brooch" aria-pressed="false">Brooches</button>
+        </div>
+        <label class="stock-bar__brand"><span>Brand</span><select><option value="">All</option></select></label>
+      </div>
+      <div class="mosaic mosaic--stock is-short" data-showcase="all">
         <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/cartier-elephant-brooch.webp" width="800" height="800" loading="lazy" alt="Cartier elephant brooch"></div><figcaption><span class="tile__brand">Cartier</span><span class="tile__name">Elephant brooch</span><span class="tile__spec">Diamond · ruby · emerald · 750YG · 22.9g</span></figcaption></figure>
         <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/van-cleef-sonate-solitaire-ring.webp" width="800" height="800" loading="lazy" alt="Van Cleef &amp; Arpels Sonate solitaire diamond ring"></div><figcaption><span class="tile__brand">Van Cleef &amp; Arpels</span><span class="tile__name">Sonate solitaire ring</span><span class="tile__spec">1.37ct D/VS1 · Pt950 · 4.2g</span></figcaption></figure>
         <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/harry-winston-lily-cluster-bracelet.webp" width="800" height="800" loading="lazy" alt="Harry Winston Lily Cluster diamond bracelet"></div><figcaption><span class="tile__brand">Harry Winston</span><span class="tile__name">Lily Cluster bracelet</span><span class="tile__spec">Diamond · Pt950 · 20g</span></figcaption></figure>
@@ -122,7 +132,7 @@
         <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/tiffany-curb-link-bracelet.webp" width="800" height="800" loading="lazy" alt="Tiffany &amp; Co. curb link diamond bracelet"></div><figcaption><span class="tile__brand">Tiffany &amp; Co.</span><span class="tile__name">Curb link bracelet</span><span class="tile__spec">Diamond · 750YG · 156.1g</span></figcaption></figure>
         <figure class="tile"><div class="tile__ph"><img src="/assets/img/products/chanel-coco-crush-ring-clean.webp" width="800" height="800" loading="lazy" alt="Chanel Coco Crush large diamond ring"></div><figcaption><span class="tile__brand">Chanel</span><span class="tile__name">Coco Crush large ring</span><span class="tile__spec">Diamond · 750WG · 16g</span></figcaption></figure>
       </div>
-      <p class="actions-row"><a class="link-arrow" href="/en/stock/">See more of our stock</a></p>
+      <p class="actions-row" data-stock-more hidden><button type="button" class="link more-btn">Show more</button></p>
     </section>
 
   </div>
@@ -174,6 +184,32 @@
       </div>
     </section>
 
+    <!-- instagram -->
+    <section class="section-block" aria-labelledby="ig-title">
+      <div class="sec-head">
+        <h2 id="ig-title">For sale and at auction</h2>
+        <p>On Instagram we post the jewellery and watches we have for sale, and news of our auction for dealers.</p>
+      </div>
+      <div class="ig-accounts">
+      <div class="ig-account">
+        <div class="ig-account__head">
+          <a class="ig-account__name" href="https://www.instagram.com/_abby0228_" rel="noopener">@_abby0228_</a>
+          <p>Jewellery and watches for sale</p>
+          <a class="link-arrow" href="https://www.instagram.com/_abby0228_" rel="noopener">Follow</a>
+        </div>
+        <ul class="ig-grid" data-instagram="https://feeds.behold.so/v96Yg5Hn5Mdod9QlzXiX" hidden></ul>
+      </div>
+      <div class="ig-account">
+        <div class="ig-account__head">
+          <a class="ig-account__name" href="https://www.instagram.com/abby_auction" rel="noopener">@abby_auction</a>
+          <p>abby Auction by OKURA, an auction for dealers</p>
+          <a class="link-arrow" href="https://www.instagram.com/abby_auction" rel="noopener">Follow</a>
+        </div>
+        <ul class="ig-grid" data-instagram="https://feeds.behold.so/TOfC3VDT3docLmU1M5yi" hidden></ul>
+      </div>
+      </div>
+    </section>
+
     <section class="section-block" aria-labelledby="contact-title">
       <div class="contact-band">
         <div>
@@ -210,7 +246,6 @@
           <ul>
             <li><a href="/en/reuse/">Jewellery &amp; reuse</a></li>
             <li><a href="/en/wholesale/">Buy from us</a></li>
-            <li><a href="/en/stock/">In stock</a></li>
             <li><a href="/en/kaitori/">Sell to us</a></li>
             <li><a href="/en/sales-support/">Sales support</a></li>
           </ul>

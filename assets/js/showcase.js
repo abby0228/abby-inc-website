@@ -236,7 +236,7 @@
 
   // featured: tagged pieces first, topped up with the most valuable pieces for sale
   function loadFeatured() {
-    return cached('abby-c3-' + (EN ? 'en' : 'ja'), function () {
+    return cached('abby-c6-' + (EN ? 'en' : 'ja'), function () {
       return ask('tag:' + TAG + ' AND available_for_sale:true', 30).then(function (list) {
         list = list.filter(usable);
         if (list.length >= 12) return onlyChecked(list.slice(0, 24));
@@ -251,7 +251,7 @@
 
   // new: everything in stock now, newest arrivals first
   function loadNew(max) {
-    return cached('abby-c3-new-' + max + '-' + (EN ? 'en' : 'ja'), function () {
+    return cached('abby-c6-new-' + max + '-' + (EN ? 'en' : 'ja'), function () {
       return ask('available_for_sale:true', 250, 'CREATED_AT').then(function (all) {
         var seen = {};
         return onlyChecked(all.filter(function (p) { if (!usable(p) || seen[p.title]) return false; seen[p.title] = 1; return true; }).slice(0, max));
@@ -259,22 +259,28 @@
     });
   }
 
-  // the stock page shows every piece, filtered by type and brand. The choice is kept in the address (?type=ring&brand=Cartier).
+  // the selling page shows the newest eight; "show more" or a filter opens the whole list in place.
+  // The choice is kept in the address (?type=ring&brand=Cartier).
+  var FIRST = 8;
   function fillAll(grid, list) {
-    if (!list.length) return fallback(grid);
-    grid.innerHTML = list.map(function (p, i) { return tile(p, i, list, i < 4); }).join('');
-    grid.removeAttribute('aria-busy');
-    stockFilter(grid);
+    if (!list.length) return; // keep the page's own tiles
+    grid.innerHTML = list.map(function (p, i) { return tile(p, i, list); }).join('');
+    var more = document.querySelector('[data-stock-more]');
+    var open = function () { grid.classList.remove('is-short'); if (more) more.hidden = true; };
+    if (more && list.length > FIRST) {
+      more.hidden = false;
+      more.querySelector('button').addEventListener('click', function () {
+        var y = window.scrollY, next = grid.children[FIRST];
+        open();
+        [].slice.call(grid.children, FIRST).forEach(function (t) { if (t.animate) t.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: 'ease-out' }); });
+        next.tabIndex = -1; next.focus({ preventScroll: true });
+        window.scrollTo({ top: y, behavior: 'instant' });
+      });
+    } else open();
+    stockFilter(grid, open);
   }
 
-  // store unreachable: show the page's own pieces, kept in <noscript>
-  function fallback(grid) {
-    var own = grid.querySelector('noscript');
-    if (own) grid.innerHTML = own.textContent;
-    grid.removeAttribute('aria-busy');
-  }
-
-  function stockFilter(grid) {
+  function stockFilter(grid, open) {
     var box = document.querySelector('[data-stock-filter]');
     if (!box) return;
     var tiles = [].slice.call(grid.querySelectorAll('.tile')), buttons = [].slice.call(box.querySelectorAll('.filter__btn')), select = box.querySelector('select');
@@ -282,6 +288,7 @@
     var is = function (t, k, v) { return t.getAttribute('data-' + k) === v; };
     var has = function (f, b) { return tiles.some(function (t) { return (f === 'all' || is(t, 'type', f)) && (!b || is(t, 'brand', b)); }); };
     if (!has(type, brand)) { type = 'all'; brand = ''; }
+    if (type !== 'all' || brand) open();
     var show = function () {
       // only what is in stock can be chosen
       var names = {};
@@ -294,10 +301,10 @@
       tiles.forEach(function (t) { t.hidden = !((type === 'all' || is(t, 'type', type)) && (!brand || is(t, 'brand', brand))); if (!t.hidden) t.classList.remove('is-waiting'); });
     };
     var changed = function () {
-      show();
+      open(); show();
       var p = new URLSearchParams(); if (type !== 'all') p.set('type', type); if (brand) p.set('brand', brand);
       history.replaceState(null, '', location.pathname + (String(p) ? '?' + p : ''));
-      if (box.getBoundingClientRect().top <= 0) grid.parentNode.scrollIntoView(); // the bar is pinned: go back to the first piece
+      if (grid.getBoundingClientRect().top < box.getBoundingClientRect().bottom) window.scrollTo({ top: window.scrollY + grid.getBoundingClientRect().top - box.getBoundingClientRect().bottom - 32 }); // the bar is pinned: go back to the first piece
       if (grid.animate) grid.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
     };
     box.addEventListener('click', function (e) { var b = e.target.closest('.filter__btn'); if (b) { type = b.getAttribute('data-f'); changed(); } });
@@ -348,11 +355,13 @@
   function run() {
     var grids = document.querySelectorAll('[data-showcase]');
     Array.prototype.forEach.call(grids, addLinks);
-    if (!TOKEN || !grids.length || !window.fetch) { Array.prototype.forEach.call(document.querySelectorAll('[data-showcase=all]'), fallback); Array.prototype.forEach.call(grids, addLinks); return Promise.resolve(); }
+    if (!TOKEN || !grids.length || !window.fetch) return Promise.resolve();
     return Promise.all(Array.prototype.map.call(grids, function (grid) {
-      var kind = grid.getAttribute('data-showcase'), job = kind === 'all' ? loadNew(250) : kind === 'new' ? loadNew(24) : loadFeatured();
+      var kind = grid.getAttribute('data-showcase'), job = kind === 'all' ? loadNew(250) : loadFeatured();
       return job.then(function (list) { (kind === 'all' ? fillAll : fill)(grid, list); addLinks(grid); if (window.abbyReveal) window.abbyReveal(grid.querySelectorAll('.tile')); })
-        .catch(function () { if (kind === 'all') { fallback(grid); addLinks(grid); } /* store unreachable: keep the static tiles */ });
+        .catch(function () { // store unreachable: keep the static tiles, without filters
+          var bar = kind === 'all' && document.querySelector('[data-stock-filter]'); if (bar) bar.remove();
+        });
     }));
   }
 
