@@ -102,6 +102,13 @@ account name and follow link still show.
 - Old URLs from the previous site (`/reuse/inquiry.html` and so on) are small pages that send visitors
   to the new page and tell search engines not to index them. `404.html` handles everything else.
 
+## Visitor statistics
+
+- Cloudflare Web Analytics runs by itself (Cloudflare dashboard → Web Analytics).
+- Google Analytics 4 (property G-SH6KJQ8CGD) runs through Google Tag Manager container GTM-T5HSK5QN, set as `ID` at the top of `assets/js/analytics.js`. Empty = off. Reports: analytics.google.com. Settings and extra tags: tagmanager.google.com (publish there; no website change needed). It measures only abby-inc.com, with advertising features off.
+  Events: `generate_lead` (form sent), `click_phone`, `click_line`, `click_email`, `ask_about_item`, `show_more_stock`.
+- The privacy page (第9条, both languages) must name every service that is switched on.
+
 ## Fonts
 
 The fonts are saved in `assets/fonts/` and hold only the characters the site uses, which keeps pages fast.

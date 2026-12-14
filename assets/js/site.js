@@ -84,6 +84,8 @@
       fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
         .then(function (r) {
           if (!r.ok) throw new Error(r.status);
+          var kind = form.querySelector('input[type=radio]:checked');
+          document.dispatchEvent(new CustomEvent('abby:sent', { detail: kind ? kind.getAttribute('data-key') : '' })); // visitor statistics: the kind of enquiry only
           form.reset();
           status.className = 'form-status form-status--ok';
           status.textContent = EN ? 'Thank you. We have received your message and will reply shortly.' : 'お問い合わせを受け付けました。内容を確認のうえ、担当者よりご連絡いたします。';
@@ -169,7 +171,7 @@ window.abbyMarkNews = function () {
 };
 window.abbyMarkNews();
 if (document.body.classList.contains('home')) { // the team's news sheet
-  var ns = document.createElement('script'); ns.src = '/assets/js/news.js?v=c6'; ns.defer = true; document.head.appendChild(ns);
+  var ns = document.createElement('script'); ns.src = '/assets/js/news.js?v=c7'; ns.defer = true; document.head.appendChild(ns);
 }
 
 // pictures and videos: no right-click or long-press menu and no dragging, so they are not saved by the usual ways
@@ -179,12 +181,25 @@ if (document.body.classList.contains('home')) { // the team's news sheet
   });
 });
 
+// a link to a section (#stock): fonts that arrive after the jump change the height above it, so line it up again unless the visitor has moved
+(function () {
+  var goal = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+  if (!goal || !document.fonts) return;
+  var moved = false;
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (t) { window.addEventListener(t, function () { moved = true; }, { passive: true, once: true }); });
+  var align = function () { if (!moved) goal.scrollIntoView({ behavior: 'instant', block: 'start' }); };
+  window.addEventListener('load', function () { document.fonts.ready.then(align); });
+})();
+
+// visitor statistics (does nothing until its ID is filled in)
+var ga = document.createElement('script'); ga.src = '/assets/js/analytics.js?v=c7'; ga.defer = true; document.head.appendChild(ga);
+
 // live showcase tiles (only on pages that have them)
 if (document.querySelector('[data-showcase]')) {
-  var sc = document.createElement('script'); sc.src = '/assets/js/showcase.js?v=c6'; sc.defer = true; document.head.appendChild(sc);
+  var sc = document.createElement('script'); sc.src = '/assets/js/showcase.js?v=c7'; sc.defer = true; document.head.appendChild(sc);
 }
 
 // Instagram posts (only where there is a grid for them)
 if (document.querySelector('[data-instagram]')) {
-  var ig = document.createElement('script'); ig.src = '/assets/js/instagram.js?v=c6'; ig.defer = true; document.head.appendChild(ig);
+  var ig = document.createElement('script'); ig.src = '/assets/js/instagram.js?v=c7'; ig.defer = true; document.head.appendChild(ig);
 }
