@@ -10,7 +10,7 @@ Kept in `_docs/` so GitHub Pages does not publish it. Update this list whenever 
 | `assets/img/photos/*` (tiffany-curb-link, cartier-elephant, harry-winston-lily, van-cleef-zodiaque, bvlgari-spiga, chopard-casmir, bvlgari-serpenti) | Large product photos (added 2026-12-11) | abby Shopify store product photos, resized, camera data removed; chopard-casmir and bvlgari-serpenti (archived pieces, banners on the selling and buying pages) also have the grey background evened | Owned by abby |
 | `assets/img/products/watch-14, watch-20, bag-07, bag-08` | Product photos | Old site `images/watches/`, `images/bags/` (uploaded by abby0228, 2026-05-13 / 2026-08-21) | Owned by abby (confirmed by abby, 2026-12-09) |
 | `assets/img/brand/cat-mark.webp`, `cat-large.webp` | Brand cat | Old site `images/cat-hero.png` | Owned by abby (confirmed by abby, 2026-12-09) |
-| `assets/img/brand/og-image.jpg` | Share image | Made from the cat, logo text and abby's jewellery photos | Owned by abby |
+| `assets/img/brand/og-logo.jpg` | Share and search preview image | The header logo: cat face and the abby word on yellow (from cat-mark.webp) | Owned by abby |
 | Diamond on top page, loop and bar chart on 営業支援 | Drawings | Drawn in code (inline SVG) | Owned by abby |
 
 ## Removed on 2026-12-09 (source unknown, no licence found)
