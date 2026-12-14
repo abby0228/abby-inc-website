@@ -336,41 +336,16 @@
     grid.setAttribute('data-showcase-live', 'true');
   }
 
-  // each piece leads to the enquiry form with its name filled in
-  function addLinks(grid) {
-    Array.prototype.forEach.call(grid.querySelectorAll('figure.tile'), function (t) {
-      var cap = t.querySelector('figcaption');
-      if (!cap || cap.querySelector('.tile__ask')) return;
-      var part = function (c) { var e = cap.querySelector(c); return e ? e.textContent.trim() : ''; };
-      var spec = part('.tile__spec'), item = (part('.tile__brand') + ' ' + part('.tile__name')).trim() + (spec ? (EN ? ' (' + spec + ')' : '（' + spec + '）') : '');
-      var a = document.createElement('a');
-      a.className = 'tile__ask';
-      a.href = (EN ? '/en' : '') + '/contact/?type=wholesale&item=' + encodeURIComponent(item);
-      a.textContent = EN ? 'Enquire' : '問い合わせる';
-      a.setAttribute('aria-label', EN ? 'Enquire about ' + item : item + 'について問い合わせる');
-      cap.appendChild(a);
-    });
-  }
-
   function run() {
     var grids = document.querySelectorAll('[data-showcase]');
-    Array.prototype.forEach.call(grids, addLinks);
     if (!TOKEN || !grids.length || !window.fetch) return Promise.resolve();
     return Promise.all(Array.prototype.map.call(grids, function (grid) {
       var kind = grid.getAttribute('data-showcase'), job = kind === 'all' ? loadNew(250) : loadFeatured();
-      return job.then(function (list) { (kind === 'all' ? fillAll : fill)(grid, list); addLinks(grid); if (window.abbyReveal) window.abbyReveal(grid.querySelectorAll('.tile')); })
+      return job.then(function (list) { (kind === 'all' ? fillAll : fill)(grid, list); if (window.abbyReveal) window.abbyReveal(grid.querySelectorAll('.tile')); })
         .catch(function () { // store unreachable: keep the static tiles, without filters
           var bar = kind === 'all' && document.querySelector('[data-stock-filter]'); if (bar) bar.remove();
         });
     }));
-  }
-
-  // the large piece on the home page: once it is sold, drop its enquiry link
-  var feature = document.querySelector('[data-feature]');
-  if (feature && TOKEN && window.fetch) {
-    ask(feature.getAttribute('data-feature') + ' AND available_for_sale:true', 1).then(function (l) {
-      if (!l.length) feature.querySelector('.link').hidden = true;
-    }).catch(function () { /* store unreachable: leave it */ });
   }
 
   window.abbyShowcase = { run: run, parse: parse, setToken: function (t) { TOKEN = t; } };

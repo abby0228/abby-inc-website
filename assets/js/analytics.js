@@ -24,12 +24,12 @@
   else gtag('config', ID);
   var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/' + (gtm ? 'gtm.js' : 'gtag/js') + '?id=' + ID; document.head.appendChild(s);
 
-  // what visitors do: call, LINE, email, ask about a piece, open the rest of the stock
+  // what visitors do: call, LINE, email, open the rest of the examples
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a, button');
     if (!a) return;
     var to = a.getAttribute('href') || '';
-    var name = /^tel:/.test(to) ? 'click_phone' : /^mailto:/.test(to) ? 'click_email' : /^https:\/\/lin\.ee\//.test(to) ? 'click_line' : a.matches('.tile__ask') ? 'ask_about_item' : a.closest('[data-stock-more]') ? 'show_more_stock' : '';
+    var name = /^tel:/.test(to) ? 'click_phone' : /^mailto:/.test(to) ? 'click_email' : /^https:\/\/lin\.ee\//.test(to) ? 'click_line' : a.closest('[data-stock-more]') ? 'show_more_stock' : '';
     if (name) gtag('event', name, { transport_type: 'beacon' });
   }, true);
   // the enquiry form was sent: only which kind of enquiry
