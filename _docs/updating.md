@@ -32,8 +32,8 @@ Next auction: the dates are on https://abby-auction.com/auction and @abby_auctio
 
 ## Company details (phone, address, hours, licence)
 
-**Normal way: the sheet tab 会社情報** (same spreadsheet as the news). Change a cell in the 値 Value column; within about
-15 minutes every page shows the new value: header, footer, company page, contact, privacy, tokusho, the structured data
+**Normal way: the sheet tab 会社情報** (same spreadsheet as the news). Change a cell in the 値 Value column. At the next run every page shows the new value. GitHub runs the job far less often than
+its 15-minute timer asks (on this repository about twice a day), so after a change press Run workflow (below) to publish within a minute or two. Covered: header, footer, company page, contact, privacy, tokusho, the structured data
 for Google, `llms.txt` and `README.md`, in Japanese and English, in every format (03-…, +81 3-…, tel: links, map links).
 
 - Do not change the 項目 Key column or the header row. The 確認 Check column must say OK; a row that does not is skipped
