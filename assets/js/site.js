@@ -93,7 +93,7 @@
         })
         .catch(function () {
           status.className = 'form-status form-status--err';
-          status.textContent = EN ? 'Your message could not be sent. Please call +81 3-6416-4057 or email info@abby-inc.com.' : '送信できませんでした。お手数ですが、お電話（03-6416-4057）またはメール（info@abby-inc.com）でご連絡ください。';
+          status.textContent = EN ? 'Your message could not be sent. Please call +81 3-6416-4057 or email contact@abby-inc.com.' : '送信できませんでした。お手数ですが、お電話（03-6416-4057）またはメール（contact@abby-inc.com）でご連絡ください。';
           status.focus();
         })
         .finally(function () { btn.disabled = false; });
