@@ -193,6 +193,8 @@ a.news__pic { cursor: pointer; }
 .services a h3 { text-decoration: underline 3px transparent; text-underline-offset: .35em; }
 @media (hover: hover) and (pointer: fine) { .services a:hover h3 { text-decoration-color: var(--yellow); } }
 @media (max-width: 900px) { .intro, .services a { grid-template-columns: 1fr; } .services a { padding: 26px 0; } .services .small { text-align: left; } }
+.other-biz { padding-top: clamp(72px, 9vw, 128px); }
+.other-biz .services { margin-top: clamp(28px, 3.5vw, 48px); }
 
 .ledger { columns: 2; column-gap: var(--col); margin-top: 40px; }
 .ledger li { padding: clamp(14px, 1.3vw, 20px) 0; border-bottom: 1px solid var(--line); break-inside: avoid; font: 400 clamp(26px, 3.2vw, 50px)/1.4 var(--f-display); color: var(--black); }
