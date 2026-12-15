@@ -93,6 +93,7 @@
           <div class="choices">
             <label class="choice"><input type="radio" name="inquiry_type" value="買取のご相談" data-key="kaitori" required><span>買取のご相談</span></label>
             <label class="choice"><input type="radio" name="inquiry_type" value="商品の購入・仕入れ" data-key="wholesale"><span>商品の購入・仕入れ</span></label>
+            <label class="choice"><input type="radio" name="inquiry_type" value="国外からの仕入れ" data-key="overseas"><span>国外からの仕入れ</span></label>
             <label class="choice"><input type="radio" name="inquiry_type" value="営業支援" data-key="sales"><span>営業支援</span></label>
             <label class="choice"><input type="radio" name="inquiry_type" value="その他" data-key="other"><span>その他</span></label>
           </div>
@@ -113,6 +114,10 @@
         <div class="field field--half">
           <label for="f-phone">電話番号<span class="opt">任意</span></label>
           <input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel">
+        </div>
+        <div class="field field--half">
+          <label for="f-country">国・地域<span class="opt">任意</span></label>
+          <input type="text" id="f-country" name="country" autocomplete="country-name">
         </div>
         <div class="field">
           <label for="f-message">お問い合わせ内容<span class="req">必須</span></label>

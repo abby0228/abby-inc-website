@@ -49,7 +49,7 @@
   </a>
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
   <nav class="nav" id="site-nav" aria-label="Main menu">
-    <a href="/en/wholesale/">Buy from us</a>
+    <a href="/en/wholesale/">Wholesale</a>
     <a href="/en/kaitori/">Sell to us</a>
     <a href="/en/sales-support/">Sales support</a>
     <a href="/en/company/">Company</a>
@@ -93,6 +93,7 @@
           <div class="choices">
             <label class="choice"><input type="radio" name="inquiry_type" value="Selling (買取)" data-key="kaitori" required><span>Selling to abby</span></label>
             <label class="choice"><input type="radio" name="inquiry_type" value="Buying from us (購入・仕入れ)" data-key="wholesale"><span>Buying from abby</span></label>
+            <label class="choice"><input type="radio" name="inquiry_type" value="Overseas dealer (国外の業者様)" data-key="overseas"><span>Buying from overseas</span></label>
             <label class="choice"><input type="radio" name="inquiry_type" value="Sales support (営業支援)" data-key="sales"><span>Sales support</span></label>
             <label class="choice"><input type="radio" name="inquiry_type" value="Other (その他)" data-key="other"><span>Other</span></label>
           </div>
@@ -113,6 +114,10 @@
         <div class="field field--half">
           <label for="f-phone">Phone<span class="opt">Optional</span></label>
           <input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel">
+        </div>
+        <div class="field field--half">
+          <label for="f-country">Country / region<span class="opt">Optional</span></label>
+          <input type="text" id="f-country" name="country" autocomplete="country-name">
         </div>
         <div class="field">
           <label for="f-message">Message<span class="req">Required</span></label>
@@ -145,7 +150,7 @@
           <h2>Business</h2>
           <ul>
             <li><a href="/en/reuse/">Jewellery &amp; reuse</a></li>
-            <li><a href="/en/wholesale/">Buy from us</a></li>
+            <li><a href="/en/wholesale/">Wholesale</a></li>
             <li><a href="/en/kaitori/">Sell to us</a></li>
             <li><a href="/en/sales-support/">Sales support</a></li>
           </ul>
