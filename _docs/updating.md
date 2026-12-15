@@ -30,6 +30,25 @@ publishes. With no notices, the section hides. Use only dates that have been ann
 
 Next auction: the dates are on https://abby-auction.com/auction and @abby_auction (viewing 13–15, auction on the 16th each month; check before adding).
 
+## Company details (phone, address, hours, licence)
+
+**Normal way: the sheet tab 会社情報** (same spreadsheet as the news). Change a cell in the 値 Value column; within about
+15 minutes every page shows the new value: header, footer, company page, contact, privacy, tokusho, the structured data
+for Google, `llms.txt` and `README.md`, in Japanese and English, in every format (03-…, +81 3-…, tel: links, map links).
+
+- Do not change the 項目 Key column or the header row. The 確認 Check column must say OK; a row that does not is skipped
+  and the site keeps its current value. If more than half the rows are wrong, or the tab cannot be read, nothing changes.
+- The tab's address is the GitHub secret `COMPANY_SHEET` (Publish to web → 会社情報 → CSV). Never write it in a file.
+- To update at once: GitHub → Actions → "News from the sheet" → Run workflow. A problem with the tab marks the run failed and says why.
+- The sheet wins: a phone number or address typed by hand on GitHub is replaced by the sheet's value at the next change.
+- Not in the sheet on purpose: company name, representative, founding date, capital, and the wording 東京都渋谷区 / 代官山
+  in sentences and page titles. A move to another ward needs those edited by hand.
+- A new address may use kanji the web fonts do not have yet. They show in a fallback font until someone runs
+  `node scripts/fonts.mjs` (it downloads from Google Fonts) and publishes.
+
+**By hand (spare):** edit `_partials/company.json`, put the value it replaces in `_old`
+(for example `"_old": { "phone": ["03-6416-4057"] }`), then run `node scripts/build.mjs`. A wrong value stops the build and says why.
+
 ## Figures (items handled, brands, jewellery share)
 
 These come from the sales ledger CSV. Export a new one, then run from this folder:

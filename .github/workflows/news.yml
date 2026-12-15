@@ -1,5 +1,7 @@
-# Copies the news sheet and its pictures to the website every 15 minutes or so. "Run workflow" on the Actions tab does it at once.
-# Needs the secret NEWS_SHEET (Settings > Secrets and variables > Actions): the sheet's "Publish to web" CSV link. Without it, nothing happens.
+# Copies the news sheet and its pictures, and the 会社情報 tab, to the website every 15 minutes or so. "Run workflow" on the Actions tab does it at once.
+# Needs the secrets (Settings > Secrets and variables > Actions), each a "Publish to web" CSV link:
+#   NEWS_SHEET for the お知らせ tab, COMPANY_SHEET for the 会社情報 tab. Without one, that part does nothing.
+# A company detail that changes is written into every page by scripts/build.mjs, in the same commit.
 name: News from the sheet
 on:
   schedule:
@@ -14,17 +16,32 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the sitemap dates come from the history
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Company details
+        id: company
+        continue-on-error: true # the news is still saved; the run is marked failed at the end
+        run: |
+          node scripts/company-sync.mjs && { git diff --quiet -- _partials/company.json || node scripts/build.mjs; } || { git checkout -q -- . ; exit 1; }
+        env:
+          COMPANY_SHEET: ${{ secrets.COMPANY_SHEET }}
       - run: node scripts/news-sync.mjs
         env:
           NEWS_SHEET: ${{ secrets.NEWS_SHEET }}
       - name: Save if something changed
         run: |
-          git add -A assets/news
+          git add -A
           git diff --cached --quiet && exit 0
           git config user.name "abby news"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update news from the sheet"
-          git push
+          if git diff --cached --quiet -- _partials/company.json; then msg="Update news from the sheet"; else msg="Update company details from the sheet"; fi
+          git commit -q -m "$msg"
+          for try in 1 2; do git pull -q --rebase && git push -q && exit 0; sleep 10; done
+          echo "Could not save: someone changed the same lines on GitHub. Nothing was published; the next run tries again."
+          git rebase --abort 2>/dev/null; exit 1
+      - name: Report a company problem
+        if: steps.company.outcome == 'failure'
+        run: echo "The 会社情報 tab could not be used, see the Company details step. The site was not changed." && exit 1

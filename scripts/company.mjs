@@ -23,15 +23,16 @@ const RULES = {
   postal2: [/^\d{3}-\d{4}$/, 'write it as 150-0034'],
 };
 
+// the problem with one value, or '' when it is fine
+export function checkOne(k, v) {
+  if (!text(v)) return 'empty, too long or has < > " in it';
+  if (RULES[k] && !RULES[k][0].test(v)) return RULES[k][1];
+  return '';
+}
+
 // returns a list of problems, one line each ("phone: write it as 03-1234-5678")
 export function check(values) {
-  const bad = [];
-  for (const k of KEYS) {
-    const v = values[k];
-    if (!text(v)) bad.push(`${k}: empty, too long or has < > " in it`);
-    else if (RULES[k] && !RULES[k][0].test(v)) bad.push(`${k}: ${RULES[k][1]}`);
-  }
-  return bad;
+  return KEYS.map(k => [k, checkOne(k, values[k])]).filter(x => x[1]).map(([k, why]) => `${k}: ${why}`);
 }
 
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -72,7 +73,6 @@ export function loadCompany(root) {
     for (const o of list) {
       if (!text(o)) bad.push(`_old.${k}: "${o}" is not usable`);
       else if (o === data[k]) bad.push(`_old.${k}: "${o}" is also the current value`);
-      else if (KEYS.some(x => data[x].includes(o))) bad.push(`_old.${k}: "${o}" is part of a current value`);
     }
   }
   if (bad.length) throw new Error('company.json:\n  ' + bad.join('\n  '));
@@ -97,7 +97,15 @@ export function applyCompany(root) {
   const [opens, closes] = data.hours.split('–').map(t => t.padStart(5, '0'));
   for (const f of list) {
     const before = fs.readFileSync(f, 'utf8');
-    let s = all ? before.replace(all, (...m) => { const i = m.slice(1, subs.length + 1).findIndex(x => x !== undefined); places[subs[i].k] = (places[subs[i].k] || 0) + 1; return subs[i].to; }) : before;
+    let s = all ? before.replace(all, (...m) => {
+      const i = m.slice(1, subs.length + 1).findIndex(x => x !== undefined);
+      const { k, to } = subs[i], at = m[subs.length + 1];
+      // already part of the new value (e.g. a room number added after the old building name): leave it
+      const inNew = to.indexOf(m[0]);
+      if (inNew >= 0 && before.substr(at - inNew, to.length) === to) return m[0];
+      places[k] = (places[k] || 0) + 1;
+      return to;
+    }) : before;
     s = s.replace(/("opens":\s*")\d{2}:\d{2}(",\s*"closes":\s*")\d{2}:\d{2}"/g, `$1${opens}$2${closes}"`);
     if (s !== before) { fs.writeFileSync(f, s); changedFiles++; if (f.endsWith('site.js')) jsChanged = true; }
   }

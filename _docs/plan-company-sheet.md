@@ -1,6 +1,6 @@
 # Plan: company details from the Google Sheet
 
-Draft, 15 Dec 2026. Step 1 built locally (not pushed). Nothing here goes live without the owner's yes.
+15 Dec 2026. Step 1 live (94f67cb). Step 2 done: tab 会社情報 filled, published as CSV, secret COMPANY_SHEET. Step 3 built locally (not pushed): `scripts/company-sync.mjs` and the workflow. Nothing here goes live without the owner's yes.
 
 **Goal:** the owner changes one tab, 会社情報, in the Google Sheet, and every page updates within about 15 minutes, with no code edits.
 
