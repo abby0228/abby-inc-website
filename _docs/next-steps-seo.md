@@ -1,15 +1,16 @@
 # Handover: SEO next steps for abby-inc.com
 
-Written 15 Dec 2026. The full strategy is in the doc "abby-inc.com SEO and growth plan":
+Written 15 Dec 2026, updated the same evening. The full strategy is in the doc "abby-inc.com SEO and growth plan":
 https://claude.ai/artifact/8ew3ZuQkDT2PFC8PVHiCcJ
 
-The task numbers below match Document 5 (the 90-day plan) in that doc. Work through the steps in order. After each step, add a "done" line to that doc, or tell the owner what was done.
+The task numbers below match Document 5 (the 90-day plan) in that doc. Work through the open steps in order. After each step, add a "done" line to that doc, or tell the owner what was done.
 
 ## Rules (always)
 
 - **Before any change:**
-  - Run `git checkout main && git pull --ff-only origin main`. The local folder may be on an old branch, `redesign/phase-1`; work on `main`.
+  - Run `git checkout main && git pull --ff-only origin main`. Work on `main`; other sessions push to it too.
   - After editing, run `node scripts/build.mjs`.
+  - If you change `assets/css/site.css` or `assets/js/site.js`, raise the `?v=` version in `_partials/head.html` (now `c14`) so visitors get the new file.
 - **Publishing:**
   - Tell the owner before publishing anything and wait for a clear yes. One yes covers one change set only.
   - Push only what that yes covered.
@@ -19,6 +20,7 @@ The task numbers below match Document 5 (the 90-day plan) in that doc. Work thro
   - Do not change company information, legal text or business terms without confirmation.
   - Never show serial numbers.
   - Never put the news sheet or Drive address in a file or a log.
+  - Overseas sales: say only "by consultation, case by case". Do not name carriers, countries, currencies or other plans.
 - **Leave these alone:**
   - `google77999580d97f3ce9.html` in the site root. It keeps Search Console verified; deleting it loses access.
   - Do not send test messages through the contact form; they reach the company.
@@ -26,19 +28,28 @@ The task numbers below match Document 5 (the 90-day plan) in that doc. Work thro
   - Menus keep 販売 (not ジュエリー販売).
   - The office is 本社 / ご来社, never 店舗 / 来店.
   - Visits are by appointment only.
+  - Use 国外, not 海外: the web fonts have no 海. `node scripts/fonts.mjs --check` lists missing characters without downloading.
+  - Mention the founding year (2026) only on the company profile.
 - **Before saying a change is done,** check it in the browser preview:
   - at 390, 768 and 1440 px wide
   - in Japanese and English
 
-## Where things stand
+## Done on 15 Dec
 
-- **Search Console:** verified for `https://abby-inc.com/` (URL-prefix property, HTML-file method).
-  - Sitemap resubmitted with 18 pages.
-  - Linked to GA4 (property p569563400, GTM-T5HSK5QN).
-  - Its data was still "processing" on 15 Dec.
-- **GA4 and reports:** GA4 is live.
-  - Data Studio sends a weekly report (Mondays 9:00) and a monthly report (the 1st, 9:00) to the owner.
-- **Waiting on the owner:** the company questions at the end of the plan doc. Steps marked **blocked** wait for those answers.
+All published with the owner's yes.
+
+- **Search Console:** verified for `https://abby-inc.com/` (URL-prefix property, HTML-file method), sitemap resubmitted with 18 pages, linked to GA4 (property p569563400, GTM-T5HSK5QN).
+- **Fonts:** missing characters added; the build reports none missing.
+- **Wholesale headings (task 6, part):** /wholesale/ h1 ブランド品の卸・業者様向け販売; /en/wholesale/ h1 "Wholesale for dealers"; English menu label "Wholesale" (was "Buy from us").
+- **Opening hours:** `openingHoursSpecification` Monday to Friday, 10:00–19:00, in the JA and EN homepage structured data.
+- **Contact form (task 7):** new enquiry type 国外からの仕入れ / "Buying from overseas" (`data-key="overseas"`, preselected by `/contact/?type=overseas`) and an optional country field.
+- **Share images (task 14, part):** own 1200×630 `og:image` for the home, kaitori and wholesale pages (`assets/img/og/`). Other pages keep the logo.
+- **Homepage order:** jewellery sales and buying lead the title, description and hero; 営業支援 moved to its own lower section, その他の事業 / Other business.
+- **Wholesale terms (task 9, part):** who can buy (companies, after approval); payment after delivery subject to a credit check; buyers outside Japan agreed case by case. FAQ and FAQPage structured data match (6 questions each language).
+- **English tagline:** "Japanese luxury jewellery specialist" in the EN home title, footer and `slogan`.
+- **GA4 and reports:** Data Studio sends a weekly report (Mondays 9:00) and a monthly report (the 1st, 9:00) to the owner.
+
+**Skipped:** the news archive page (task 12). Expired notices drop out of `news.json`, so an archive would only repeat the homepage list. Revisit only if news is kept long term.
 
 ## Next steps, in order
 
@@ -58,60 +69,33 @@ In the owner's Chrome, open Search Console → abby-inc.com and record:
   - /en/wholesale/
   - /kaitori/
 
-Write the numbers into the plan doc under Document 6 as the baseline. If data still says processing, wait a day.
+Write the numbers into the plan doc under Document 6 as the baseline. If data still says processing, wait a day. Then test the homepage, /wholesale/ and /kaitori/ in Google's Rich Results Test.
 
 ### Step 2: Mark the enquiry as a key event — task 4
 
 In GA4 → Admin → Events, find `generate_lead`. Turn on "Mark as key event". It appears only after the first real form send; if it is not there yet, check again weekly. Do not send a test form.
 
-### Step 3: Fix the missing font characters (small, not blocked)
+### Step 3: Keyword Planner (owner, about 4 Jan)
 
-`node scripts/build.mjs` reports that the characters ッ向積 are missing from the web fonts. They show in a fallback font.
+The owner runs Google Ads Keyword Planner. Use the results to adjust titles and headings, and show the owner the wording before changing anything.
 
-1. Run `node scripts/fonts.mjs`. It downloads from Google Fonts, so **ask the owner first.**
-2. Rebuild, then check the pages that use those characters.
+### Optional, each needs the owner's OK
 
-### Step 4: Search-signal fixes that need no company answers — task 6, part
+- Add 海 to the web fonts (`node scripts/fonts.mjs` downloads from Google Fonts).
+- Show 平日 / Mon–Fri next to the visible opening hours (company information).
+- Longer cache for `/assets/img/` and `/assets/fonts/` with a Cloudflare cache rule.
+- Remove 設立 2026年2月 from the homepage company block (the owner has not decided).
 
-Show the owner the exact wording first.
+### Blocked or on hold
 
-- **/wholesale/ h1:** include 卸, for example ブランドジュエリーの卸・業者様向け販売. Keep the menu label 販売.
-- **/en/wholesale/ h1:** for example "Pre-owned luxury jewellery wholesale from Japan". Change other English headings that only make sense from Japanese, such as "Buy from us".
-- **Homepage:** keep the slogan h1. Add one plain line under it saying what the company does, for example ブランドジュエリーの卸・買取 — 東京・代官山.
-- **Structured data on the homepage:**
-  - Add `openingHoursSpecification` for 10:00–19:00. Confirm the days with the owner.
-  - Add a note that visits are by appointment.
-- **Validate:** test the homepage, /wholesale/ and /kaitori/ in Google's Rich Results Test after publishing.
-
-### Step 5: Overseas route on the contact form — task 7
-
-- **New enquiry type:** add 海外の業者様 / Overseas dealer to the JA and EN forms.
-- **New field:** add an optional country field.
-- **Analytics:** the `enquiry_type` sent to GA must include the new type. Check `assets/js/analytics.js` and the form script.
-- **Testing:** test in the preview only; never submit for real.
-
-### Step 6: Per-page share images and caching — task 14
-
-- **Share images:** give each page its own `og:image` from its banner photo. Pages without a photo keep the logo.
-- **Caching:** longer cache for `/assets/img/` and `/assets/fonts/` needs a Cloudflare cache rule. **Ask the owner** before changing Cloudflare settings.
-
-### Step 7: News archive page — task 12
-
-- Make /news/ (and /en/news/) list all news from the same data the homepage uses (`scripts/news.mjs`).
-- Add the pages to the sitemap through the build, and link them from the homepage news section.
-- The scheduled news workflow must keep updating both places.
-
-### Blocked until the company answers
-
-| Task | Needs |
+| Task | Status |
 | --- | --- |
-| 9: rewrite /wholesale/ (who can trade, account, checks, quote) | Who may open an account, minimum order, how pieces are checked |
-| 11: /brands/ hub + brand pages | Which brands, real photos and facts per brand |
-| 13: column articles | Someone at the company to check each article |
-| 15: /en/wholesale/ overseas terms | Shipping abroad, carriers, payment, currencies, export paperwork |
-| `areaServed` in structured data | Which countries are served |
-| Google Business Profile | Whether the office qualifies, and who receives the postcard |
-| Homepage section order (jewellery first, 営業支援 lower) | Whether 営業支援 stays a main business on the site |
+| 11: /brands/ hub + brand pages | On hold by the owner; decide about 11 Jan |
+| 13: column articles | Needs someone at the company to check each article |
+| Wholesale: how pieces are checked | Not answered yet |
+| Trade association membership | Not answered yet |
+| `areaServed` beyond JP | Keep JP; overseas is case by case only |
+| Google Business Profile | Needs: is the office staffed during hours, and who receives the postcard |
 
 ## How to tell Sonnet to start
 
