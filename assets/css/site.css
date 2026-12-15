@@ -574,6 +574,7 @@ main { padding-bottom: var(--space); }
 .ft-main { display: grid; grid-template-columns: 4fr 8fr; gap: 48px var(--col); }
 .ft-brand { display: inline-flex; align-items: stretch; margin-bottom: 28px; background: var(--yellow); color: var(--black); }
 .ft-company { font-size: 15px; }
+.ft-tag { margin-bottom: 12px; opacity: .8; }
 .ft-company a:not(.ft-brand) { display: inline-flex; align-items: center; min-height: 44px; margin-block: -8px; }
 .ft-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; }
 .ft-nav h2 { margin-bottom: 8px; font-size: 18px; line-height: 1.5; color: var(--ivory); }
