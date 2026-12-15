@@ -138,7 +138,7 @@ https://preview-{project-id}.gensparkspace.com
 
 ## 📞 お問い合わせ先
 
-- **電話**: 03-6416-4057（平日 9:00-20:00）
+- **電話**: 03-6416-4057（平日 10:00–19:00）
 - **Email**: info@abby-inc.com
 - **LINE**: @310qcqmq
 - **Instagram**: @_abby0228_

@@ -6,11 +6,19 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { missing } from './fonts.mjs';
 import { newsHtml } from './news.mjs';
+import { applyCompany } from './company.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const read = n => fs.readFileSync(path.join(root, '_partials', n + '.html'), 'utf8').trim();
 const readLang = (n, en) => en && fs.existsSync(path.join(root, '_partials', n + '.en.html')) ? read(n + '.en') : read(n);
 const SITE = 'https://abby-inc.com';
+// company details first (_partials/company.json), so the partials copied below already carry them
+{
+  let result;
+  try { result = applyCompany(root); } catch (e) { console.error(e.message + '\nNothing was changed.'); process.exit(1); }
+  const { changedFiles, places } = result;
+  if (changedFiles) console.log(`company details: ${Object.entries(places).map(([k, n]) => `${k} ${n}`).join(', ') || 'opening hours'} (${changedFiles} file(s))`);
+}
 const links = JSON.parse(fs.readFileSync(path.join(root, '_partials', 'links.json'), 'utf8'));
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const related = [links.b2b, ...links.sites].filter(l => l && l.url);

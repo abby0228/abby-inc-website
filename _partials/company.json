@@ -1,0 +1,21 @@
+{
+ "_note": "Company details. One place for the whole site: change a value here (later: in the sheet tab 会社情報), put the value it replaces under _old, then run node scripts/build.mjs. Every page, the structured data, llms.txt, README.md and the form messages are updated, in every format (03-…, +81 3-…, tel:+81…, map links).",
+ "phone": "03-6416-4057",
+ "fax": "03-6416-4058",
+ "email": "info@abby-inc.com",
+ "line": "https://lin.ee/yBD59DW",
+ "line_id": "@310qcqmq",
+ "hours": "10:00–19:00",
+ "licence": "303312617887",
+ "postal": "150-0034",
+ "street_ja": "代官山町11-12",
+ "street_en": "11-12 Daikanyama-cho",
+ "building_ja": "Cozy Place代官山 5階",
+ "building_en": "Cozy Place Daikanyama 5F",
+ "postal2": "150-0033",
+ "street2_ja": "猿楽町9-8",
+ "street2_en": "9-8 Sarugaku-cho",
+ "building2_ja": "アーバンパーク代官山Ⅰ 105号",
+ "building2_en": "Urban Park Daikanyama I, Room 105",
+ "_old": {}
+}
