@@ -19,7 +19,7 @@ export const KINDS = Object.fromEntries(CATS.map(([, ja, en]) => [ja, en]));
 const SLUG = Object.fromEntries(CATS.map(([s, ja]) => [ja, s]));
 const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-export const MODAL = '/assets/js/news-modal.js?v=m1'; // articles open over the list (archive and homepage)
+export const MODAL = '/assets/js/news-modal.js?v=m2'; // articles open over the list (archive and homepage)
 const PER_PAGE = 12; // the archive shows this many, then もっと見る
 
 // a file name in assets/img/posts/ (articles typed in _partials/posts.json) or a full address (articles from the sheet)

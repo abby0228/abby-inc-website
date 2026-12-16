@@ -44,7 +44,6 @@
       [].forEach.call(post.querySelectorAll('[fetchpriority]'), function (n) { n.removeAttribute('fetchpriority'); });
       body.textContent = '';
       body.appendChild(document.importNode(post, true));
-      body.scrollTop = 0; box.scrollTop = 0;
       return doc.title;
     });
   }
@@ -62,9 +61,14 @@
         document.documentElement.classList.add('has-nmodal');
         box.showModal();
       }
-      box.querySelector('.nmodal__close').focus();
+      top();
+      box.querySelector('.nmodal__close').focus({ preventScroll: true });
     }).catch(function () { busy = false; location.href = url; });
   }
+
+  // every article starts at its top. Set after the dialog is shown: while it is closed it has no layout,
+  // so a scroll reset then is ignored and the last article's position would come back.
+  function top() { body.scrollTop = 0; box.scrollTop = 0; }
 
   // close: step back in history when we added the entry, so Back and the close button agree
   function shut() {
@@ -89,7 +93,8 @@
     load(url).then(function (title) {
       history.replaceState({ nmodal: url }, '', url);
       document.title = title;
-      box.querySelector('.nmodal__close').focus();
+      top();
+      box.querySelector('.nmodal__close').focus({ preventScroll: true });
     }).catch(function () { location.href = url; });
   }
 
