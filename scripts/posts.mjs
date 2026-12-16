@@ -154,13 +154,17 @@ function listPage(posts, en) {
     title: en ? 'News｜abby Inc.' : 'お知らせ・ニュース｜株式会社abby',
     desc: en ? 'News from abby Inc.: company news, auctions, press and events.' : '株式会社abbyのお知らせ・ニュース。会社情報、事業活動、オークション、メディア掲載、イベントなどをお伝えします。',
     ld: [crumbsLd([[HOME(en), pre + '/'], [NAME(en), url]])],
-    script: ['/assets/js/news-archive.js?v=a2', MODAL, '/assets/js/news-past.js?v=p2'],
+    script: ['/assets/js/news-archive.js?v=a2', MODAL, '/assets/js/news-past.js?v=p2', '/assets/js/news.js?v=c11'],
     body: `  <div class="wrap archive">
     ${crumbsNav(en, [[HOME(en), pre + '/'], [NAME(en), url]])}
     <header class="archive__head">
       <h1>${NAME(en)}</h1>
       <p>${en ? 'Company news, auctions, press coverage and events from abby Inc.' : '株式会社abbyの会社情報、事業活動、オークション、メディア掲載、イベントなどをお知らせします。'}</p>
     </header>
+    <section class="news news--now" aria-labelledby="news-title" data-wait>
+      <h2 id="news-title">${en ? 'Current notices' : '現在のお知らせ'}</h2>
+      <div class="news__main"></div>
+    </section>
     <form class="filters" role="search" aria-label="${L.search}" data-per-page="${PER_PAGE}" hidden>
       <div class="filter filters__cats" role="group" aria-label="${L.cats}">
         <button class="filter__btn" type="button" data-cat="" aria-pressed="true">${L.all}</button>

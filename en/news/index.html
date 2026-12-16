@@ -21,9 +21,9 @@
 <link rel="icon" href="/assets/img/brand/icons/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/img/brand/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/css/site.css?v=c21">
+<link rel="stylesheet" href="/assets/css/site.css?v=c22">
 <script>document.documentElement.classList.add('js')</script>
-<script src="/assets/js/site.js?v=c18" defer></script>
+<script src="/assets/js/site.js?v=c19" defer></script>
 <link rel="alternate" hreflang="ja" href="https://abby-inc.com/news/">
 <link rel="alternate" hreflang="en" href="https://abby-inc.com/en/news/">
 <link rel="alternate" hreflang="x-default" href="https://abby-inc.com/news/">
@@ -35,6 +35,7 @@
 <script src="/assets/js/news-archive.js?v=a2" defer></script>
 <script src="/assets/js/news-modal.js?v=m2" defer></script>
 <script src="/assets/js/news-past.js?v=p2" defer></script>
+<script src="/assets/js/news.js?v=c11" defer></script>
 </head>
 <body class="posts">
 <!-- @header -->
@@ -73,6 +74,10 @@
       <h1>News</h1>
       <p>Company news, auctions, press coverage and events from abby Inc.</p>
     </header>
+    <section class="news news--now" aria-labelledby="news-title" data-wait>
+      <h2 id="news-title">Current notices</h2>
+      <div class="news__main"></div>
+    </section>
     <form class="filters" role="search" aria-label="Search news" data-per-page="12" hidden>
       <div class="filter filters__cats" role="group" aria-label="Category">
         <button class="filter__btn" type="button" data-cat="" aria-pressed="true">All</button>

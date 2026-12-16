@@ -173,7 +173,7 @@ window.abbyMarkNews = function () {
     b.textContent = now >= Date.parse(start) ? (en ? 'On now' : '開催中') : (en ? 'Upcoming' : '開催予定');
     li.querySelector('.news__label').appendChild(b);
   });
-  if (!box.querySelector('li')) box.remove();
+  if (!box.querySelector('li') && !box.hasAttribute('data-wait')) box.remove(); // /news/ waits for news.js
 };
 window.abbyMarkNews();
 if (document.body.classList.contains('home')) { // the team's news sheet
