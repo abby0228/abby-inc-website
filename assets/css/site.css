@@ -834,30 +834,16 @@ html[lang="en"] .loop__node .loop__long { font-size: 18px; }
 .news--now { margin-bottom: clamp(48px, 5vw, 80px); padding-top: 0; }
 .news--now:not(:has(.news__list)) { display: none; }
 
-/* ---------- home: the creed continues the hero ----------
- * Same plate grey as the hero, a fine rule inside the margins where the photograph ends, and the three
- * statements side by side at one size, split by fine vertical rules. The hero is a little shorter so the
- * creed starts on the first screen and the news comes sooner. */
-@media (min-width: 901px) { .hero { min-height: min(calc(100svh - 150px), 820px); } }
-.home .mvv.mvv--home { position: relative; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; padding-block: clamp(32px, 3.2vw, 48px) clamp(48px, 4.8vw, 72px); background: var(--plate); color: var(--charcoal); }
-.home .mvv.mvv--home::before { content: ""; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); height: 1px; background: #C9C6BF; }
-.home .mvv--home .mvv__head { grid-column: 1 / -1; grid-row: auto; display: flex; flex-direction: row; align-items: baseline; justify-content: space-between; gap: 8px 32px; margin-bottom: clamp(24px, 2.4vw, 36px); }
-.home .mvv--home h2 { grid-row: auto; margin: 0; color: var(--black); }
-.home .mvv--home .mvv__more { order: 0; margin: 0; color: var(--black); }
-.home .mvv--home .mvv__pair { display: contents; }
-.home .mvv--home :is(.mvv__main, .mvv__sub) { padding-inline: clamp(20px, 2.4vw, 40px); border-left: 1px solid #C9C6BF; }
-.home .mvv--home .mvv__main { padding-left: 0; border-left: 0; }
-.home .mvv--home .mvv__label { display: inline-block; font-size: 13px; letter-spacing: .06em; color: var(--black); box-shadow: inset 0 -2px var(--yellow); }
-.home .mvv--home h3, .home .mvv--home .mvv__main h3, .home .mvv--home .mvv__sub h3 { margin-top: 12px; color: var(--black); font-size: clamp(20px, 1.85vw, 27px); line-height: 1.5; }
-.home .mvv--home :is(.mvv__main, .mvv__sub) > p:last-child { display: block; max-width: 24em; margin-top: 10px; font-size: 14px; line-height: 1.8; color: var(--charcoal); }
-.home .mvv--home :focus-visible { outline-color: var(--black); }
+/* ---------- home: the creed inside the banner, under the lead ----------
+ * Three short lines (label | phrase) between fine rules, the phrase in the display face, one step under the lead's measure. */
+.hero__creed { max-width: 30em; margin-top: clamp(24px, 2.4vw, 36px); border-top: 1px solid #C9C6BF; }
+.hero__creed > div { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); align-items: baseline; gap: 0 16px; padding: 10px 0 9px; border-bottom: 1px solid #C9C6BF; }
+.hero__creed dt { justify-self: start; font-size: 13px; font-weight: 500; letter-spacing: .06em; line-height: 1.6; color: var(--black); box-shadow: inset 0 -2px var(--yellow); }
+.hero__creed dd { margin: 0; font: 400 clamp(17px, 1.35vw, 20px)/1.55 var(--f-display); letter-spacing: .04em; color: var(--black); font-feature-settings: "palt"; }
+.hero__creed + .hero__links { margin-top: clamp(24px, 2.4vw, 32px); }
 @media (max-width: 900px) {
-  .home .mvv.mvv--home { grid-template-columns: minmax(0, 1fr); padding-block: 28px 44px; }
-  .home .mvv--home .mvv__head { margin-bottom: 8px; }
-  .home .mvv--home :is(.mvv__main, .mvv__sub) { padding: 18px 0; border-left: 0; border-top: 1px solid #C9C6BF; }
-  .home .mvv--home .mvv__main { border-top: 0; padding-top: 8px; }
-  .home .mvv--home h3, .home .mvv--home .mvv__main h3, .home .mvv--home .mvv__sub h3 { margin-top: 8px; font-size: clamp(19px, 5.2vw, 22px); }
-  .home .mvv--home :is(.mvv__main, .mvv__sub) > p:last-child { margin-top: 4px; }
+  .hero__creed { margin-top: 20px; }
+  .hero__creed > div { grid-template-columns: 5.5em minmax(0, 1fr); padding: 9px 0 8px; }
 }
 
 /* what is on now or coming up: a small yellow tag, so a live auction is easy to tell from a past result */
