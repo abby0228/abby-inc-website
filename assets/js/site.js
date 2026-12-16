@@ -155,6 +155,10 @@
   box.nextElementSibling.prepend(b);
 })();
 
+// no sound anywhere on the site: every video stays muted, even if the visitor turns the sound on in its controls
+document.addEventListener('volumechange', function (e) { var v = e.target; if (v.tagName === 'VIDEO' && (!v.muted || v.volume)) { v.muted = true; v.volume = 0; } }, true);
+document.addEventListener('play', function (e) { var v = e.target; if (v.tagName === 'VIDEO') { v.muted = true; v.volume = 0; } }, true);
+
 // news and blog videos: play silently while on screen, unless the visitor asked for less motion (they keep their own controls)
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   var vio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.preload = 'auto'; e.target.play().catch(function () {}); } else e.target.pause(); }); }, { threshold: .4 });
@@ -163,22 +167,22 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
 
 // news: mark what is on now, take down what has ended (dates are Japan time)
 window.abbyMarkNews = function () {
-  var box = document.querySelector('.news');
-  if (!box) return;
   var en = document.documentElement.lang === 'en', now = Date.now();
-  [].forEach.call(box.querySelectorAll('li'), function (li) {
+  [].forEach.call(document.querySelectorAll('.news__list li'), function (li) {
     var start = li.getAttribute('data-start'), end = li.getAttribute('data-end');
     if (end && now > Date.parse(end)) { li.remove(); return; }
-    if (!start) return;
+    if (!start || li.querySelector('.news__label b')) return;
     var b = document.createElement('b');
     b.textContent = now >= Date.parse(start) ? (en ? 'On now' : '開催中') : (en ? 'Upcoming' : '開催予定');
     li.querySelector('.news__label').appendChild(b);
   });
-  if (!box.querySelector('li') && !box.hasAttribute('data-wait')) box.remove(); // /news/ waits for news.js
+  [].forEach.call(document.querySelectorAll('.news'), function (box) {
+    if (!box.querySelector('li') && !box.hasAttribute('data-wait')) box.remove(); // /news/ waits for news.js
+  });
 };
 window.abbyMarkNews();
 if (document.body.classList.contains('home')) { // the team's news sheet
-  var ns = document.createElement('script'); ns.src = '/assets/js/news.js?v=c12'; ns.defer = true; document.head.appendChild(ns);
+  var ns = document.createElement('script'); ns.src = '/assets/js/news.js?v=c13'; ns.defer = true; document.head.appendChild(ns);
 }
 
 // pictures and videos: no right-click or long-press menu and no dragging, so they are not saved by the usual ways

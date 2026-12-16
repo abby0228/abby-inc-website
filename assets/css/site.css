@@ -860,44 +860,10 @@ html[lang="en"] .loop__node .loop__long { font-size: 18px; }
   .home .mvv--home :is(.mvv__main, .mvv__sub) > p:last-child { margin-top: 4px; }
 }
 
-/* ---------- home: お知らせ as one list ----------
- * The heading and the link to the archive share a line. The dated notices and the three latest articles
- * share one row grid (date | kind | title and summary | picture), so dates, kinds and titles line up. */
-.home .news:not(.news--now) { display: block; padding-top: clamp(56px, 5.6vw, 88px); }
-.news__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 32px; padding-bottom: clamp(14px, 1.4vw, 20px); border-bottom: 1px solid var(--black); }
-.news__head .news__all { margin: 0; }
-.home .news__main { gap: 0; }
-.home .news__list { border-top: 0; }
-.home .news__main :is(.news__list li, .pcard > a) { display: grid; grid-template-columns: 13em 7em minmax(0, 1fr) 120px; column-gap: clamp(20px, 2.6vw, 44px); align-items: start; min-height: 131px; padding: 20px 0; border-bottom: 1px solid var(--line); }
-.home .news__main .news__list li:last-child { padding-bottom: 20px; border-bottom: 1px solid var(--line); }
-.home .news__main .pcards--home { display: block; }
-.home .news__main .news__list li > div, .home .news__main .pcard__meta { display: contents; }
-.home .news__main .news__when { grid-column: 1; grid-row: 1 / span 3; }
-.home .news__main .news__when b, .home .news__main .pcard__meta time { display: block; font-size: 15px; font-weight: 500; line-height: 1.7; color: var(--black); }
-.home .news__main .news__when span { display: block; font-size: 14px; color: var(--grey); }
-.home .news__main .pcard__meta time { grid-column: 1; grid-row: 1 / span 3; }
-.home .news__main :is(.news__label, .pcard__cat) { grid-column: 2; grid-row: 1 / span 3; font-size: 14px; font-weight: 500; line-height: 1.7; color: var(--black); }
-.home .news__main :is(.news__list h3, .pcard__title) { grid-column: 3; grid-row: 1; max-width: 40em; font: 500 17px/1.6 var(--f-text); letter-spacing: 0; color: var(--black); }
-.home .news__main :is(.news__list h3 + p, .pcard__lead) { grid-column: 3; grid-row: 2; max-width: 46em; margin-top: 4px; font-size: 14px; line-height: 1.75; color: var(--grey); }
-.home .news__main .news__list .link { grid-column: 3; grid-row: 3; justify-self: start; min-height: 40px; font-size: 14px; }
-.home .news__main :is(.pcard__pic, .news__media) { grid-column: 4; grid-row: 1 / span 3; margin: 0; }
-.home .news__main .pcard__pic { aspect-ratio: 4 / 3; }
-.home .news__main .news__media img { height: 90px; max-width: 120px; object-position: left top; }
 /* what is on now or coming up: a small yellow tag, so a live auction is easy to tell from a past result */
 .news .news__label b { display: inline-block; margin: 0 0 0 .6em; padding: 0 .5em; background: var(--yellow); box-shadow: none; color: var(--black); font-size: 13px; font-weight: 500; line-height: 1.75; }
-.home .news__main .news__label b { display: table; margin: 4px 0 0; }
-.home .news .news__all { justify-self: auto; margin-top: 0; }
-@media (max-width: 1100px) { .home .news__main :is(.news__list li, .pcard > a) { grid-template-columns: 11em 6em minmax(0, 1fr) 100px; } }
-@media (max-width: 760px) {
-  .home .news__main :is(.news__list li, .pcard > a) { grid-template-columns: minmax(0, 1fr) 88px; column-gap: 16px; min-height: 0; padding: 18px 0; }
-  .home .news__main :is(.news__when, .pcard__meta time) { grid-column: 1; grid-row: 1; }
-  .home .news__main :is(.news__label, .pcard__cat) { grid-column: 1; grid-row: 2; }
-  .home .news__main .news__label b { display: inline-block; margin: 0 0 0 .6em; }
-  .home .news__main :is(.news__list h3, .pcard__title) { grid-column: 1; grid-row: 3; margin-top: 4px; }
-  .home .news__main :is(.news__list h3 + p, .pcard__lead) { grid-column: 1 / -1; grid-row: 4; }
-  .home .news__main .news__list .link { grid-column: 1; grid-row: 5; }
-  .home .news__main :is(.pcard__pic, .news__media) { grid-column: 2; grid-row: 1 / span 3; }
-}
+/* home: 開催中・開催予定, then お知らせ, each with its heading in the left column */
+.news--events + .news--latest { margin-top: clamp(40px, 4vw, 64px); padding-top: clamp(40px, 4vw, 64px); border-top: 1px solid var(--line); }
 
 /* ---------- home: one type scale ----------
  * 13 labels · 15 small text · 16 body · 19 names · 23 small headings · 28 headings in a section · 36 section titles · 50 title.
@@ -909,3 +875,6 @@ html[lang="en"] .loop__node .loop__long { font-size: 18px; }
 @media (min-width: 901px) {
   .home .services h3, .home .mvv--home h3, .home .mvv--home .mvv__main h3, .home .mvv--home .mvv__sub h3 { font-size: clamp(22px, 2vw, 28px); }
 }
+
+/* no sound on the site: the sound and volume buttons are not shown in video controls */
+video::-webkit-media-controls-mute-button, video::-webkit-media-controls-volume-slider, video::-webkit-media-controls-volume-control-container { display: none !important; }

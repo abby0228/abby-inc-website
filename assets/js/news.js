@@ -68,7 +68,7 @@
   function enlarge(p, name) {
     var box = el('dialog', 'viewer'), close = el('button', 'viewer__close', EN ? 'Close' : '閉じる'), big = el(p.video ? 'video' : 'img');
     box.setAttribute('aria-label', name); close.type = 'button';
-    if (p.video) { big.controls = true; big.playsInline = true; big.poster = p.big; big.setAttribute('controlslist', 'nodownload'); big.setAttribute('disablepictureinpicture', ''); big.src = p.video; }
+    if (p.video) { big.controls = true; big.muted = true; big.defaultMuted = true; big.setAttribute('muted', ''); big.playsInline = true; big.poster = p.big; big.setAttribute('controlslist', 'nodownload'); big.setAttribute('disablepictureinpicture', ''); big.src = p.video; }
     else { big.alt = name; big.src = p.big; }
     box.appendChild(close); box.appendChild(big);
     box.addEventListener('click', function (e) { if (!p.video || e.target !== big) box.close(); });
@@ -106,9 +106,9 @@
 
   // only the dated list is swapped; the latest articles beside it come from the build
   function draw(list) {
-    var box = document.querySelector('.news'), hero = document.querySelector('.hero');
+    var page = document.querySelector('.news--now'), box = page || document.querySelector('.news--events'), hero = document.querySelector('.hero');
     var old = box && box.querySelector('.news__list');
-    if (!list.length) { if (old) old.remove(); if (box && !box.querySelector('.pcards')) box.remove(); return; }
+    if (!list.length) { if (old) old.remove(); if (box && !page) box.remove(); return; }
     var ul = el('ul', 'news__list');
     list.forEach(function (n) {
       var li = el('li'), when = el('p', 'news__when'), div = el('div');
@@ -125,10 +125,11 @@
     });
     if (!box) {
       if (!hero) return;
-      box = el('section', 'news wrap'); box.setAttribute('aria-labelledby', 'news-title');
-      var h2 = el('h2', '', EN ? 'News' : 'お知らせ'), main = el('div', 'news__main');
-      var all = el('a', 'link news__all', EN ? 'See all news' : 'すべてのお知らせを見る'); all.href = (EN ? '/en' : '') + '/news/';
-      h2.id = 'news-title'; var head = el('div', 'news__head'); head.appendChild(h2); head.appendChild(all); box.appendChild(head); box.appendChild(main); (document.querySelector('.mvv--home') || hero).after(box);
+      box = el('section', 'news news--events wrap'); box.setAttribute('aria-labelledby', 'events-title');
+      var h2 = el('h2', '', EN ? 'On now and coming up' : '開催中・開催予定'), main = el('div', 'news__main');
+      h2.id = 'events-title'; box.appendChild(h2); box.appendChild(main);
+      var next = document.querySelector('.news--latest');
+      if (next) next.before(box); else (document.querySelector('.mvv--home') || hero).after(box);
     }
     if (old) old.replaceWith(ul); else box.querySelector('.news__main').prepend(ul);
     if (window.abbyMarkNews) window.abbyMarkNews();

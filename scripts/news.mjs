@@ -57,12 +57,20 @@ ${live.map(n => {
       </li>`;
   }).join('\n')}
       </ul>` : '';
-  return `<section class="news wrap" aria-labelledby="news-title">
+  // two parts: what is on now or coming up (dated notices), then the latest articles
+  const events = list ? `<section class="news news--events wrap" aria-labelledby="events-title">
     <link rel="stylesheet" href="/assets/css/news-fonts.css" id="news-fonts">
-    <div class="news__head"><h2 id="news-title">${en ? 'News' : 'お知らせ'}</h2>${all}</div>
+    <h2 id="events-title">${en ? 'On now and coming up' : '開催中・開催予定'}</h2>
     <div class="news__main">
-      ${[list, latest].filter(Boolean).join('\n      ')}
+      ${list}
+    </div>
+  </section>` : '';
+  const articles = `<section class="news news--latest wrap" aria-labelledby="news-title">${events ? '' : '\n    <link rel="stylesheet" href="/assets/css/news-fonts.css" id="news-fonts">'}
+    <h2 id="news-title">${en ? 'News' : 'お知らせ'}</h2>
+    <div class="news__main">
+      ${[latest, all].filter(Boolean).join('\n      ')}
     </div>
   ${latest ? `<script src="${MODAL}" defer></script>
     ` : ''}</section>`;
+  return [events, articles].filter(Boolean).join('\n  ');
 }
