@@ -59,9 +59,9 @@ ${live.map(n => {
       </ul>` : '';
   return `<section class="news wrap" aria-labelledby="news-title">
     <link rel="stylesheet" href="/assets/css/news-fonts.css" id="news-fonts">
-    <h2 id="news-title">${en ? 'News' : 'お知らせ'}</h2>
+    <div class="news__head"><h2 id="news-title">${en ? 'News' : 'お知らせ'}</h2>${all}</div>
     <div class="news__main">
-      ${[list, latest, all].filter(Boolean).join('\n      ')}
+      ${[list, latest].filter(Boolean).join('\n      ')}
     </div>
   ${latest ? `<script src="${MODAL}" defer></script>
     ` : ''}</section>`;

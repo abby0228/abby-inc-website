@@ -128,7 +128,7 @@
       box = el('section', 'news wrap'); box.setAttribute('aria-labelledby', 'news-title');
       var h2 = el('h2', '', EN ? 'News' : 'お知らせ'), main = el('div', 'news__main');
       var all = el('a', 'link news__all', EN ? 'See all news' : 'すべてのお知らせを見る'); all.href = (EN ? '/en' : '') + '/news/';
-      h2.id = 'news-title'; main.appendChild(all); box.appendChild(h2); box.appendChild(main); hero.after(box);
+      h2.id = 'news-title'; var head = el('div', 'news__head'); head.appendChild(h2); head.appendChild(all); box.appendChild(head); box.appendChild(main); (document.querySelector('.mvv--home') || hero).after(box);
     }
     if (old) old.replaceWith(ul); else box.querySelector('.news__main').prepend(ul);
     if (window.abbyMarkNews) window.abbyMarkNews();
