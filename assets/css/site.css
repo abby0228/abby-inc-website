@@ -378,8 +378,23 @@ a.pcard__cat { display: inline-flex; align-items: center; min-height: 44px; marg
 
 /* company philosophy */
 .creed__catch { margin-top: clamp(24px, 3vw, 44px); font: 400 clamp(34px, 6vw, 92px)/1.4 var(--f-display); letter-spacing: .02em; color: var(--black); font-feature-settings: "palt"; text-wrap: balance; }
-.home-creed { padding-top: clamp(64px, 8vw, 120px); }
-.home-creed .creed__more { margin-top: 24px; }
+.home-creed { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px clamp(24px, 3vw, 48px); margin-top: clamp(20px, 2vw, 28px); padding-block: clamp(18px, 1.8vw, 26px); border-block: 1px solid var(--line); }
+.home-creed__title { font-size: 15px; font-weight: 500; line-height: 1.6; color: var(--black); }
+.home-creed__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px clamp(20px, 2.4vw, 40px); }
+.home-creed__list dt { font-size: 12px; font-weight: 500; line-height: 1.5; letter-spacing: .02em; color: var(--grey); }
+.home-creed__list dd { margin: 2px 0 0; font: 400 clamp(17px, 1.45vw, 21px)/1.5 var(--f-display); letter-spacing: .03em; color: var(--black); font-feature-settings: "palt"; }
+.home-creed__more { font-size: 14px; white-space: nowrap; }
+@media (max-width: 900px) { .home-creed { grid-template-columns: minmax(0, 1fr); } .home-creed__list { grid-template-columns: minmax(0, 1fr); gap: 10px; } .home-creed__list > div { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); align-items: baseline; } .home-creed__list dd { margin: 0; } }
+.past-notices { margin-top: clamp(64px, 7vw, 104px); }
+.past-notices[hidden] { display: none; }
+.past-notices h2 { font-size: clamp(22px, 1.9vw, 28px); }
+.past-notices > p { margin-top: 8px; font-size: 15px; color: var(--grey); }
+.past-notices__list { margin-top: 24px; border-top: 1px solid var(--line); }
+.past-notices__list li { display: grid; grid-template-columns: 14em minmax(0, 1fr); gap: 4px 32px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.past-notices__when { font-size: 15px; font-weight: 500; line-height: 1.75; color: var(--black); }
+.past-notices__list h3 { font-size: 18px; line-height: 1.5; overflow-wrap: anywhere; }
+.past-notices__list h3 + p { margin-top: 2px; font-size: 15px; line-height: 1.7; color: var(--grey); }
+@media (max-width: 600px) { .past-notices__list li { grid-template-columns: minmax(0, 1fr); } }
 .creed { margin-top: clamp(36px, 4vw, 64px); border-top: 1px solid var(--line); }
 .creed > div { display: grid; grid-template-columns: calc((100% - var(--col)) * 4 / 12) minmax(0, 1fr); gap: 8px var(--col); align-items: baseline; padding: clamp(28px, 3vw, 46px) 0; border-bottom: 1px solid var(--line); }
 .creed__label { font-size: 15px; line-height: 1.7; color: var(--grey); }

@@ -63,6 +63,27 @@ export async function media(u, dir = out, prefix = '/assets/news/') {
   return big ? { small: big, big } : null;
 }
 
+// Past notices (assets/news/past.json, shown on /news/ by assets/js/news-past.js). A notice is kept there once its end date
+// is over, or when its row is deleted or changed after it started; a row removed before it started is not kept. Text only.
+const PAST = ['種類', 'タイトル', '開始日', '終了日', '時間', '説明', 'リンク', '英語タイトル', '英語説明'];
+const iso = s => { const m = /^(\d{4})\s*[-\/.年]\s*(\d{1,2})\s*[-\/.月]\s*(\d{1,2})日?$/.exec(String(s || '').normalize('NFKC').trim()); return m ? `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}` : ''; };
+export function keepPast(list, today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10)) {
+  const file = path.join(out, 'past.json');
+  const read = f => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return []; } };
+  const past = read(file), before = read(path.join(out, 'news.json'));
+  const key = n => n['タイトル'] + '|' + iso(n['開始日']);
+  const now = new Set(list.map(key));
+  const add = n => {
+    const a = iso(n['開始日']), b = iso(n['終了日']) || a;
+    if (!a || b < a || past.some(p => key(p) === key(n))) return;
+    past.push(Object.fromEntries(PAST.map(k => [k, n[k] || ''])));
+  };
+  for (const n of list) { const b = iso(n['終了日']) || iso(n['開始日']); if (b && b < today) add(n); }
+  for (const n of before) if (!now.has(key(n)) && iso(n['開始日']) && iso(n['開始日']) <= today) add(n);
+  past.sort((x, y) => iso(y['開始日']).localeCompare(iso(x['開始日'])));
+  fs.writeFileSync(file, JSON.stringify(past, null, 1) + '\n');
+}
+
 export async function sync(sheet) {
   if (!/^https:\/\/docs\.google\.com\/spreadsheets\/[^\s"<>]+output=csv/.test(sheet)) throw new Error('NEWS_SHEET is not a "Publish to web" CSV link');
   const r = await fetch(sheet, { signal: AbortSignal.timeout(60000) });
@@ -84,9 +105,10 @@ export async function sync(sheet) {
     n['画像・動画'] = pics;
     list.push(n);
   }
+  keepPast(list);
   const text = JSON.stringify(list, null, 1) + '\n';
   fs.writeFileSync(path.join(out, 'news.json'), text);
-  for (const f of fs.readdirSync(out)) if (f !== 'news.json' && !text.includes(f)) fs.rmSync(path.join(out, f)); // pictures no longer used
+  for (const f of fs.readdirSync(out)) if (f !== 'news.json' && f !== 'past.json' && !text.includes(f)) fs.rmSync(path.join(out, f)); // pictures no longer used
   console.log(`${list.length} notice(s) copied`);
   return list;
 }

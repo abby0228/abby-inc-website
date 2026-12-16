@@ -9,6 +9,7 @@ Kept in `_docs/` so GitHub Pages does not publish it.
 load those copies: no page, script or log shows the sheet's or Drive's address. Keep it that way. The sheet's last column says if a row has a mistake.
 
 - The sheet's address is the GitHub secret `NEWS_SHEET` (repository Settings → Secrets and variables → Actions): File → Share → Publish to web → tab お知らせ → CSV. Never write it in a file: this repository is public.
+- Past notices: when a notice's end date is over, or its row is deleted or overwritten after it started, the next update copies it into `assets/news/past.json`. /news/ shows them under 過去のお知らせ (text only, no pictures). To take one out, delete it from that file. A row deleted before its start date is not kept.
 - To update at once: GitHub → Actions → "News from the sheet" → Run workflow. GitHub pauses the timer after 60 days without any change; the same page has the button to turn it on again.
 - 画像・動画 takes links: a Google Drive file (picture, PDF poster, or MP4 video up to 25 MB, shared with "Anyone with the link"), a YouTube video, or a picture's address. Up to 3. A file that cannot be opened is left out. Clicking a picture enlarges it on the page.
 - Only rows set to はい are copied, so drafts stay private. Do not rename the headings in row 1. No prices, costs or customer details.
