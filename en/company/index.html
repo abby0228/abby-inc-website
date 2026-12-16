@@ -23,7 +23,7 @@
 <link rel="icon" href="/assets/img/brand/icons/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/img/brand/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/css/site.css?v=c20">
+<link rel="stylesheet" href="/assets/css/site.css?v=c21">
 <script>document.documentElement.classList.add('js')</script>
 <script src="/assets/js/site.js?v=c18" defer></script>
 <link rel="alternate" hreflang="ja" href="https://abby-inc.com/company/">
@@ -70,22 +70,18 @@
       <div class="co-band__text">
         <h1 class="co-band__title">Company profile</h1>
         <p class="co-band__since">Daikanyama, Tokyo · Founded in February 2026</p>
-        <ul class="co-band__biz">
-          <li><a href="/en/reuse/">Jewellery &amp; reuse</a></li>
-        </ul>
+        <p class="co-band__lead">A branded jewellery company in Daikanyama, Tokyo. We supply dealers in Japan and abroad and buy jewellery.</p>
+        <nav class="co-band__nav" aria-label="On this page"><ul><li><a href="#philosophy">Philosophy</a></li><li><a href="#profile">Overview</a></li><li><a href="#business">Business</a></li><li><a href="#group">Group companies</a></li><li><a href="#access">Access</a></li></ul></nav>
       </div>
       <div class="co-band__cat"><img src="/assets/img/brand/cat-large.webp" width="900" height="1025" alt="The abby cat, our symbol"></div>
     </div>
-    <section class="section-block" id="philosophy" aria-labelledby="philosophy-title">
+    <section class="mvv" id="philosophy" aria-labelledby="philosophy-title">
       <h2 id="philosophy-title">Our philosophy</h2>
-      <div class="creed">
-        <div><p class="creed__label"><span lang="en">MISSION</span></p><div><h3>A new encounter <span class="nw">for things of value.</span></h3><p>We bring jewellery, watches and bags to a next owner who knows their value and will take care of them.</p></div></div>
-        <div><p class="creed__label"><span lang="en">VISION</span></p><div><h3>Good things <span class="nw">travel the world.</span></h3><p>We work towards a world where things of value cross borders, pass from person to person, and are loved for a long time.</p></div></div>
-        <div><p class="creed__label"><span lang="en">VALUES</span></p><div><h3>Discern. <span class="nw">Connect.</span></h3><p>We check the condition of every piece and judge its value. We describe each one honestly, and connect seller and buyer.</p></div></div>
-      </div>
+      <div class="mvv__main"><p class="mvv__label" lang="en">MISSION</p><h3>A new encounter <span class="nw">for things of value.</span></h3><p>We bring jewellery, watches and bags to a next owner who knows their value and will take care of them.</p></div>
+      <div class="mvv__pair"><div class="mvv__sub"><p class="mvv__label" lang="en">VISION</p><h3>Good things <span class="nw">travel the world.</span></h3><p>We work towards a world where things of value cross borders, pass from person to person, and are loved for a long time.</p></div><div class="mvv__sub"><p class="mvv__label" lang="en">VALUES</p><h3>Discern. <span class="nw">Connect.</span></h3><p>We check the condition of every piece and judge its value. We describe each one honestly, and connect seller and buyer.</p></div></div>
     </section>
 
-    <section class="split" aria-labelledby="profile-title">
+    <section class="split" id="profile" aria-labelledby="profile-title">
       <div class="split__side"><h2 id="profile-title">Overview</h2></div>
       <div class="table-wrap">
         <table class="profile">
@@ -105,23 +101,21 @@
       </div>
     </section>
 
-    <section class="split split--stack" aria-labelledby="biz-title">
-      <div class="split__side"><h2 id="biz-title">Our businesses</h2></div>
-      <div class="biz">
-        <div class="door--reuse">
-          <h3>Jewellery &amp; reuse</h3>
+    <section class="split co-biz" id="business" aria-labelledby="biz-title">
+      <div class="co-biz__text"><h2 id="biz-title">Our businesses</h2>
+        <div class="co-biz__body"><h3>Jewellery &amp; reuse</h3>
           <p>Branded jewellery sales to dealers in Japan and abroad, and buying of jewellery, watches and luxury goods.</p>
           <ul>
             <li>Sell by appointment, home visit or post</li>
             <li>Free appraisal, home visits and inbound postage</li>
             <li>Sale prices quoted item by item</li>
           </ul>
-          <a class="link-arrow" href="/en/reuse/">Jewellery &amp; reuse</a>
-        </div>
+          <a class="link-arrow" href="/en/reuse/">Jewellery &amp; reuse</a></div>
       </div>
+      <figure class="co-biz__pic"><img src="/assets/img/photos/van-cleef-zodiaque-clean.webp" srcset="/assets/img/photos/van-cleef-zodiaque-clean-800.webp 800w, /assets/img/photos/van-cleef-zodiaque-clean.webp 1600w" sizes="(max-width: 900px) 100vw, 40vw" width="1600" height="2400" loading="lazy" alt="Van Cleef &amp; Arpels Zodiaque necklace"><figcaption>Example piece: Van Cleef &amp; Arpels</figcaption></figure>
     </section>
 
-    <section class="split split--stack" id="group" aria-labelledby="group-title">
+    <section class="split split--stack co-group" id="group" aria-labelledby="group-title">
       <div class="split__side"><h2 id="group-title">Group companies</h2><p class="lead">abby Inc. is part of abby GROUP. Each is a separate legal entity.</p></div>
       <ul class="group">
         <li><h3>abby Inc.</h3><p class="group__biz">Reuse</p><p>Selling and buying branded jewellery.</p></li>
@@ -130,7 +124,7 @@
       <p class="group__more"><a class="link" href="https://abbygroup-inc.com/" rel="noopener">Visit abby GROUP</a></p>
     </section>
 
-    <section class="split" aria-labelledby="access-title">
+    <section class="split" id="access" aria-labelledby="access-title">
       <div class="split__side"><h2 id="access-title">Access</h2></div>
       <div class="offices">
         <p class="offices__note">Visits are by appointment only. Please arrange a time by phone, LINE or form first. We will tell you where to come when you book.</p>
