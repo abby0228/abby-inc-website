@@ -365,11 +365,12 @@ a.pcard__cat { display: inline-flex; align-items: center; min-height: 44px; marg
 .figures p { display: grid; grid-template-rows: auto 1fr; gap: 10px; padding: clamp(22px, 2.2vw, 30px) 0; }
 .figures p:last-child { padding-left: calc(var(--col) - 24px); }
 .figures__label { font-size: 14px; line-height: 1.6; color: var(--grey); }
+.figures p { padding-block: clamp(26px, 2.6vw, 38px); }
 .figures__num, .figures__types { align-self: end; }
 .figures__num { display: flex; align-items: baseline; gap: .2em; font-family: var(--f-display); color: var(--black); white-space: nowrap; }
-.figures__num b { font-weight: 400; font-size: clamp(27px, 2.3vw, 34px); line-height: 1.1; letter-spacing: .01em; font-feature-settings: "palt"; font-variant-numeric: lining-nums; }
-.figures__num i { font-style: normal; font-size: clamp(14px, 1.1vw, 16px); letter-spacing: .04em; }
-.figures__types { display: flex; flex-wrap: wrap; gap: 2px .9em; font: 400 clamp(16px, 1.3vw, 19px)/1.5 var(--f-display); letter-spacing: .04em; color: var(--black); font-feature-settings: "palt"; }
+.figures__num b { font-weight: 400; font-size: clamp(38px, 3.6vw, 52px); line-height: 1.1; letter-spacing: .01em; font-feature-settings: "palt"; font-variant-numeric: lining-nums; }
+.figures__num i { font-style: normal; font-size: clamp(16px, 1.35vw, 19px); letter-spacing: .04em; }
+.figures__types { display: flex; flex-wrap: wrap; gap: 2px .9em; font: 400 clamp(18px, 1.6vw, 23px)/1.5 var(--f-display); letter-spacing: .04em; color: var(--black); font-feature-settings: "palt"; }
 @media (max-width: 900px) {
   .figures { grid-template-columns: 1fr 1fr; gap: 0 24px; }
   .figures p:last-child { grid-column: 1 / -1; padding-left: 0; border-top: 1px solid var(--line); }
@@ -738,6 +739,10 @@ main { padding-bottom: var(--space); }
 .ig-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; }
 .ig-grid__play { position: absolute; top: 10px; right: 10px; border: solid transparent; border-width: 7px 0 7px 12px; border-left-color: #fff; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .5)); } /* taste-skill-ignore: legibility on photos */
 @media (max-width: 860px) { .ig-accounts { grid-template-columns: 1fr; } }
+.ig-home { display: grid; grid-template-columns: calc((100% - var(--col)) * 5 / 12) minmax(0, 1fr); gap: 16px var(--col); padding-block: var(--space); }
+.ig-home .sec-head p { max-width: 22em; margin-top: 20px; }
+.ig-home .ig-accounts { margin-top: 0; }
+@media (max-width: 900px) { .ig-home { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
 
 /* ---------- footer ---------- */
 .site-footer { padding-block: clamp(64px, 7vw, 104px) 32px; background: var(--black); color: var(--on-black); }
