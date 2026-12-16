@@ -898,3 +898,14 @@ html[lang="en"] .loop__node .loop__long { font-size: 18px; }
   .home .news__main .news__list .link { grid-column: 1; grid-row: 5; }
   .home .news__main :is(.pcard__pic, .news__media) { grid-column: 2; grid-row: 1 / span 3; }
 }
+
+/* ---------- home: one type scale ----------
+ * 13 labels · 15 small text · 16 body · 19 names · 23 small headings · 28 headings in a section · 36 section titles · 50 title.
+ * Sizes that were a pixel apart (14/15, 17/16, 18/19/21, 26/27/28) are merged; inner pages keep their own small sizes. */
+.home :is(.mvv--home :is(.mvv__main, .mvv__sub) > p:last-child, .news__main .pcard__lead, .news__main .news__list h3 + p, .news__main :is(.news__label, .pcard__cat), .news__main .news__list .link, .news__main .news__when span, .figures__label, p.small, .tile__spec, .ig-account__head p) { font-size: 15px; }
+.home .news__main :is(.news__list h3, .pcard__title) { font-size: 16px; }
+.ig-account__name { font-size: 19px; }
+.site-footer h2 { font-size: 19px; }
+@media (min-width: 901px) {
+  .home .services h3, .home .mvv--home h3, .home .mvv--home .mvv__main h3, .home .mvv--home .mvv__sub h3 { font-size: clamp(22px, 2vw, 28px); }
+}
