@@ -6,11 +6,10 @@
 
 ## 📋 プロジェクト概要
 
-株式会社abbyの公式コーポレートサイト。リユース事業と人材ソリューション事業を展開する企業のウェブサイトです。
+株式会社abbyの公式コーポレートサイト。ブランドジュエリーの販売・買取（リユース事業）を行う企業のウェブサイトです。
 
 ### 🏢 事業内容
 - **リユース事業**: ジュエリー・時計・ブランド品の買取・卸販売
-- **人材ソリューション事業**: 営業支援・人材採用・教育
 
 ## 🎨 デザインコンセプト
 
@@ -28,17 +27,13 @@
 ├── index.html                    # 企業トップページ（タイピングアニメーション）
 ├── css/
 │   ├── corporate.css            # トップページ用CSS
-│   ├── sales-support.css        # 営業支援ページ用CSS
 │   └── style.css                # リユース事業ページ用CSS
 ├── js/
 │   ├── handwriting.js           # タイピングアニメーションJS
 │   └── image-debug.js           # 画像デバッグ用
 ├── images/
-│   ├── business-growth-team.png # 人材ソリューションイラスト
 │   ├── reuse-consultation.png   # リユース事業イラスト
 │   └── kpi-illustration.png     # KPIイラスト
-├── sales-support/               # 営業支援ページディレクトリ
-│   ├── index.html              # 営業支援トップ
 │   ├── inquiry.html            # お問い合わせフォーム
 │   ├── privacy.html            # プライバシーポリシー
 │   └── tokusho.html            # 特定商取引法表記
@@ -54,11 +49,6 @@
 - **レスポンシブデザイン**: PC・タブレット・スマホ対応
 - **統一されたボタン高さ**: Flexboxによるカード内ボタンの位置統一
 
-### 📄 営業支援ページ（sales-support/）
-- **サービス一覧**: 営業支援、組織立ち上げ、人材育成、KPI設計
-- **対応業界**: IT・SaaS・通信・EC など12業界
-- **選ばれる理由**: 3つの強み（一気通貫サポート、実績、柔軟対応）
-- **お問い合わせフォーム**: Formspree連携、カスタムラジオボタン
 
 ### 📝 法的ページ
 - **プライバシーポリシー**: 個人情報保護方針の詳細
@@ -158,7 +148,7 @@ https://preview-{project-id}.gensparkspace.com
 ### 2026-08-07
 - 初期リリース
 - コーポレートサイト構築
-- リユース事業・営業支援ページ作成
+- リユース事業ページ作成
 
 ## 📄 ライセンス
 
@@ -167,6 +157,4 @@ https://preview-{project-id}.gensparkspace.com
 ## 🔗 関連リンク
 
 - [会社概要](https://99259f27-885b-43f2-b00a-0973f87928ef.vip.gensparksite.com/#company)
-- [営業支援サービス](https://99259f27-885b-43f2-b00a-0973f87928ef.vip.gensparksite.com/sales-support/)
 - [リユース事業](https://99259f27-885b-43f2-b00a-0973f87928ef.vip.gensparksite.com/reuse/)
-- [お問い合わせ](https://99259f27-885b-43f2-b00a-0973f87928ef.vip.gensparksite.com/sales-support/inquiry.html)

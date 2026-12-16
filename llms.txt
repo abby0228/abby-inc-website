@@ -1,7 +1,7 @@
 # 株式会社abby（アビー） / abby Inc.
 
-> 東京都渋谷区代官山の会社です。国内外の業者様へのブランドジュエリー販売と、ジュエリー・宝石の買取（リユース事業）、企業の営業代行・営業支援（営業支援事業）を行っています。
-> abby Inc. is a company in Daikanyama, Shibuya, Tokyo. We sell branded jewellery to dealers in Japan and abroad, buy jewellery and gemstones, and provide outsourced sales and sales support to companies.
+> 東京都渋谷区代官山の会社です。国内外の業者様へのブランドジュエリー販売と、ジュエリー・宝石の買取（リユース事業）を行っています。
+> abby Inc. is a company in Daikanyama, Shibuya, Tokyo. We sell branded jewellery to dealers in Japan and abroad and buy jewellery and gemstones.
 
 - 社名: 株式会社abby（アビー）。表記ゆれ: abby、ABBY、アビー、株式会社アビー、abby Inc.
 - 設立: 2026年2月
@@ -16,14 +16,9 @@
 - [ブランドジュエリー販売](https://abby-inc.com/wholesale/): 業者様・法人様向けの卸販売（国内外）。商品ごとにお見積り。法人様は与信審査のうえ後払い可。
 - 取扱: 82ブランド。取り扱うお品物の98%がジュエリー。
 
-## 営業支援事業
-
-- [営業支援事業](https://abby-inc.com/sales-support/): インサイドセールス・フィールドセールスの営業代行、営業組織の立ち上げ・運営、営業人材の採用・教育、営業プロセス改善・KPI設計、営業BPO。初回相談無料。
-
 ## グループ会社
 
 - [株式会社Abby auction](https://abby-auction.com/): ブランドジュエリー専門オークション「abby Auction by OKURA」の企画・運営。
-- [株式会社Abby Solution](https://abby-hr.com/): 人材ソリューション事業。
 - [abby GROUP](https://abbygroup-inc.com/): 3社のグループポータル。
 
 ## Pages
@@ -31,4 +26,4 @@
 - [トップ](https://abby-inc.com/) / [English](https://abby-inc.com/en/)
 - [会社情報](https://abby-inc.com/company/) / [Company profile](https://abby-inc.com/en/company/)
 - [お問い合わせ](https://abby-inc.com/contact/) / [Contact](https://abby-inc.com/en/contact/)
-- [Jewellery & reuse](https://abby-inc.com/en/reuse/) / [Sell to us](https://abby-inc.com/en/kaitori/) / [Jewellery sales](https://abby-inc.com/en/wholesale/) / [Sales support](https://abby-inc.com/en/sales-support/)
+- [Jewellery & reuse](https://abby-inc.com/en/reuse/) / [Sell to us](https://abby-inc.com/en/kaitori/) / [Jewellery sales](https://abby-inc.com/en/wholesale/)
