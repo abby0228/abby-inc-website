@@ -90,13 +90,13 @@
       var kind = KINDS[v('kind')], a = day(n('start')), b = n('end') ? day(n('end')) : a, link = v('link');
       if (!kind || !v('title') || !a || !b || b.iso < a.iso) return;
       if (link && !/^https:\/\/[^\s"<>]+$/.test(link)) return;
-      var title = EN ? v('titleEn') : v('title');
-      if (!title) return; // no English title: not on the English page
+      // no English title: the English page shows the Japanese one, marked as Japanese, so both lists match
+      var ja = EN && !v('titleEn'), title = EN && !ja ? v('titleEn') : v('title');
       var event = !!kind[1], time = n('time'), stays = !event && !n('end');
       var end = stays ? '' : b.iso + 'T' + (event ? closing(time) : '23:59') + ':00+09:00';
       if (end && now > Date.parse(end)) return;
       list.push({ event: event, iso: a.iso, start: event ? a.iso + 'T00:00:00+09:00' : '', end: end, label: EN ? kind[0] : v('kind'),
-        when: dates(a, v('kind') === 'お知らせ' ? a : b, event || v('kind') === '休業'), time: timeText(time), title: title, text: EN ? v('textEn') : v('text'), link: link, media: r['画像・動画'] || [] });
+        when: dates(a, v('kind') === 'お知らせ' ? a : b, event || v('kind') === '休業'), time: timeText(time), title: title, ja: ja, text: EN && !ja ? v('textEn') : v('text'), link: link, media: r['画像・動画'] || [] });
     });
     // events first, soonest first; then other news, newest first
     return list.sort(function (x, y) { return x.event !== y.event ? (x.event ? -1 : 1) : x.event ? (x.iso < y.iso ? -1 : 1) : (x.iso > y.iso ? -1 : 1); }).slice(0, 6);
@@ -117,8 +117,8 @@
       when.appendChild(el('b', '', n.when));
       if (n.time) when.appendChild(el('span', '', n.time));
       div.appendChild(el('p', 'news__label', n.label));
-      div.appendChild(el('h3', '', n.title));
-      if (n.text) div.appendChild(el('p', '', n.text));
+      var h3 = el('h3', '', n.title); if (n.ja) h3.lang = 'ja'; div.appendChild(h3);
+      if (n.text) { var tx = el('p', '', n.text); if (n.ja) tx.lang = 'ja'; div.appendChild(tx); }
       if (n.link) { var a = el('a', 'link', EN ? 'See details' : '詳しく見る'); a.href = n.link; a.rel = 'noopener'; a.setAttribute('aria-label', a.textContent + (EN ? ': ' : '：') + n.title); div.appendChild(a); }
       li.appendChild(when); li.appendChild(div);
       if (n.media.length) li.appendChild(pictures(n)); ul.appendChild(li);

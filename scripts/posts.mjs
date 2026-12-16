@@ -19,6 +19,7 @@ export const KINDS = Object.fromEntries(CATS.map(([, ja, en]) => [ja, en]));
 const SLUG = Object.fromEntries(CATS.map(([s, ja]) => [ja, s]));
 const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+export const MODAL = '/assets/js/news-modal.js?v=m1'; // articles open over the list (archive and homepage)
 const PER_PAGE = 12; // the archive shows this many, then もっと見る
 
 // a file name in assets/img/posts/ (articles typed in _partials/posts.json) or a full address (articles from the sheet)
@@ -119,7 +120,7 @@ ${MARK}
 <meta name="twitter:card" content="summary_large_image">
 <!-- @head --><!-- /@head -->
 <link rel="stylesheet" href="/assets/css/news-fonts.css">
-${ld.map(x => `<script type="application/ld+json">\n${JSON.stringify(x)}\n</script>`).join('\n')}${script ? `\n<script src="${script}" defer></script>` : ''}
+${ld.map(x => `<script type="application/ld+json">\n${JSON.stringify(x)}\n</script>`).join('\n')}${[].concat(script || []).map(src => `\n<script src="${src}" defer></script>`).join('')}
 </head>
 <body class="posts">
 <!-- @header --><!-- /@header -->
@@ -148,7 +149,7 @@ function listPage(posts, en) {
     title: en ? 'News｜abby Inc.' : 'お知らせ・ニュース｜株式会社abby',
     desc: en ? 'News from abby Inc.: company news, auctions, press and events.' : '株式会社abbyのお知らせ・ニュース。会社情報、事業活動、オークション、メディア掲載、イベントなどをお伝えします。',
     ld: [crumbsLd([[HOME(en), pre + '/'], [NAME(en), url]])],
-    script: '/assets/js/news-archive.js?v=a1',
+    script: ['/assets/js/news-archive.js?v=a2', MODAL],
     body: `  <div class="wrap archive">
     ${crumbsNav(en, [[HOME(en), pre + '/'], [NAME(en), url]])}
     <header class="archive__head">

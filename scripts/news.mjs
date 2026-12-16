@@ -2,7 +2,7 @@
 // お知らせ / News section. Used by build.mjs. assets/js/news.js later swaps the dated list for the sheet's.
 import fs from 'node:fs';
 import path from 'node:path';
-import { latestHtml } from './posts.mjs';
+import { latestHtml, MODAL } from './posts.mjs';
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const WD = { ja: ['日', '月', '火', '水', '木', '金', '土'], en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] };
@@ -37,7 +37,7 @@ export function newsHtml(root, en, now = new Date()) {
     dateText(n, en);
     if (n.until) day(n.until, n.title);
   }
-  const live = items.filter(n => t(n, 'title') && (!endsAt(n) || new Date(endsAt(n)) > now));
+  const live = items.filter(n => (!endsAt(n) || new Date(endsAt(n)) > now));
   // events first, soonest first; then other news, newest first
   live.sort((a, b) => a.start && b.start ? a.start.localeCompare(b.start) : a.start ? -1 : b.start ? 1 : b.date.localeCompare(a.date));
   const latest = latestHtml(root, en);
@@ -46,12 +46,13 @@ export function newsHtml(root, en, now = new Date()) {
   const list = live.length ? `<ul class="news__list">
 ${live.map(n => {
     const time = t(n, 'time') || n.time;
+    const ja = en && !n.title_en; // no English yet: shown in Japanese, so both languages list the same notices
     const at = [n.start && `data-start="${n.start}T00:00:00+09:00"`, endsAt(n) && `data-end="${endsAt(n)}"`].filter(Boolean).join(' ');
     return `      <li${at ? ' ' + at : ''}>
         <p class="news__when"><b>${dateText(n, en)}</b>${time ? `<span>${esc(time)}</span>` : ''}</p>
         <div>
           <p class="news__label">${esc(t(n, 'label') || n.label)}</p>
-          <h3>${esc(t(n, 'title'))}</h3>${t(n, 'text') ? `\n          <p>${esc(t(n, 'text'))}</p>` : ''}${n.link ? `\n          <a class="link" href="${esc(n.link)}"${/^https?:/.test(n.link) ? ' rel="noopener"' : ''}>${esc(t(n, 'link_text') || (en ? 'See details' : '詳しく見る'))}</a>` : ''}
+          <h3${ja ? ' lang="ja"' : ''}>${esc(ja ? n.title : t(n, 'title'))}</h3>${(ja ? n.text : t(n, 'text')) ? `\n          <p${ja ? ' lang="ja"' : ''}>${esc(ja ? n.text : t(n, 'text'))}</p>` : ''}${n.link ? `\n          <a class="link" href="${esc(n.link)}"${/^https?:/.test(n.link) ? ' rel="noopener"' : ''}>${esc(t(n, 'link_text') || (en ? 'See details' : '詳しく見る'))}</a>` : ''}
         </div>
       </li>`;
   }).join('\n')}
@@ -62,5 +63,6 @@ ${live.map(n => {
     <div class="news__main">
       ${[list, latest, all].filter(Boolean).join('\n      ')}
     </div>
-  </section>`;
+  ${latest ? `<script src="${MODAL}" defer></script>
+    ` : ''}</section>`;
 }
