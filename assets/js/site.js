@@ -135,7 +135,7 @@
   });
 })();
 
-// past pieces: four at first, the rest on request
+// past pieces: one row at first (six, four on a phone), the rest on request
 (function () {
   var box = document.querySelector('.past-more');
   if (!box) return;
@@ -144,8 +144,9 @@
   b.textContent = document.documentElement.lang === 'en' ? 'Show more' : 'もっと見る';
   b.addEventListener('click', function () {
     var y = window.scrollY;
+    var shown = [].filter.call(box.children, function (t) { return t.offsetParent; }).length;
     box.classList.add('is-open');
-    var rest = [].slice.call(box.children, 4);
+    var rest = [].slice.call(box.children, shown);
     rest.forEach(function (t) { if (t.animate) t.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: 'ease-out' }); });
     b.remove();
     rest[0].tabIndex = -1; rest[0].focus({ preventScroll: true });
