@@ -30,27 +30,32 @@ publishes. With no notices, the section hides. Use only dates that have been ann
 
 Next auction: the dates are on https://abby-auction.com/auction and @abby_auction (viewing 13–15, auction on the 16th each month; check before adding).
 
-## News and blog posts (/news/)
+## News articles (/news/, お知らせ・ニュース)
 
-Each post gets its own page under /news/ (and /en/news/ when the English columns are filled in). The top page's news list links to it.
+Each article gets its own page under /news/ (and /en/news/ when the English columns are filled in). /news/ lists them all, newest first, with category buttons, a year menu and a search box; 12 at a time, then もっと見る. The homepage お知らせ shows the upcoming dates from the お知らせ tab as short lines, then the 3 latest articles and すべてのお知らせを見る. The header has お知らせ / News.
 
-**Normal way: the sheet tab 記事** (same spreadsheet). One row per post.
+**Normal way: the sheet tab 記事** (same spreadsheet). One row per article.
 
-1. Fill in 日付, 種類 (お知らせ, メディア掲載, イベント, オークション, ブログ), タイトル and 本文. Each line break in 本文 starts a new paragraph. 一覧の説明 is the short line in the list; left empty, the first paragraph is used.
-2. 写真・動画: Google Drive links, one per line, up to 8, each shared with "Anyone with the link". 写真の説明: one line per photo or video, in the same order (it is read aloud to blind visitors and shown to Google).
-3. リンク / リンクの文字: an optional https link to an article or page, and the words on its button.
-4. English columns are optional. Without 英語タイトル and 英語本文 the post is Japanese only.
-5. Check that 確認 says OK, then set 表示 to はい. At the next run (about twice a day, or at once with Run workflow) the post is on the site.
+1. Fill in 日付, 種類 and タイトル and 本文. 種類 is one of 会社情報, 事業活動, オークション, メディア掲載, イベント, 業界情報 (a category with no articles has no button on /news/). Each line break in 本文 starts a new paragraph; a line starting with ■ becomes a small heading. 一覧の説明 is the short line in lists and under the title; left empty, the first paragraph is used.
+2. 写真・動画: Google Drive links, one per line, up to 8, each shared with "Anyone with the link". 写真の説明: one line per photo or video, in the same order (it is read aloud to blind visitors and shown to Google). The first photo is the article's large picture. 一覧の写真: the number of the photo to show in lists (empty = the first).
+3. リンク / リンクの文字: one or more https links, one per line, and the words on their buttons in the same order.
+4. English columns are optional. Without 英語タイトル and 英語本文 the article is Japanese only; its English switch then goes to the English news list.
+5. SEOタイトル / SEO説明 (and the English ones) are optional words for Google and link previews. Empty = the title and 一覧の説明.
+6. Check that 確認 says OK, then set 表示 to はい. At the next run (about twice a day, or at once with Run workflow) the article is on the site.
 
-- ページ名 is made by the sheet (date-number). Changing the date of a published post changes its address, so old links stop working.
+- **Scheduled:** a row set to はい with a later 日付 shows 確認 "OK（予約）" and waits in the sheet; it is copied at the first run on or after that day (Japan time). The time of day cannot be chosen. Until then nothing of it is in the public code.
+- **Drafts:** 表示 いいえ. There is no private preview: this site and its code are public, so a preview page could be found before approval.
+- ページ名 is made by the sheet (date-number). Changing the date of a published article changes its address, so old links stop working.
 - Photos: no price tags, item numbers, serial numbers or people's faces. Figures, results and news about other companies need the CEO's check first. No prices, costs or customer details.
-- A row with a problem is left out and the run log says which row and why; the other posts still publish. If the tab cannot be read at all, the posts stay as they were and the run is marked failed.
-- Setting 表示 back to いいえ, or deleting the row, removes the post and its pictures at the next run.
+- A row with a problem is left out and the run log says which row and why; the other articles still publish. If the tab cannot be read at all, the articles stay as they were and the run is marked failed.
+- Setting 表示 back to いいえ, or deleting the row, removes the article and its pictures at the next run.
 - The tab's address is the GitHub secret `POSTS_SHEET` (Publish to web → 記事 → CSV). Never write it in a file.
 
-**Fixed posts:** the first posts live in `_partials/posts.json` (pictures in `assets/img/posts/`). Edit there and run `node scripts/build.mjs`. A sheet row may not reuse one of their page names.
+Each article page has: breadcrumb, category (links to the filtered list), date, main picture, text, link buttons, videos and more photos, 前の記事 / 次の記事, and up to 3 related articles (same category first). For Google: canonical address, NewsArticle data (Article for events), breadcrumb data, Open Graph and Twitter cards, and the sitemap.
 
-Post pages load `assets/css/news-fonts.css`, which covers common kanji, so new posts need no font step. A rare kanji shows in the phone's own font.
+**Fixed articles:** the first five live in `_partials/posts.json` (pictures in `assets/img/posts/`; the notes at its top list every field). Edit there and run `node scripts/build.mjs`. A sheet row may not reuse one of their page names.
+
+Article pages and the homepage cards load `assets/css/news-fonts.css`, which covers common kanji, so new articles need no font step. A rare kanji shows in the phone's own font.
 
 ## Company details (phone, address, hours, licence)
 

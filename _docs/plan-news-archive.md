@@ -1,6 +1,6 @@
 # Plan: news archive and article pages (お知らせ・ニュース)
 
-16 Dec 2026. Plan only; nothing built yet. Nothing goes live without the owner's yes.
+16 Dec 2026. Built and tested locally with the four proposals accepted (commit 1414070 and after); not published. Nothing goes live without the owner's yes.
 
 ## 1. What exists today (audit)
 
