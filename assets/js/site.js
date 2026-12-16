@@ -154,6 +154,12 @@
   box.nextElementSibling.prepend(b);
 })();
 
+// news and blog videos: play silently while on screen, unless the visitor asked for less motion (they keep their own controls)
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  var vio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.preload = 'auto'; e.target.play().catch(function () {}); } else e.target.pause(); }); }, { threshold: .4 });
+  document.querySelectorAll('video[data-loop]').forEach(function (v) { vio.observe(v); });
+}
+
 // news: mark what is on now, take down what has ended (dates are Japan time)
 window.abbyMarkNews = function () {
   var box = document.querySelector('.news');
@@ -171,7 +177,7 @@ window.abbyMarkNews = function () {
 };
 window.abbyMarkNews();
 if (document.body.classList.contains('home')) { // the team's news sheet
-  var ns = document.createElement('script'); ns.src = '/assets/js/news.js?v=c8'; ns.defer = true; document.head.appendChild(ns);
+  var ns = document.createElement('script'); ns.src = '/assets/js/news.js?v=c9'; ns.defer = true; document.head.appendChild(ns);
 }
 
 // pictures and videos: no right-click or long-press menu and no dragging, so they are not saved by the usual ways

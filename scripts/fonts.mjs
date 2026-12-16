@@ -1,4 +1,5 @@
 // Makes the small web fonts in assets/fonts/ that hold only the characters this site uses.
+// The news and blog pages (news/) are left out: they load assets/css/news-fonts.css, which has every everyday character.
 // Run it when build.mjs says characters are missing:  node scripts/fonts.mjs   (needs internet; fonts come from Google Fonts, OFL licence)
 //   --check  only lists missing characters, downloads nothing
 import fs from 'node:fs';
@@ -12,7 +13,7 @@ const rd = f => fs.readFileSync(path.join(root, f), 'utf8');
 
 function pages(dir = root) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => {
-    if (/^[._]/.test(e.name) || ['node_modules', 'scripts', 'assets'].includes(e.name)) return [];
+    if (/^[._]/.test(e.name) || ['node_modules', 'scripts', 'assets', 'news'].includes(e.name)) return [];
     const p = path.join(dir, e.name);
     return e.isDirectory() ? pages(p) : e.name.endsWith('.html') ? [p] : [];
   });

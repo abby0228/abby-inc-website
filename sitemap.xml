@@ -192,4 +192,28 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://abby-inc.com/en/tokusho/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://abby-inc.com/tokusho/"/>
   </url>
+  <url><loc>https://abby-inc.com/news/</loc><lastmod>2026-12-16</lastmod>
+    <image:image><image:loc>https://abby-inc.com/assets/img/posts/ijt-booth.jpg</image:loc></image:image></url>
+  <url><loc>https://abby-inc.com/news/first-abby-auction-results/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://abby-inc.com/news/ijt-autumn-2026/</loc><lastmod>2026-12-16</lastmod>
+    <image:image><image:loc>https://abby-inc.com/assets/img/posts/ijt-booth.jpg</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/posts/ijt-brooch.jpg</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/posts/ijt-brooch-2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/posts/ijt-hermes.jpg</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/posts/ijt-hermes-watch.jpg</image:loc></image:image></url>
+  <url><loc>https://abby-inc.com/news/reuse-keizai-shimbun/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://abby-inc.com/en/news/</loc><lastmod>2026-12-16</lastmod>
+    <image:image><image:loc>https://abby-inc.com/assets/img/posts/ijt-booth.jpg</image:loc></image:image></url>
+  <url><loc>https://abby-inc.com/en/news/first-abby-auction-results/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://abby-inc.com/en/news/ijt-autumn-2026/</loc><lastmod>2026-12-16</lastmod>
+    <image:image><image:loc>https://abby-inc.com/assets/img/posts/ijt-booth.jpg</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/posts/ijt-brooch.jpg</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/posts/ijt-brooch-2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/posts/ijt-hermes.jpg</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/posts/ijt-hermes-watch.jpg</image:loc></image:image></url>
+  <url><loc>https://abby-inc.com/en/news/reuse-keizai-shimbun/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://abby-inc.com/news/results-fy2026-09/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://abby-inc.com/en/news/results-fy2026-09/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://abby-inc.com/news/okura-alliance/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://abby-inc.com/en/news/okura-alliance/</loc><lastmod>2026-12-16</lastmod></url>
 </urlset>

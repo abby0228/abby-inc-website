@@ -39,6 +39,7 @@ export function newsHtml(root, en, now = new Date()) {
   // events first, soonest first; then other news, newest first
   live.sort((a, b) => a.start && b.start ? a.start.localeCompare(b.start) : a.start ? -1 : b.start ? 1 : b.date.localeCompare(a.date));
   if (!live.length) return '';
+  const all = `<a class="link news__all" href="${en ? '/en' : ''}/news/">${en ? 'All news' : 'お知らせ・ブログ一覧'}</a>`;
   return `<section class="news wrap" aria-labelledby="news-title">
     <h2 id="news-title">${en ? 'News' : 'お知らせ'}</h2>
     <ul class="news__list">
@@ -54,5 +55,6 @@ ${live.map(n => {
       </li>`;
   }).join('\n')}
     </ul>
+    ${all}
   </section>`;
 }

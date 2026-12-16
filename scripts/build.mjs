@@ -7,6 +7,7 @@ import { execFileSync } from 'node:child_process';
 import { missing } from './fonts.mjs';
 import { newsHtml } from './news.mjs';
 import { applyCompany } from './company.mjs';
+import { buildPosts } from './posts.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const read = n => fs.readFileSync(path.join(root, '_partials', n + '.html'), 'utf8').trim();
@@ -19,6 +20,9 @@ const SITE = 'https://abby-inc.com';
   const { changedFiles, places } = result;
   if (changedFiles) console.log(`company details: ${Object.entries(places).map(([k, n]) => `${k} ${n}`).join(', ') || 'opening hours'} (${changedFiles} file(s))`);
 }
+// news and blog pages (_partials/posts.json), made before the shared parts are filled in below
+let postUrls = [];
+try { const r = buildPosts(root); postUrls = r.urls; if (r.written) console.log(`news and blog: ${r.written} page(s) written`); } catch (e) { console.error(e.message + '\nNothing else was changed.'); process.exit(1); }
 const links = JSON.parse(fs.readFileSync(path.join(root, '_partials', 'links.json'), 'utf8'));
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const related = [links.b2b, ...links.sites].filter(l => l && l.url);
@@ -93,6 +97,9 @@ console.log(`updated ${changed} page(s)`);
   let sm = fs.readFileSync(smPath, 'utf8');
   if (!sm.includes('xmlns:image=')) sm = sm.replace('<urlset ', '<urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" ');
   sm = sm.replace(/\n    <image:image>.*?<\/image:image>/g, '');
+  // news pages: add new ones, drop removed ones
+  sm = sm.replace(/\n  <url><loc>https:\/\/abby-inc\.com((?:\/en)?\/news\/[^<]*)<\/loc>[^\n]*/g, (m, u) => postUrls.includes(u) ? m : '');
+  for (const u of postUrls) if (!sm.includes(`<loc>${SITE}${u}</loc>`)) sm = sm.replace('</urlset>', `  <url><loc>${SITE}${u}</loc></url>\n</urlset>`);
   // images go after <lastmod>, as the sitemap schema requires
   // lastmod: the day the page, the shared CSS or the partials last changed in git; today if there are unsaved changes
   const today = new Date().toISOString().slice(0, 10);
@@ -110,7 +117,7 @@ console.log(`updated ${changed} page(s)`);
     if (!fs.existsSync(file)) return m;
     m = `<url><loc>${SITE}${url}</loc><lastmod>${latest(changedOn(rel), shared)}</lastmod>`;
     const html = fs.readFileSync(file, 'utf8');
-    const srcs = [...new Set([...html.matchAll(/<img[^>]*src="(\/assets\/img\/(?:(?:products|photos)\/[^"]+|brand\/cat-large\.webp))"/g)].map(x => x[1]))];
+    const srcs = [...new Set([...html.matchAll(/<img[^>]*src="(\/assets\/img\/(?:(?:products|photos|posts)\/[^"]+|brand\/cat-large\.webp))"/g)].map(x => x[1]))];
     return m + srcs.map(s => `\n    <image:image><image:loc>${SITE}${s}</image:loc></image:image>`).join('');
   });
   fs.writeFileSync(smPath, sm);

@@ -122,7 +122,8 @@
       li.appendChild(when); li.appendChild(div);
       if (n.media.length) li.appendChild(pictures(n)); ul.appendChild(li);
     });
-    box.appendChild(h2); box.appendChild(ul);
+    var all = el('a', 'link news__all', EN ? 'All news' : 'お知らせ・ブログ一覧'); all.href = (EN ? '/en' : '') + '/news/';
+    box.appendChild(h2); box.appendChild(ul); box.appendChild(all);
     if (old) old.replaceWith(box); else if (hero) hero.after(box); else return;
     if (window.abbyMarkNews) window.abbyMarkNews();
     if (!document.getElementById('news-fonts')) { // characters the site did not use before
