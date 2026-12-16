@@ -169,24 +169,14 @@
      "alt_en": "A display case at the 1st abby auction, with jewellery and our company poster"
     },
     {
-     "src": "/assets/img/posts/auction1-brooch.jpg",
-     "alt": "ダイヤモンドの花のブローチ",
-     "alt_en": "Diamond flower brooch"
-    },
-    {
-     "src": "/assets/img/posts/auction1-brooch-2.jpg",
-     "alt": "ダイヤモンドの花のブローチ（別の角度）",
-     "alt_en": "Diamond flower brooch, another angle"
-    },
-    {
      "src": "/assets/img/posts/auction1-hermes.jpg",
      "alt": "エルメスのボックスに置いたチェーンと腕時計",
-     "alt_en": "Chains and a watch on a Hermès box"
+     "alt_en": "Diamond flower brooch"
     },
     {
      "src": "/assets/img/posts/auction1-hermes-watch.jpg",
      "alt": "エルメスのゴールドの腕時計",
-     "alt_en": "Gold Hermès watch"
+     "alt_en": "Diamond flower brooch, another angle"
     }
    ],
    "videos": [
@@ -194,13 +184,13 @@
      "src": "/assets/img/posts/auction1-video-1.mp4",
      "poster": "/assets/img/posts/auction1-video-1.jpg",
      "label": "展示ケースの動画（ブレスレット、ブローチ、エルメスのチェーン）",
-     "label_en": "Video of the display case: bracelets, a brooch and Hermès chains"
+     "label_en": "Chains and a watch on a Hermès box"
     },
     {
      "src": "/assets/img/posts/auction1-video-2.mp4",
      "poster": "/assets/img/posts/auction1-video-2.jpg",
      "label": "展示ケースの動画（ネックレスとエルメスのボックス）",
-     "label_en": "Video of the display case: necklaces and a Hermès box"
+     "label_en": "Gold Hermès watch"
     }
    ],
    "from": "sheet",
