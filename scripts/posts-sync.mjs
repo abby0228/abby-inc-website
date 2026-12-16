@@ -13,11 +13,22 @@ import { KINDS } from './posts.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'assets', 'posts');
 const PREFIX = '/assets/posts/';
-const MAX_MEDIA = 8;
+const MAX_MEDIA = 10;
 // The columns, for reference (found by their heading, so their order may change). Optional: 一覧の写真 and the SEO columns.
 // '表示', '日付', '種類', 'タイトル', '一覧の説明', '本文', '写真・動画', '写真の説明', 'リンク', 'リンクの文字',
 // '英語タイトル', '英語の説明', '英語本文', '英語の写真の説明', '英語のリンクの文字', 'ページ名', '確認',
-// '一覧の写真', 'SEOタイトル', 'SEO説明', '英語SEOタイトル', '英語SEO説明'
+// '一覧の写真', 'SEOタイトル', 'SEO説明', '英語SEOタイトル', '英語SEO説明', 'ページ名（指定）'
+// ページ名（指定）: a fixed address word for the row (keeps the address of an article that was online before).
+// 写真・動画 takes Google Drive links, or the name of a picture already on the site in assets/img/posts/
+// (for example auction1-case.jpg): edited photos are kept there, with price tags and faces taken out.
+const SITE_IMG = path.join(root, 'assets', 'img', 'posts');
+function sitePicture(name) {
+  if (!/^[a-z0-9][a-z0-9-]*\.(?:jpe?g|png|webp|mp4)$/i.test(name) || !fs.existsSync(path.join(SITE_IMG, name))) return null;
+  const base = name.replace(/\.[^.]+$/, ''), at = n => '/assets/img/posts/' + n;
+  if (/\.mp4$/i.test(name)) return fs.existsSync(path.join(SITE_IMG, base + '.jpg')) ? { video: at(name), big: at(base + '.jpg') } : null;
+  const small = base + '-s.jpg';
+  return { big: at(name), small: fs.existsSync(path.join(SITE_IMG, small)) ? at(small) : undefined };
+}
 
 // 2026/12/16, 2026-12-16 or 2026年12月16日 → 2026-12-16
 function day(s) {
@@ -52,9 +63,9 @@ export async function sync(text, { fixed = [] } = {}) {
     if (date > (process.env.POSTS_TODAY || new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10))) { notes.push(`row ${line} waits until its date`); continue; }
     if (!title || !body.length) { skip('title or text is empty'); continue; }
     if (!KINDS[kind]) { skip('種類 is not one of the list'); continue; }
-    let slug = get(row, 'ページ名').normalize('NFKC').trim().toLowerCase() || `${date}-${perDay[date]}`;
+    let slug = (get(row, 'ページ名（指定）').trim() || get(row, 'ページ名')).normalize('NFKC').trim().toLowerCase() || `${date}-${perDay[date]}`;
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) { skip('ページ名 is not usable'); continue; }
-    if (fixed.includes(slug) || posts.some(p => p.slug === slug)) { skip('ページ名 is already used by another post'); continue; }
+    if (posts.some(p => p.slug === slug)) { skip('ページ名 is already used by another post'); continue; }
     const urlsOut = get(row, 'リンク').split(/\s+/).filter(Boolean); // one link per line
     if (urlsOut.some(u => !/^https:\/\/[^\s"<>]+$/.test(u) || /^https:\/\/(?:drive|docs)\.google\.com\//.test(u))) { skip('a link is not a usable https:// address'); continue; }
 
@@ -65,10 +76,10 @@ export async function sync(text, { fixed = [] } = {}) {
     const photos = [], videos = [];
     let broken = false;
     for (const [n, u] of urls.entries()) {
-      const m = await media(u, out, PREFIX);
+      const m = sitePicture(u) || await media(u, out, PREFIX);
       if (!m || m.youtube) { broken = true; break; } // not shared, not a picture or video, or a YouTube link
       if (m.video) videos.push({ src: m.video, poster: m.big, label: alts[n], ...(altsEn[n] && { label_en: altsEn[n] }) });
-      else photos.push({ src: m.big, small: m.small, alt: alts[n], ...(altsEn[n] && { alt_en: altsEn[n] }) });
+      else photos.push({ src: m.big, ...(m.small && { small: m.small }), alt: alts[n], ...(altsEn[n] && { alt_en: altsEn[n] }) });
     }
     if (broken) { skip('a photo or video could not be used (is it shared with "anyone with the link"?)'); continue; }
     const coverText = get(row, '一覧の写真').normalize('NFKC').trim(), cover = +coverText;

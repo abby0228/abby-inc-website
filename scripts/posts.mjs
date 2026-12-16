@@ -35,7 +35,8 @@ export function loadPosts(root, { all = false } = {}) {
   const { posts: typed } = JSON.parse(fs.readFileSync(path.join(root, '_partials', 'posts.json'), 'utf8'));
   const sheetFile = path.join(root, 'assets', 'posts', 'posts.json');
   const sheet = fs.existsSync(sheetFile) ? JSON.parse(fs.readFileSync(sheetFile, 'utf8')).posts : [];
-  const posts = [...typed, ...sheet];
+  // a sheet row with the same page name replaces the article typed here (so one can move into the sheet without a gap)
+  const posts = [...typed.filter(p => !sheet.some(q => q.slug === p.slug)), ...sheet];
   const seen = new Set();
   for (const p of posts) {
     const where = p.title || p.slug || '(a post)';
