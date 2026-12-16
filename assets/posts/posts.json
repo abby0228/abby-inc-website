@@ -3,7 +3,7 @@
  "posts": [
   {
    "slug": "results-fy2026-09",
-   "date": "2026-09-30",
+   "date": "2026-12-16",
    "show": true,
    "kind": "会社情報",
    "title": "2026年9月期 決算実績のご報告",
@@ -17,7 +17,14 @@
     "今後とも株式会社abbyを何卒よろしくお願い申し上げます。",
     "株式会社abby　代表取締役　阿部 充"
    ],
-   "photos": [],
+   "photos": [
+    {
+     "src": "/assets/img/posts/results-fy2026-09.jpg",
+     "small": "/assets/img/posts/results-fy2026-09-s.jpg",
+     "alt": "2026年9月期 決算実績",
+     "alt_en": "Results for the year to September 2026"
+    }
+   ],
    "videos": [],
    "from": "sheet",
    "lead": "2026年9月期（第1期）の決算実績についてご報告いたします。",
@@ -44,7 +51,14 @@
     "業界紙のリユース経済新聞に、ブランドジュエリー専門のオークション「abbyオークション by OKURA」についての記事が掲載されました。",
     "記事の見出し：「ブランドジュエリー専門古物市、abbyがOKURAと共同開催」"
    ],
-   "photos": [],
+   "photos": [
+    {
+     "src": "/assets/img/posts/reuse-keizai-shimbun.jpg",
+     "small": "/assets/img/posts/reuse-keizai-shimbun-s.jpg",
+     "alt": "リユース経済新聞 掲載",
+     "alt_en": "Featured in Reuse Keizai Shimbun"
+    }
+   ],
    "videos": [],
    "from": "sheet",
    "links": [
@@ -59,6 +73,34 @@
     "Reuse Keizai Shimbun, a trade paper for the reuse industry, published an article about the abby Auction by OKURA, an auction for branded jewellery.",
     "The article is in Japanese."
    ]
+  },
+  {
+   "slug": "okura-alliance",
+   "date": "2026-10-10",
+   "show": true,
+   "kind": "オークション",
+   "title": "abbyオークション：株式会社OKURAが日本オークション協会とアライアンス契約を締結",
+   "text": [
+    "2026年10月10日、ブランドジュエリー専門のオークション「abbyオークション by OKURA」に関わる株式会社OKURAが、株式会社日本オークション協会（JWA）とアライアンス契約を締結しました。",
+    "第1回 abbyオークションは、2026年11月16日に開催予定です。"
+   ],
+   "photos": [
+    {
+     "src": "/assets/posts/1cea0967399d1256.jpg",
+     "small": "/assets/posts/8b2259879fbb5765.jpg",
+     "alt": "OKURA × abby AUCTION のアライアンスのポスター（日本オークション協会 JWA のマーク入り）",
+     "alt_en": "Poster for the alliance of OKURA and abby AUCTION, with the mark of the Japan Auction Association (JWA)"
+    }
+   ],
+   "videos": [],
+   "from": "sheet",
+   "lead": "abbyオークションに関わる株式会社OKURAと、株式会社日本オークション協会（JWA）とのアライアンス契約についてのお知らせです。",
+   "title_en": "abby auction: OKURA Inc. signs an alliance agreement with the Japan Auction Association",
+   "text_en": [
+    "On 10 October 2026, OKURA Inc., which takes part in the abby Auction by OKURA, an auction for branded jewellery, signed an alliance agreement with Japan Auction Association Inc. (JWA).",
+    "The first abby auction is planned for 16 November 2026."
+   ],
+   "lead_en": "OKURA Inc., which takes part in the abby auction, has signed an alliance agreement with Japan Auction Association Inc. (JWA)."
   },
   {
    "slug": "ijt-autumn-2026",
@@ -110,8 +152,8 @@
    ],
    "photos": [
     {
-     "src": "/assets/img/posts/first-auction-poster.jpg",
-     "small": "/assets/img/posts/first-auction-poster-s.jpg",
+     "src": "/assets/posts/d745b58522c5e384.jpg",
+     "small": "/assets/posts/39280847a0f58a99.jpg",
      "alt": "第1回 abbyオークション 開催結果のポスター。総出品数2,900点、出来高8億円",
      "alt_en": "Poster for the results of the 1st abby auction: 2,900 items offered, 800 million yen traded"
     },
