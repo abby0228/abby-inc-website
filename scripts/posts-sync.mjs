@@ -14,8 +14,10 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'assets', 'posts');
 const PREFIX = '/assets/posts/';
 const MAX_MEDIA = 8;
-const COLS = ['表示', '日付', '種類', 'タイトル', '一覧の説明', '本文', '写真・動画', '写真の説明', 'リンク', 'リンクの文字',
-  '英語タイトル', '英語の説明', '英語本文', '英語の写真の説明', '英語のリンクの文字', 'ページ名'];
+// The columns, for reference (found by their heading, so their order may change). Optional: 一覧の写真 and the SEO columns.
+// '表示', '日付', '種類', 'タイトル', '一覧の説明', '本文', '写真・動画', '写真の説明', 'リンク', 'リンクの文字',
+// '英語タイトル', '英語の説明', '英語本文', '英語の写真の説明', '英語のリンクの文字', 'ページ名', '確認',
+// '一覧の写真', 'SEOタイトル', 'SEO説明', '英語SEOタイトル', '英語SEO説明'
 
 // 2026/12/16, 2026-12-16 or 2026年12月16日 → 2026-12-16
 function day(s) {
@@ -46,13 +48,15 @@ export async function sync(text, { fixed = [] } = {}) {
     const skip = why => notes.push(`row ${line} left out: ${why}`);
     const title = clean(get(row, 'タイトル')), body = lines(get(row, '本文')), kind = get(row, '種類').trim();
     if (!date) { skip('no date, or not a real date'); continue; }
+    // scheduled: a row dated later stays in the sheet (and out of this public repository) until that day, Japan time
+    if (date > (process.env.POSTS_TODAY || new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10))) { notes.push(`row ${line} waits until its date`); continue; }
     if (!title || !body.length) { skip('title or text is empty'); continue; }
     if (!KINDS[kind]) { skip('種類 is not one of the list'); continue; }
     let slug = get(row, 'ページ名').normalize('NFKC').trim().toLowerCase() || `${date}-${perDay[date]}`;
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) { skip('ページ名 is not usable'); continue; }
     if (fixed.includes(slug) || posts.some(p => p.slug === slug)) { skip('ページ名 is already used by another post'); continue; }
-    const link = get(row, 'リンク').trim();
-    if (link && (!/^https:\/\/[^\s"<>]+$/.test(link) || /^https:\/\/(?:drive|docs)\.google\.com\//.test(link))) { skip('the link is not a usable https:// address'); continue; }
+    const urlsOut = get(row, 'リンク').split(/\s+/).filter(Boolean); // one link per line
+    if (urlsOut.some(u => !/^https:\/\/[^\s"<>]+$/.test(u) || /^https:\/\/(?:drive|docs)\.google\.com\//.test(u))) { skip('a link is not a usable https:// address'); continue; }
 
     const urls = get(row, '写真・動画').split(/[\s,、]+/).filter(Boolean);
     if (urls.length > MAX_MEDIA) { skip(`more than ${MAX_MEDIA} photos or videos`); continue; }
@@ -67,16 +71,25 @@ export async function sync(text, { fixed = [] } = {}) {
       else photos.push({ src: m.big, small: m.small, alt: alts[n], ...(altsEn[n] && { alt_en: altsEn[n] }) });
     }
     if (broken) { skip('a photo or video could not be used (is it shared with "anyone with the link"?)'); continue; }
+    const coverText = get(row, '一覧の写真').normalize('NFKC').trim(), cover = +coverText;
+    if (coverText && !(Number.isInteger(cover) && photos[cover - 1])) { skip('一覧の写真 is not the number of one of the photos'); continue; }
 
     const p = { slug, date, show: true, kind, title, text: body, photos, videos, from: 'sheet' };
     const lead = clean(get(row, '一覧の説明')).replace(/\n+/g, ' ');
     if (lead) p.lead = lead;
-    if (link) { p.link = link; const lt = clean(get(row, 'リンクの文字')); if (lt) p.link_text = lt; }
+    if (cover > 1) p.cover = cover;
+    const words = lines(get(row, 'リンクの文字')), wordsEn = lines(get(row, '英語のリンクの文字'));
+    if (urlsOut.length) p.links = urlsOut.map((url, n) => ({ url, ...(words[n] && { text: words[n] }), ...(wordsEn[n] && { text_en: wordsEn[n] }) }));
+    const seoTitle = clean(get(row, 'SEOタイトル')).replace(/\n+/g, ' '), seoDesc = clean(get(row, 'SEO説明')).replace(/\n+/g, ' ');
+    if (seoTitle) p.seo_title = seoTitle;
+    if (seoDesc) p.seo_desc = seoDesc;
     const titleEn = clean(get(row, '英語タイトル')), bodyEn = lines(get(row, '英語本文'));
     if (titleEn && bodyEn.length) {
       p.title_en = titleEn; p.text_en = bodyEn;
       const leadEn = clean(get(row, '英語の説明')).replace(/\n+/g, ' '); if (leadEn) p.lead_en = leadEn;
-      const ltEn = clean(get(row, '英語のリンクの文字')); if (link && ltEn) p.link_text_en = ltEn;
+      const seoTitleEn = clean(get(row, '英語SEOタイトル')).replace(/\n+/g, ' '), seoDescEn = clean(get(row, '英語SEO説明')).replace(/\n+/g, ' ');
+      if (seoTitleEn) p.seo_title_en = seoTitleEn;
+      if (seoDescEn) p.seo_desc_en = seoDescEn;
     }
     posts.push(p);
   }

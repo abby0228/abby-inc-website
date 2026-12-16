@@ -31,7 +31,8 @@ export function used() {
   for (const c of ['js', 'num', 'btn', 'wrap']) classes.delete(c);
   const text = new Set(), display = new Set(), main = new Set(), en = new Set();
   for (const f of pages()) {
-    const h = fs.readFileSync(f, 'utf8');
+    // the homepage's latest articles load assets/css/news-fonts.css, like the news pages
+    const h = fs.readFileSync(f, 'utf8').replace(/<ul class="pcards pcards--home">[\s\S]*?<\/ul>/g, '');
     add(text, plain(h));
     if (/[\\/]en[\\/]/.test(f.slice(root.length))) add(en, plain(h));
     if (!/privacy|tokusho|404|inquiry/.test(f)) add(main, plain(h));

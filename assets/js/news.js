@@ -104,11 +104,12 @@
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
 
+  // only the dated list is swapped; the latest articles beside it come from the build
   function draw(list) {
-    var old = document.querySelector('.news'), hero = document.querySelector('.hero');
-    if (!list.length) { if (old) old.remove(); return; }
-    var box = el('section', 'news wrap'), h2 = el('h2', '', EN ? 'News' : 'お知らせ'), ul = el('ul', 'news__list');
-    box.setAttribute('aria-labelledby', 'news-title'); h2.id = 'news-title';
+    var box = document.querySelector('.news'), hero = document.querySelector('.hero');
+    var old = box && box.querySelector('.news__list');
+    if (!list.length) { if (old) old.remove(); if (box && !box.querySelector('.pcards')) box.remove(); return; }
+    var ul = el('ul', 'news__list');
     list.forEach(function (n) {
       var li = el('li'), when = el('p', 'news__when'), div = el('div');
       if (n.start) li.setAttribute('data-start', n.start);
@@ -122,9 +123,14 @@
       li.appendChild(when); li.appendChild(div);
       if (n.media.length) li.appendChild(pictures(n)); ul.appendChild(li);
     });
-    var all = el('a', 'link news__all', EN ? 'All news' : 'お知らせ・ブログ一覧'); all.href = (EN ? '/en' : '') + '/news/';
-    box.appendChild(h2); box.appendChild(ul); box.appendChild(all);
-    if (old) old.replaceWith(box); else if (hero) hero.after(box); else return;
+    if (!box) {
+      if (!hero) return;
+      box = el('section', 'news wrap'); box.setAttribute('aria-labelledby', 'news-title');
+      var h2 = el('h2', '', EN ? 'News' : 'お知らせ'), main = el('div', 'news__main');
+      var all = el('a', 'link news__all', EN ? 'See all news' : 'すべてのお知らせを見る'); all.href = (EN ? '/en' : '') + '/news/';
+      h2.id = 'news-title'; main.appendChild(all); box.appendChild(h2); box.appendChild(main); hero.after(box);
+    }
+    if (old) old.replaceWith(ul); else box.querySelector('.news__main').prepend(ul);
     if (window.abbyMarkNews) window.abbyMarkNews();
     if (!document.getElementById('news-fonts')) { // characters the site did not use before
       var css = el('link'); css.id = 'news-fonts'; css.rel = 'stylesheet'; css.href = '/assets/css/news-fonts.css'; document.head.appendChild(css);

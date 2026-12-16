@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <!-- made by scripts/posts.mjs from _partials/posts.json -->
-<title>お知らせ・ブログ｜株式会社abby</title>
-<meta name="description" content="株式会社abbyのお知らせ。イベント、オークション、メディア掲載などをお伝えします。">
+<title>お知らせ・ニュース｜株式会社abby</title>
+<meta name="description" content="株式会社abbyのお知らせ・ニュース。会社情報、事業活動、オークション、メディア掲載、イベントなどをお伝えします。">
 <link rel="canonical" href="https://abby-inc.com/news/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="株式会社abby">
 <meta property="og:url" content="https://abby-inc.com/news/">
-<meta property="og:title" content="お知らせ・ブログ｜株式会社abby">
-<meta property="og:description" content="株式会社abbyのお知らせ。イベント、オークション、メディア掲載などをお伝えします。">
+<meta property="og:title" content="お知らせ・ニュース｜株式会社abby">
+<meta property="og:description" content="株式会社abbyのお知らせ・ニュース。会社情報、事業活動、オークション、メディア掲載、イベントなどをお伝えします。">
 <meta property="og:image" content="https://abby-inc.com/assets/img/brand/og-logo.jpg">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
@@ -21,17 +21,18 @@
 <link rel="icon" href="/assets/img/brand/icons/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/img/brand/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/css/site.css?v=c16">
+<link rel="stylesheet" href="/assets/css/site.css?v=c17">
 <script>document.documentElement.classList.add('js')</script>
-<script src="/assets/js/site.js?v=c16" defer></script>
+<script src="/assets/js/site.js?v=c17" defer></script>
 <link rel="alternate" hreflang="ja" href="https://abby-inc.com/news/">
 <link rel="alternate" hreflang="en" href="https://abby-inc.com/en/news/">
 <link rel="alternate" hreflang="x-default" href="https://abby-inc.com/news/">
 <!-- /@head -->
 <link rel="stylesheet" href="/assets/css/news-fonts.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://abby-inc.com/"},{"@type":"ListItem","position":2,"name":"お知らせ・ブログ","item":"https://abby-inc.com/news/"}]}
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://abby-inc.com/"},{"@type":"ListItem","position":2,"name":"お知らせ・ニュース","item":"https://abby-inc.com/news/"}]}
 </script>
+<script src="/assets/js/news-archive.js?v=a1" defer></script>
 </head>
 <body class="posts">
 <!-- @header -->
@@ -47,6 +48,7 @@
     <a href="/kaitori/">買取</a>
     <a href="/sales-support/">営業支援</a>
     <a href="/company/">会社情報</a>
+    <a href="/news/" aria-current="page">お知らせ</a>
     <a class="lang" href="/en/news/" lang="en" hreflang="en">English</a>
     <a href="/contact/">お問い合わせ</a>
     <div class="nav__contact">
@@ -59,50 +61,79 @@
 <!-- /@header -->
 
 <main id="main">
-  <div class="wrap">
-    <div class="co-band co-band--plain">
-      <div class="co-band__text">
-        <h1 class="co-band__title">お知らせ・ブログ</h1>
+  <div class="wrap archive">
+    <nav class="crumbs" aria-label="パンくずリスト">
+      <ol>
+        <li><a href="/">ホーム</a></li>
+        <li><span aria-current="page">お知らせ・ニュース</span></li>
+      </ol>
+    </nav>
+    <header class="archive__head">
+      <h1>お知らせ・ニュース</h1>
+      <p>株式会社abbyの会社情報、事業活動、オークション、メディア掲載、イベントなどをお知らせします。</p>
+    </header>
+    <form class="filters" role="search" aria-label="キーワードで検索" data-per-page="12" hidden>
+      <div class="filter filters__cats" role="group" aria-label="カテゴリー">
+        <button class="filter__btn" type="button" data-cat="" aria-pressed="true">すべて</button>
+        <button class="filter__btn" type="button" data-cat="company" aria-pressed="false">会社情報</button>
+        <button class="filter__btn" type="button" data-cat="auction" aria-pressed="false">オークション</button>
+        <button class="filter__btn" type="button" data-cat="media" aria-pressed="false">メディア掲載</button>
+        <button class="filter__btn" type="button" data-cat="event" aria-pressed="false">イベント</button>
       </div>
-    </div>
-    <ul class="posts__list">
-      <li class="posts__item">
-        <a href="/news/results-fy2026-09/">
-          <p class="posts__meta"><time datetime="2026-12-16">2026年12月16日</time><span>お知らせ</span></p>
-          <h2>2026年9月期 決算実績のご報告</h2>
-          <p class="posts__lead">2026年9月期（第1期）の決算実績についてご報告いたします。</p>
-        </a>
-      </li>
-      <li class="posts__item">
-        <a href="/news/first-abby-auction-results/">
-          <p class="posts__meta"><time datetime="2026-11-16">2026年11月16日</time><span>オークション</span></p>
-          <h2>第1回 abbyオークション 開催結果</h2>
-          <p class="posts__lead">2026年11月16日、ブランドジュエリー専門のWEB入札オークション「abbyオークション」の第1回が開かれました。運営はグループ会社の株式会社Abby auctionです。</p>
-        </a>
-      </li>
-      <li class="posts__item">
-        <a href="/news/ijt-autumn-2026/">
-          <p class="posts__meta"><time datetime="2026-10-28">2026年10月28日</time><span>イベント</span></p>
-          <h2>第14回 国際宝飾展［秋］に出展しました</h2>
-          <p class="posts__lead">2026年10月28日（水）から30日（金）まで、パシフィコ横浜で開かれた第14回 国際宝飾展［秋］に出展しました。</p>
-        </a>
-        <img src="/assets/img/posts/ijt-booth.jpg" alt="" width="240" height="240" loading="lazy" decoding="async">
-      </li>
-      <li class="posts__item">
-        <a href="/news/okura-alliance/">
-          <p class="posts__meta"><time datetime="2026-10-10">2026年10月10日</time><span>オークション</span></p>
-          <h2>abbyオークション：株式会社OKURAが日本オークション協会とアライアンス契約を締結</h2>
-          <p class="posts__lead">abbyオークションに関わる株式会社OKURAと、株式会社日本オークション協会（JWA）とのアライアンス契約についてのお知らせです。</p>
-        </a>
-      </li>
-      <li class="posts__item">
-        <a href="/news/reuse-keizai-shimbun/">
-          <p class="posts__meta"><time datetime="2026-10-05">2026年10月5日</time><span>メディア掲載</span></p>
-          <h2>リユース経済新聞にabbyオークションの記事が掲載されました</h2>
-          <p class="posts__lead">業界紙のリユース経済新聞に、ブランドジュエリー専門のオークション「abbyオークション by OKURA」についての記事が掲載されました。</p>
-        </a>
-      </li>
+      <div class="filters__row">
+        <label class="filters__year"><span class="visually-hidden">年</span><select name="year">
+          <option value="">すべての年</option>
+          <option value="2026">2026年</option>
+        </select></label>
+        <label class="filters__search"><span class="visually-hidden">キーワードで検索</span><input type="search" name="q" placeholder="キーワードで検索" enterkeyhint="search" autocomplete="off"></label>
+      </div>
+      <p class="filters__count" aria-live="polite" data-unit="件"></p>
+    </form>
+    <ul class="pcards pcards--archive">
+        <li class="pcards__year" data-year="2026"><h2>2026年</h2></li>
+        <li class="pcard" data-cat="company" data-year="2026" data-q="2026年9月期 決算実績のご報告 2026年9月期(第1期)の決算実績についてご報告いたします。 平素より株式会社abbyをご愛顧いただき、誠にありがとうございます。 株式会社abbyは、2026年9月に創業初年度となる第1期の決算を迎え、営業開始から5カ月間で売上高25億円を突破いたしました。 この実績は、国内外のお取引先様をはじめ、日頃より当社を支えてくださるすべての皆様のご支援とご信頼の賜物であり、心より御礼申し上げます。 第2期においては、ブランドジュエリーの卸売事業を軸に、時計・バッグの取扱拡大、国内外の流通ネットワークの強化を進め、さらなる事業成長を目指してまいります。 「価値をつなぎ、可能性をひらく。」 リユース業界のさらなる発展に貢献するとともに、皆様から信頼され、選ばれ続ける企業となるよう、社員一同邁進してまいります。 今後とも株式会社abbyを何卒よろしくお願い申し上げます。 株式会社abby 代表取締役 阿部 充 会社情報">
+          <a href="/news/results-fy2026-09/">
+            <span class="pcard__pic"><span class="pcard__word" aria-hidden="true">Company</span></span>
+            <span class="pcard__meta"><span class="pcard__cat">会社情報</span><time datetime="2026-12-16">2026年12月16日</time></span>
+            <h3 class="pcard__title">2026年9月期 決算実績のご報告</h3>
+            <span class="pcard__lead">2026年9月期（第1期）の決算実績についてご報告いたします。</span>
+          </a>
+        </li>
+        <li class="pcard" data-cat="auction" data-year="2026" data-q="第1回 abbyオークション 開催結果  2026年11月16日、ブランドジュエリー専門のweb入札オークション「abbyオークション」の第1回が開かれました。運営はグループ会社の株式会社abby auctionです。 総出品数は2,900点、出来高は8億円でした。ご出品・ご参加いただいた皆さま、誠にありがとうございました。 次回以降の日程と参加方法は、abbyオークションのサイトでご確認ください。 オークション">
+          <a href="/news/first-abby-auction-results/">
+            <span class="pcard__pic"><span class="pcard__word" aria-hidden="true">Auction</span></span>
+            <span class="pcard__meta"><span class="pcard__cat">オークション</span><time datetime="2026-11-16">2026年11月16日</time></span>
+            <h3 class="pcard__title">第1回 abbyオークション 開催結果</h3>
+            <span class="pcard__lead">2026年11月16日、ブランドジュエリー専門のWEB入札オークション「abbyオークション」の第1回が開かれました。運営はグループ会社の株式会社Abby auctionです。</span>
+          </a>
+        </li>
+        <li class="pcard" data-cat="event" data-year="2026" data-q="第14回 国際宝飾展[秋]に出展しました  2026年10月28日(水)から30日(金)まで、パシフィコ横浜で開かれた第14回 国際宝飾展[秋]に出展しました。 会場の展示ケースに並べたジュエリーと時計の一部をご紹介します。ご来場いただいた皆さま、ありがとうございました。 イベント">
+          <a href="/news/ijt-autumn-2026/">
+            <span class="pcard__pic"><img src="/assets/img/posts/ijt-booth-s.jpg" alt="" width="480" height="360" loading="lazy" decoding="async"></span>
+            <span class="pcard__meta"><span class="pcard__cat">イベント</span><time datetime="2026-10-28">2026年10月28日</time></span>
+            <h3 class="pcard__title">第14回 国際宝飾展［秋］に出展しました</h3>
+            <span class="pcard__lead">2026年10月28日（水）から30日（金）まで、パシフィコ横浜で開かれた第14回 国際宝飾展［秋］に出展しました。</span>
+          </a>
+        </li>
+        <li class="pcard" data-cat="auction" data-year="2026" data-q="abbyオークション:株式会社okuraが日本オークション協会とアライアンス契約を締結 abbyオークションに関わる株式会社okuraと、株式会社日本オークション協会(jwa)とのアライアンス契約についてのお知らせです。 2026年10月10日、ブランドジュエリー専門のオークション「abbyオークション by okura」に関わる株式会社okuraが、株式会社日本オークション協会(jwa)とアライアンス契約を締結しました。 第1回 abbyオークションは、2026年11月16日に開催予定です。 オークション">
+          <a href="/news/okura-alliance/">
+            <span class="pcard__pic"><span class="pcard__word" aria-hidden="true">Auction</span></span>
+            <span class="pcard__meta"><span class="pcard__cat">オークション</span><time datetime="2026-10-10">2026年10月10日</time></span>
+            <h3 class="pcard__title">abbyオークション：株式会社OKURAが日本オークション協会とアライアンス契約を締結</h3>
+            <span class="pcard__lead">abbyオークションに関わる株式会社OKURAと、株式会社日本オークション協会（JWA）とのアライアンス契約についてのお知らせです。</span>
+          </a>
+        </li>
+        <li class="pcard" data-cat="media" data-year="2026" data-q="リユース経済新聞にabbyオークションの記事が掲載されました  業界紙のリユース経済新聞に、ブランドジュエリー専門のオークション「abbyオークション by okura」についての記事が掲載されました。 記事の見出し:「ブランドジュエリー専門古物市、abbyがokuraと共同開催」 メディア掲載">
+          <a href="/news/reuse-keizai-shimbun/">
+            <span class="pcard__pic"><span class="pcard__word" aria-hidden="true">Press</span></span>
+            <span class="pcard__meta"><span class="pcard__cat">メディア掲載</span><time datetime="2026-10-05">2026年10月5日</time></span>
+            <h3 class="pcard__title">リユース経済新聞にabbyオークションの記事が掲載されました</h3>
+            <span class="pcard__lead">業界紙のリユース経済新聞に、ブランドジュエリー専門のオークション「abbyオークション by OKURA」についての記事が掲載されました。</span>
+          </a>
+        </li>
     </ul>
+    <p class="archive__none" hidden>該当するお知らせはありません。 <button type="button" class="link">条件をクリア</button></p>
+    <p class="archive__more" hidden><button type="button" class="more-btn link">もっと見る</button></p>
   </div>
 </main>
 
@@ -133,7 +164,7 @@
           <h2>会社</h2>
           <ul>
             <li><a href="/company/">会社情報</a></li>
-            <li><a href="/news/">お知らせ・ブログ</a></li>
+            <li><a href="/news/">お知らせ・ニュース</a></li>
             <li><a href="/contact/">お問い合わせ</a></li>
             <li><a href="/privacy/">プライバシーポリシー</a></li>
             <li><a href="/tokusho/">特定商取引法に基づく表記</a></li>

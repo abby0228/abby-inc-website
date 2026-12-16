@@ -2,18 +2,21 @@
  "_how": [
   "One block per post. The build (node scripts/build.mjs) makes /news/ (the list) and /news/<slug>/ (the post) in Japanese, and /en/news/... when the _en texts are there.",
   "slug: short English words with hyphens, never changed once published (it is the page address). date: YYYY-MM-DD.",
-  "kind: お知らせ, メディア掲載, イベント, オークション or ブログ.",
+  "kind: 会社情報, 事業活動, オークション, メディア掲載, イベント or 業界情報.",
   "text and text_en: one entry per paragraph. photos: files in assets/img/posts/, with alt (what the photo shows) and alt_en.",
   "show: false keeps a draft out of the website.",
   "videos: mp4 files in assets/img/posts/ with poster (a still picture shown first) and label / label_en. They play silently on a loop; visitors can pause them.",
-  "lead and lead_en (optional): the short line shown in the list. Without it the list shows the first paragraph."
+  "lead and lead_en (optional): the short line shown in the list and under the title. Without it the list shows the first paragraph.",
+  "photos[].small (optional): a smaller copy used in lists. cover (optional): which photo, counted from 1, is the list picture; the first photo is the main picture.",
+  "links (optional): [{url, text, text_en}] for several link buttons; link / link_text / link_text_en for one. seo_title, seo_desc (and _en): optional words for Google.",
+  "A text line starting with ■ or ## becomes a small heading. A date in the future waits until that day (Japan time)."
  ],
  "posts": [
   {
    "slug": "results-fy2026-09",
    "date": "2026-12-16",
    "show": true,
-   "kind": "お知らせ",
+   "kind": "会社情報",
    "title": "2026年9月期 決算実績のご報告",
    "title_en": "Results for the year to September 2026",
    "text": [
@@ -80,6 +83,7 @@
    "photos": [
     {
      "src": "ijt-booth.jpg",
+     "small": "ijt-booth-s.jpg",
      "alt": "国際宝飾展のabbyの展示ケース",
      "alt_en": "The abby display case at the show"
     },

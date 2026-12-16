@@ -61,7 +61,8 @@ for (const file of pages(root)) {
   const jaUrl = en ? url.replace(/^\/en/, '') || '/' : url;
   const enUrl = en ? url : '/en' + url;
   const both = exists(jaUrl) && exists(enUrl);
-  const alt = en ? (exists(jaUrl) ? jaUrl : '/') : (exists(enUrl) ? enUrl : '/en/');
+  // a Japanese-only article switches to the English news list
+  const alt = en ? (exists(jaUrl) ? jaUrl : '/') : (exists(enUrl) ? enUrl : jaUrl.startsWith('/news/') && exists('/en/news/') ? '/en/news/' : '/en/');
   const hreflang = both ? `
 <link rel="alternate" hreflang="ja" href="${SITE}${jaUrl}">
 <link rel="alternate" hreflang="en" href="${SITE}${enUrl}">

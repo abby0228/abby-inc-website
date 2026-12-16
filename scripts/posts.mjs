@@ -1,18 +1,36 @@
-// Makes the お知らせ・ブログ pages from _partials/posts.json: /news/ (the list) and /news/<slug>/ (one post),
-// and the same under /en/ for posts with English texts. Used by build.mjs before it fills in head, header and footer.
+// Makes the お知らせ・ニュース pages from _partials/posts.json and the sheet tab 記事 (assets/posts/posts.json):
+// /news/ (the archive) and /news/<slug>/ (one article), and the same under /en/ for articles with English texts.
+// Also gives the homepage its three latest articles (latestHtml). Used by build.mjs before it fills in head, header and footer.
 import fs from 'node:fs';
 import path from 'node:path';
 
 const SITE = 'https://abby-inc.com';
 const MARK = '<!-- made by scripts/posts.mjs from _partials/posts.json -->';
-export const KINDS = { 'お知らせ': 'News', 'メディア掲載': 'Press', 'イベント': 'Event', 'オークション': 'Auction', 'ブログ': 'Blog' };
+// [address word, Japanese, English]. The order is the order of the filter buttons.
+export const CATS = [
+  ['company', '会社情報', 'Company'],
+  ['business', '事業活動', 'Business'],
+  ['auction', 'オークション', 'Auction'],
+  ['media', 'メディア掲載', 'Press'],
+  ['event', 'イベント', 'Events'],
+  ['industry', '業界情報', 'Industry']
+];
+export const KINDS = Object.fromEntries(CATS.map(([, ja, en]) => [ja, en]));
+const SLUG = Object.fromEntries(CATS.map(([s, ja]) => [ja, s]));
 const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const PER_PAGE = 12; // the archive shows this many, then もっと見る
 
-// a file name in assets/img/posts/ (posts typed in _partials/posts.json) or a full address (posts from the sheet)
+// a file name in assets/img/posts/ (articles typed in _partials/posts.json) or a full address (articles from the sheet)
 const at = src => src.startsWith('/') ? src : '/assets/img/posts/' + src;
 
-export function loadPosts(root) {
+// today in Japan. An article dated later waits until then (POSTS_TODAY=2027-01-01 to test).
+const today = () => process.env.POSTS_TODAY || new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+
+// one or more link buttons: links [{url, text, text_en}], or the older link / link_text / link_text_en
+const linksOf = p => p.links || (p.link ? [{ url: p.link, text: p.link_text, text_en: p.link_text_en }] : []);
+
+export function loadPosts(root, { all = false } = {}) {
   const { posts: typed } = JSON.parse(fs.readFileSync(path.join(root, '_partials', 'posts.json'), 'utf8'));
   const sheetFile = path.join(root, 'assets', 'posts', 'posts.json');
   const sheet = fs.existsSync(sheetFile) ? JSON.parse(fs.readFileSync(sheetFile, 'utf8')).posts : [];
@@ -26,23 +44,62 @@ export function loadPosts(root) {
     if (!m || new Date(p.date + 'T00:00:00Z').toISOString().slice(0, 10) !== p.date) throw new Error(`posts.json: "${p.date}" is not a real date (write 2026-12-31) in: ${where}`);
     if (!KINDS[p.kind]) throw new Error(`posts.json: kind must be one of ${Object.keys(KINDS).join(', ')} in: ${where}`);
     if (!p.title || !Array.isArray(p.text) || !p.text.length) throw new Error(`posts.json: title and text are needed in: ${where}`);
-    if (p.link && !/^https:\/\/[^\s"<>]+$/.test(p.link)) throw new Error(`posts.json: the link must start with https:// in: ${where}`);
+    for (const l of linksOf(p)) if (!/^https:\/\/[^\s"<>]+$/.test(l.url || '')) throw new Error(`posts.json: a link must start with https:// in: ${where}`);
     for (const f of p.photos || []) {
       if (!f.src || !f.alt) throw new Error(`posts.json: every photo needs src and alt in: ${where}`);
-      if (!fs.existsSync(path.join(root, at(f.src)))) throw new Error(`posts.json: ${at(f.src)} is missing (${where})`);
+      for (const x of [f.src, f.small].filter(Boolean)) if (!fs.existsSync(path.join(root, at(x)))) throw new Error(`posts.json: ${at(x)} is missing (${where})`);
     }
     for (const v of p.videos || []) {
       if (!/\.mp4$/.test(v.src || '') || !v.poster || !v.label) throw new Error(`posts.json: every video needs an .mp4 src, a poster and a label in: ${where}`);
       for (const x of [v.src, v.poster]) if (!fs.existsSync(path.join(root, at(x)))) throw new Error(`posts.json: ${at(x)} is missing (${where})`);
     }
+    if (p.cover && !(p.photos || [])[p.cover - 1]) throw new Error(`posts.json: cover ${p.cover} is not one of the photos in: ${where}`);
   }
-  return posts.filter(p => p.show !== false).sort((a, b) => b.date.localeCompare(a.date));
+  const day = today();
+  return posts.filter(p => p.show !== false && (all || p.date <= day)).sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 }
 
 const dateText = (s, en) => { const [y, m, d] = s.split('-').map(Number); return en ? `${d} ${MON[m - 1]} ${y}` : `${y}年${m}月${d}日`; };
 const t = (p, k, en) => en ? p[k + '_en'] : p[k];
+const hasEn = p => p.title_en && p.text_en && p.text_en.length;
+const cat = (p, en) => en ? KINDS[p.kind] : p.kind;
+const leadOf = (p, en) => t(p, 'lead', en) || plainLines(t(p, 'text', en))[0];
+// a line starting with ■ or ## is a small heading inside the text
+const HEAD = /^(?:■|##)\s*/;
+const plainLines = lines => lines.filter(s => !HEAD.test(s));
 
-function page({ en, url, title, desc, image, ld, body }) {
+// the list picture: the chosen photo (cover, counted from 1), else the first photo, else the first video's poster
+function thumbOf(p) {
+  const f = (p.photos || [])[(p.cover || 1) - 1];
+  if (f) return at(f.small || f.src);
+  const v = (p.videos || [])[0];
+  return v ? at(v.poster) : '';
+}
+
+// one article in a list (archive, homepage, related)
+function card(p, en, { h = 'h2', search = false } = {}) {
+  const pre = en ? '/en' : '', pic = thumbOf(p);
+  const q = search ? ` data-q="${esc([t(p, 'title', en), t(p, 'lead', en) || '', ...t(p, 'text', en), cat(p, en)].join(' ').normalize('NFKC').toLowerCase())}"` : '';
+  return `<li class="pcard" data-cat="${SLUG[p.kind]}" data-year="${p.date.slice(0, 4)}"${q}>
+          <a href="${pre}/news/${p.slug}/">
+            <span class="pcard__pic">${pic ? `<img src="${pic}" alt="" width="480" height="360" loading="lazy" decoding="async">` : `<span class="pcard__word" aria-hidden="true">${KINDS[p.kind]}</span>`}</span>
+            <span class="pcard__meta"><span class="pcard__cat">${esc(cat(p, en))}</span><time datetime="${p.date}">${dateText(p.date, en)}</time></span>
+            <${h} class="pcard__title">${esc(t(p, 'title', en))}</${h}>
+            <span class="pcard__lead">${esc(leadOf(p, en))}</span>
+          </a>
+        </li>`;
+}
+
+const crumbsLd = list => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: list.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + url })) });
+const crumbsNav = (en, list) => `<nav class="crumbs" aria-label="${en ? 'Breadcrumb' : 'パンくずリスト'}">
+      <ol>
+${list.map(([name, url], i) => i < list.length - 1 ? `        <li><a href="${url}">${esc(name)}</a></li>` : `        <li><span aria-current="page">${esc(name)}</span></li>`).join('\n')}
+      </ol>
+    </nav>`;
+const NAME = en => en ? 'News' : 'お知らせ・ニュース';
+const HOME = en => en ? 'Home' : 'ホーム';
+
+function page({ en, url, title, desc, image, ld, body, script }) {
   const pre = en ? '/en' : '';
   return `<!DOCTYPE html>
 <html lang="${en ? 'en' : 'ja'}">
@@ -62,7 +119,7 @@ ${MARK}
 <meta name="twitter:card" content="summary_large_image">
 <!-- @head --><!-- /@head -->
 <link rel="stylesheet" href="/assets/css/news-fonts.css">
-${ld.map(x => `<script type="application/ld+json">\n${JSON.stringify(x)}\n</script>`).join('\n')}
+${ld.map(x => `<script type="application/ld+json">\n${JSON.stringify(x)}\n</script>`).join('\n')}${script ? `\n<script src="${script}" defer></script>` : ''}
 </head>
 <body class="posts">
 <!-- @header --><!-- /@header -->
@@ -77,69 +134,114 @@ ${body}
 `;
 }
 
-const crumbs = (en, list) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: list.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + url })) });
-
 function listPage(posts, en) {
   const pre = en ? '/en' : '', url = pre + '/news/';
-  const name = en ? 'News' : 'お知らせ・ブログ';
-  const items = posts.map(p => {
-    const pic = (p.photos || []).map(f => at(f.small || f.src))[0] || (p.videos || []).map(v => at(v.poster))[0];
-    return `      <li class="posts__item">
-        <a href="${pre}/news/${p.slug}/">
-          <p class="posts__meta"><time datetime="${p.date}">${dateText(p.date, en)}</time><span>${esc(en ? KINDS[p.kind] : p.kind)}</span></p>
-          <h2>${esc(t(p, 'title', en))}</h2>
-          <p class="posts__lead">${esc(t(p, 'lead', en) || t(p, 'text', en)[0])}</p>
-        </a>${pic ? `\n        <img src="${pic}" alt="" width="240" height="240" loading="lazy" decoding="async">` : ''}
-      </li>`;
-  }).join('\n');
+  const years = [...new Set(posts.map(p => p.date.slice(0, 4)))];
+  const cats = CATS.filter(([, ja]) => posts.some(p => p.kind === ja)); // a category without articles gets no button
+  const items = years.map(y => `        <li class="pcards__year" data-year="${y}"><h2>${en ? y : y + '年'}</h2></li>\n` +
+    posts.filter(p => p.date.startsWith(y)).map(p => '        ' + card(p, en, { h: 'h3', search: true })).join('\n')).join('\n');
+  const L = en
+    ? { cats: 'Category', all: 'All', year: 'Year', anyYear: 'All years', search: 'Search news', ph: 'Search', none: 'No news matches.', clear: 'Clear', more: 'Show more' }
+    : { cats: 'カテゴリー', all: 'すべて', year: '年', anyYear: 'すべての年', search: 'キーワードで検索', ph: 'キーワードで検索', none: '該当するお知らせはありません。', clear: '条件をクリア', more: 'もっと見る' };
   return page({
     en, url,
-    title: en ? 'News｜abby Inc.' : 'お知らせ・ブログ｜株式会社abby',
-    desc: en ? 'News from abby Inc.: events, auctions and press.' : '株式会社abbyのお知らせ。イベント、オークション、メディア掲載などをお伝えします。',
-    ld: [crumbs(en, [[en ? 'Home' : 'トップ', pre + '/'], [name, url]])],
-    body: `  <div class="wrap">
-    <div class="co-band co-band--plain">
-      <div class="co-band__text">
-        <h1 class="co-band__title">${name}</h1>
+    title: en ? 'News｜abby Inc.' : 'お知らせ・ニュース｜株式会社abby',
+    desc: en ? 'News from abby Inc.: company news, auctions, press and events.' : '株式会社abbyのお知らせ・ニュース。会社情報、事業活動、オークション、メディア掲載、イベントなどをお伝えします。',
+    ld: [crumbsLd([[HOME(en), pre + '/'], [NAME(en), url]])],
+    script: '/assets/js/news-archive.js?v=a1',
+    body: `  <div class="wrap archive">
+    ${crumbsNav(en, [[HOME(en), pre + '/'], [NAME(en), url]])}
+    <header class="archive__head">
+      <h1>${NAME(en)}</h1>
+      <p>${en ? 'Company news, auctions, press coverage and events from abby Inc.' : '株式会社abbyの会社情報、事業活動、オークション、メディア掲載、イベントなどをお知らせします。'}</p>
+    </header>
+    <form class="filters" role="search" aria-label="${L.search}" data-per-page="${PER_PAGE}" hidden>
+      <div class="filter filters__cats" role="group" aria-label="${L.cats}">
+        <button class="filter__btn" type="button" data-cat="" aria-pressed="true">${L.all}</button>
+${cats.map(([s, ja, e]) => `        <button class="filter__btn" type="button" data-cat="${s}" aria-pressed="false">${en ? e : ja}</button>`).join('\n')}
       </div>
-    </div>
-    <ul class="posts__list">
+      <div class="filters__row">
+        <label class="filters__year"><span class="visually-hidden">${L.year}</span><select name="year">
+          <option value="">${L.anyYear}</option>
+${years.map(y => `          <option value="${y}">${en ? y : y + '年'}</option>`).join('\n')}
+        </select></label>
+        <label class="filters__search"><span class="visually-hidden">${L.search}</span><input type="search" name="q" placeholder="${L.ph}" enterkeyhint="search" autocomplete="off"></label>
+      </div>
+      <p class="filters__count" aria-live="polite" data-unit="${en ? ' articles' : '件'}"></p>
+    </form>
+    <ul class="pcards pcards--archive">
 ${items}
     </ul>
+    <p class="archive__none" hidden>${L.none} <button type="button" class="link">${L.clear}</button></p>
+    <p class="archive__more" hidden><button type="button" class="more-btn link">${L.more}</button></p>
   </div>`
   });
 }
 
-function postPage(p, en) {
+// related: same category first, then the nearest dates; at most 3
+function related(p, list) {
+  const gap = q => Math.abs(new Date(q.date) - new Date(p.date));
+  return list.filter(q => q !== p).sort((a, b) => (b.kind === p.kind) - (a.kind === p.kind) || gap(a) - gap(b)).slice(0, 3);
+}
+
+function postPage(p, en, list) {
   const pre = en ? '/en' : '', url = `${pre}/news/${p.slug}/`, title = t(p, 'title', en);
-  const photos = p.photos || [], videos = p.videos || [];
+  const photos = p.photos || [], videos = p.videos || [], [main, ...rest] = photos;
+  const image = main ? at(main.src) : videos[0] && at(videos[0].poster);
+  const desc = (t(p, 'seo_desc', en) || leadOf(p, en)).slice(0, 120);
+  const i = list.indexOf(p), newer = list[i - 1], older = list[i + 1];
   const ld = [
-    { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, datePublished: p.date, inLanguage: en ? 'en' : 'ja', url: SITE + url, mainEntityOfPage: SITE + url,
-      ...(photos.length && { image: photos.map(f => SITE + at(f.src)) }), author: { '@id': `${SITE}/#organization` }, publisher: { '@id': `${SITE}/#organization` } },
-    crumbs(en, [[en ? 'Home' : 'トップ', pre + '/'], [en ? 'News' : 'お知らせ・ブログ', pre + '/news/'], [title, url]])
+    { '@context': 'https://schema.org', '@type': p.kind === 'イベント' ? 'Article' : 'NewsArticle', headline: title.slice(0, 110), description: desc,
+      datePublished: `${p.date}T09:00:00+09:00`, inLanguage: en ? 'en' : 'ja', url: SITE + url, mainEntityOfPage: SITE + url, articleSection: cat(p, en),
+      ...((photos.length || image) && { image: photos.length ? photos.map(f => SITE + at(f.src)) : [SITE + image] }),
+      author: { '@id': `${SITE}/#organization` }, publisher: { '@id': `${SITE}/#organization` } },
+    crumbsLd([[HOME(en), pre + '/'], [NAME(en), pre + '/news/'], [title, url]])
   ];
-  const link = p.link ? `\n      <p><a class="link" href="${esc(p.link)}" rel="noopener">${esc(t(p, 'link_text', en) || (en ? 'See details' : '詳しく見る'))}</a></p>` : '';
+  const text = t(p, 'text', en).map(s => HEAD.test(s) ? `      <h2>${esc(s.replace(HEAD, ''))}</h2>` : `      <p>${esc(s)}</p>`).join('\n');
+  const links = linksOf(p).map(l => `\n      <p><a class="link" href="${esc(l.url)}" rel="noopener">${esc((en ? l.text_en : l.text) || (en ? 'See details' : '詳しく見る'))}</a></p>`).join('');
+  const lead = t(p, 'lead', en) ? `\n      <p class="post__lead">${esc(t(p, 'lead', en))}</p>` : '';
+  const hero = main ? `\n    <figure class="post__main"><img src="${at(main.src)}" alt="${esc(en && main.alt_en || main.alt)}" decoding="async" fetchpriority="high"></figure>` : '';
   const films = videos.length ? `\n    <div class="post__photos post__videos">
 ${videos.map(v => `      <figure><video src="${at(v.src)}" poster="${at(v.poster)}" muted loop playsinline controls preload="none" data-loop controlslist="nodownload" disablepictureinpicture aria-label="${esc(en && v.label_en || v.label)}"></video></figure>`).join('\n')}
     </div>` : '';
-  const gallery = photos.length ? `\n    <div class="post__photos${photos.length === 1 ? ' post__photos--one' : ''}">
-${photos.map((f, i) => `      <figure><img src="${at(f.src)}" alt="${esc(en && f.alt_en || f.alt)}"${i ? ' loading="lazy"' : ''} decoding="async"></figure>`).join('\n')}
+  const gallery = rest.length ? `\n    <div class="post__photos${rest.length === 1 ? ' post__photos--one' : ''}">
+${rest.map(f => `      <figure><img src="${at(f.src)}" alt="${esc(en && f.alt_en || f.alt)}" loading="lazy" decoding="async"></figure>`).join('\n')}
     </div>` : '';
+  const step = (q, rel, label) => q ? `<a class="post__step post__step--${rel}" href="${pre}/news/${q.slug}/" rel="${rel}"><span>${label}</span><b>${esc(t(q, 'title', en))}</b></a>` : '<span></span>';
+  const pager = newer || older ? `\n    <nav class="post__pager" aria-label="${en ? 'More news' : '前後の記事'}">
+      ${step(older, 'prev', en ? 'Previous' : '前の記事')}
+      ${step(newer, 'next', en ? 'Next' : '次の記事')}
+    </nav>` : '';
+  const rel = related(p, list);
+  const more = rel.length ? `\n    <section class="post__related" aria-labelledby="related-title">
+      <h2 id="related-title">${en ? 'Related news' : '関連記事'}</h2>
+      <ul class="pcards pcards--related">
+${rel.map(q => '        ' + card(q, en, { h: 'h3' })).join('\n')}
+      </ul>
+    </section>` : '';
   return page({
-    en, url, title: `${title}｜${en ? 'abby Inc.' : '株式会社abby'}`, desc: (t(p, 'lead', en) || t(p, 'text', en)[0]).slice(0, 120),
-    image: photos[0] ? at(photos[0].src) : videos[0] && at(videos[0].poster), ld,
+    en, url, title: `${t(p, 'seo_title', en) || title}｜${en ? 'abby Inc.' : '株式会社abby'}`, desc, image, ld,
     body: `  <article class="wrap post">
-    <p class="post__back"><a href="${pre}/news/">${en ? 'All news' : 'お知らせ・ブログ一覧'}</a></p>
+    ${crumbsNav(en, [[HOME(en), pre + '/'], [NAME(en), pre + '/news/'], [title, url]])}
     <header class="post__head">
-      <p class="posts__meta"><time datetime="${p.date}">${dateText(p.date, en)}</time><span>${esc(en ? KINDS[p.kind] : p.kind)}</span></p>
-      <h1>${esc(title)}</h1>
-    </header>
+      <p class="pcard__meta"><a class="pcard__cat" href="${pre}/news/?cat=${SLUG[p.kind]}">${esc(cat(p, en))}</a><time datetime="${p.date}">${dateText(p.date, en)}</time></p>
+      <h1>${esc(title)}</h1>${lead}
+    </header>${hero}
     <div class="post__body">
-${t(p, 'text', en).map(s => `      <p>${esc(s)}</p>`).join('\n')}${link}
-    </div>${films}${gallery}
-    <p class="post__back post__back--end"><a href="${pre}/news/">${en ? 'All news' : 'お知らせ・ブログ一覧'}</a></p>
+${text}${links}
+    </div>${films}${gallery}${pager}${more}
+    <p class="post__back"><a href="${pre}/news/">${en ? 'All news' : 'お知らせ・ニュース一覧へ'}</a></p>
   </article>`
   });
+}
+
+// the homepage block: the three latest articles ('' when there are none)
+export function latestHtml(root, en) {
+  const posts = loadPosts(root).filter(p => !en || hasEn(p)).slice(0, 3);
+  if (!posts.length) return '';
+  return `<ul class="pcards pcards--home">
+        ${posts.map(p => card(p, en, { h: 'h3' })).join('\n        ')}
+      </ul>`;
 }
 
 // writes the pages; returns the list of page addresses (for the sitemap)
@@ -147,11 +249,11 @@ export function buildPosts(root) {
   const posts = loadPosts(root);
   const want = new Map();
   for (const en of [false, true]) {
-    const ps = en ? posts.filter(p => p.title_en && p.text_en && p.text_en.length) : posts;
+    const ps = en ? posts.filter(hasEn) : posts;
     if (!ps.length) continue;
     const pre = en ? 'en/' : '';
     want.set(`${pre}news/index.html`, listPage(ps, en));
-    for (const p of ps) want.set(`${pre}news/${p.slug}/index.html`, postPage(p, en));
+    for (const p of ps) want.set(`${pre}news/${p.slug}/index.html`, postPage(p, en, ps));
   }
   // take away pages of posts that were removed or hidden (only pages this script made)
   for (const dir of ['news', 'en/news']) {

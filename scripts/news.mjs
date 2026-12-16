@@ -1,6 +1,8 @@
-// Turns _partials/news.json into the お知らせ / News section. Used by build.mjs.
+// Turns _partials/news.json (dated notices) and the three latest articles (scripts/posts.mjs) into the homepage
+// お知らせ / News section. Used by build.mjs. assets/js/news.js later swaps the dated list for the sheet's.
 import fs from 'node:fs';
 import path from 'node:path';
+import { latestHtml } from './posts.mjs';
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const WD = { ja: ['日', '月', '火', '水', '木', '金', '土'], en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] };
@@ -38,11 +40,10 @@ export function newsHtml(root, en, now = new Date()) {
   const live = items.filter(n => t(n, 'title') && (!endsAt(n) || new Date(endsAt(n)) > now));
   // events first, soonest first; then other news, newest first
   live.sort((a, b) => a.start && b.start ? a.start.localeCompare(b.start) : a.start ? -1 : b.start ? 1 : b.date.localeCompare(a.date));
-  if (!live.length) return '';
-  const all = `<a class="link news__all" href="${en ? '/en' : ''}/news/">${en ? 'All news' : 'お知らせ・ブログ一覧'}</a>`;
-  return `<section class="news wrap" aria-labelledby="news-title">
-    <h2 id="news-title">${en ? 'News' : 'お知らせ'}</h2>
-    <ul class="news__list">
+  const latest = latestHtml(root, en);
+  if (!live.length && !latest) return '';
+  const all = `<a class="link news__all" href="${en ? '/en' : ''}/news/">${en ? 'See all news' : 'すべてのお知らせを見る'}</a>`;
+  const list = live.length ? `<ul class="news__list">
 ${live.map(n => {
     const time = t(n, 'time') || n.time;
     const at = [n.start && `data-start="${n.start}T00:00:00+09:00"`, endsAt(n) && `data-end="${endsAt(n)}"`].filter(Boolean).join(' ');
@@ -54,7 +55,12 @@ ${live.map(n => {
         </div>
       </li>`;
   }).join('\n')}
-    </ul>
-    ${all}
+      </ul>` : '';
+  return `<section class="news wrap" aria-labelledby="news-title">
+    <link rel="stylesheet" href="/assets/css/news-fonts.css" id="news-fonts">
+    <h2 id="news-title">${en ? 'News' : 'お知らせ'}</h2>
+    <div class="news__main">
+      ${[list, latest, all].filter(Boolean).join('\n      ')}
+    </div>
   </section>`;
 }
