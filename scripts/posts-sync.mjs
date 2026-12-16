@@ -1,0 +1,105 @@
+// Copies the posts in the sheet tab 記事, with their photos and videos, onto the website.
+//   POSTS_SHEET=<the tab's "Publish to web" CSV link> node scripts/posts-sync.mjs
+//   (for tests: POSTS_CSV_FILE=<a saved CSV file> instead)
+// Writes assets/posts/posts.json (only rows set to はい) and the files next to it; scripts/posts.mjs makes the pages
+// from it together with _partials/posts.json. Runs by itself on GitHub (.github/workflows/news.yml).
+// The log of that run is public: never print the sheet's address, a Drive link or a row's text here.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { csv, media } from './news-sync.mjs';
+import { KINDS } from './posts.mjs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const out = path.join(root, 'assets', 'posts');
+const PREFIX = '/assets/posts/';
+const MAX_MEDIA = 8;
+const COLS = ['表示', '日付', '種類', 'タイトル', '一覧の説明', '本文', '写真・動画', '写真の説明', 'リンク', 'リンクの文字',
+  '英語タイトル', '英語の説明', '英語本文', '英語の写真の説明', '英語のリンクの文字', 'ページ名'];
+
+// 2026/12/16, 2026-12-16 or 2026年12月16日 → 2026-12-16
+function day(s) {
+  const m = /^(\d{4})\s*[-\/.年]\s*(\d{1,2})\s*[-\/.月]\s*(\d{1,2})日?$/.exec(s.normalize('NFKC').trim());
+  if (!m) return '';
+  const d = new Date(Date.UTC(+m[1], m[2] - 1, +m[3]));
+  return d.getUTCMonth() === m[2] - 1 && d.getUTCDate() === +m[3] ? d.toISOString().slice(0, 10) : '';
+}
+const DRIVE = /https:\/\/(?:drive|docs)\.google\.com\/\S*/g;
+const clean = s => s.replace(DRIVE, '').replace(/[ \t]{2,}/g, ' ').replace(/[ \t]+$/gm, '').trim();
+const lines = s => clean(s).split(/\n+/).map(x => x.trim()).filter(Boolean); // every line break starts a new paragraph
+
+export async function sync(text, { fixed = [] } = {}) {
+  const rows = csv(text);
+  const names = row => row.map(c => c.split('\n')[0].trim());
+  const head = rows.slice(0, 8).findIndex(x => ['表示', 'タイトル', '本文'].every(k => names(x).includes(k)));
+  if (head < 0) throw new Error('this is not the 記事 tab (no 表示, タイトル and 本文 columns)');
+  const col = names(rows[head]);
+  const get = (row, k) => (col.includes(k) ? row[col.indexOf(k)] || '' : '').replace(/\r/g, '');
+  fs.mkdirSync(out, { recursive: true });
+
+  const posts = [], perDay = {}, notes = [];
+  for (const [i, row] of rows.slice(head + 1).entries()) {
+    const line = head + i + 2; // the row number in the sheet
+    const date = day(get(row, '日付'));
+    if (date) perDay[date] = (perDay[date] || 0) + 1; // counted for every row, like the sheet's ページ名 formula
+    if (get(row, '表示').trim() !== 'はい') continue; // drafts never reach the website
+    const skip = why => notes.push(`row ${line} left out: ${why}`);
+    const title = clean(get(row, 'タイトル')), body = lines(get(row, '本文')), kind = get(row, '種類').trim();
+    if (!date) { skip('no date, or not a real date'); continue; }
+    if (!title || !body.length) { skip('title or text is empty'); continue; }
+    if (!KINDS[kind]) { skip('種類 is not one of the list'); continue; }
+    let slug = get(row, 'ページ名').normalize('NFKC').trim().toLowerCase() || `${date}-${perDay[date]}`;
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) { skip('ページ名 is not usable'); continue; }
+    if (fixed.includes(slug) || posts.some(p => p.slug === slug)) { skip('ページ名 is already used by another post'); continue; }
+    const link = get(row, 'リンク').trim();
+    if (link && (!/^https:\/\/[^\s"<>]+$/.test(link) || /^https:\/\/(?:drive|docs)\.google\.com\//.test(link))) { skip('the link is not a usable https:// address'); continue; }
+
+    const urls = get(row, '写真・動画').split(/[\s,、]+/).filter(Boolean);
+    if (urls.length > MAX_MEDIA) { skip(`more than ${MAX_MEDIA} photos or videos`); continue; }
+    const alts = lines(get(row, '写真の説明')), altsEn = lines(get(row, '英語の写真の説明'));
+    if (alts.length < urls.length) { skip('a photo or video has no description in 写真の説明'); continue; }
+    const photos = [], videos = [];
+    let broken = false;
+    for (const [n, u] of urls.entries()) {
+      const m = await media(u, out, PREFIX);
+      if (!m || m.youtube) { broken = true; break; } // not shared, not a picture or video, or a YouTube link
+      if (m.video) videos.push({ src: m.video, poster: m.big, label: alts[n], ...(altsEn[n] && { label_en: altsEn[n] }) });
+      else photos.push({ src: m.big, small: m.small, alt: alts[n], ...(altsEn[n] && { alt_en: altsEn[n] }) });
+    }
+    if (broken) { skip('a photo or video could not be used (is it shared with "anyone with the link"?)'); continue; }
+
+    const p = { slug, date, show: true, kind, title, text: body, photos, videos, from: 'sheet' };
+    const lead = clean(get(row, '一覧の説明')).replace(/\n+/g, ' ');
+    if (lead) p.lead = lead;
+    if (link) { p.link = link; const lt = clean(get(row, 'リンクの文字')); if (lt) p.link_text = lt; }
+    const titleEn = clean(get(row, '英語タイトル')), bodyEn = lines(get(row, '英語本文'));
+    if (titleEn && bodyEn.length) {
+      p.title_en = titleEn; p.text_en = bodyEn;
+      const leadEn = clean(get(row, '英語の説明')).replace(/\n+/g, ' '); if (leadEn) p.lead_en = leadEn;
+      const ltEn = clean(get(row, '英語のリンクの文字')); if (link && ltEn) p.link_text_en = ltEn;
+    }
+    posts.push(p);
+  }
+  const json = JSON.stringify({ _note: 'Made by scripts/posts-sync.mjs from the sheet tab 記事. Do not edit: the next run replaces it.', posts }, null, 1) + '\n';
+  fs.writeFileSync(path.join(out, 'posts.json'), json);
+  for (const f of fs.readdirSync(out)) if (f !== 'posts.json' && !json.includes(f)) fs.rmSync(path.join(out, f)); // files no longer used
+  for (const n of notes) console.log(n);
+  console.log(`${posts.length} post(s) copied from the sheet`);
+  return { posts, notes };
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const { posts: fixed } = JSON.parse(fs.readFileSync(path.join(root, '_partials', 'posts.json'), 'utf8'));
+  const run = async () => {
+    let text;
+    if (process.env.POSTS_CSV_FILE) text = fs.readFileSync(process.env.POSTS_CSV_FILE, 'utf8');
+    else if (process.env.POSTS_SHEET) {
+      if (!/^https:\/\/docs\.google\.com\/spreadsheets\/[^\s"<>]+output=csv/.test(process.env.POSTS_SHEET)) throw new Error('POSTS_SHEET is not a "Publish to web" CSV link');
+      const r = await fetch(process.env.POSTS_SHEET, { signal: AbortSignal.timeout(60000) });
+      if (!r.ok) throw new Error('the sheet could not be read: ' + r.status);
+      text = await r.text();
+    } else { console.log('POSTS_SHEET is not set: nothing to do'); return; }
+    await sync(text, { fixed: fixed.map(p => p.slug) });
+  };
+  run().catch(e => { console.error(e.message); process.exitCode = 1; });
+}

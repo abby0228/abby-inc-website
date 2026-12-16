@@ -5,12 +5,18 @@ import path from 'node:path';
 
 const SITE = 'https://abby-inc.com';
 const MARK = '<!-- made by scripts/posts.mjs from _partials/posts.json -->';
-const KINDS = { 'お知らせ': 'News', 'メディア掲載': 'Press', 'イベント': 'Event', 'オークション': 'Auction', 'ブログ': 'Blog' };
+export const KINDS = { 'お知らせ': 'News', 'メディア掲載': 'Press', 'イベント': 'Event', 'オークション': 'Auction', 'ブログ': 'Blog' };
 const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
+// a file name in assets/img/posts/ (posts typed in _partials/posts.json) or a full address (posts from the sheet)
+const at = src => src.startsWith('/') ? src : '/assets/img/posts/' + src;
+
 export function loadPosts(root) {
-  const { posts } = JSON.parse(fs.readFileSync(path.join(root, '_partials', 'posts.json'), 'utf8'));
+  const { posts: typed } = JSON.parse(fs.readFileSync(path.join(root, '_partials', 'posts.json'), 'utf8'));
+  const sheetFile = path.join(root, 'assets', 'posts', 'posts.json');
+  const sheet = fs.existsSync(sheetFile) ? JSON.parse(fs.readFileSync(sheetFile, 'utf8')).posts : [];
+  const posts = [...typed, ...sheet];
   const seen = new Set();
   for (const p of posts) {
     const where = p.title || p.slug || '(a post)';
@@ -23,11 +29,11 @@ export function loadPosts(root) {
     if (p.link && !/^https:\/\/[^\s"<>]+$/.test(p.link)) throw new Error(`posts.json: the link must start with https:// in: ${where}`);
     for (const f of p.photos || []) {
       if (!f.src || !f.alt) throw new Error(`posts.json: every photo needs src and alt in: ${where}`);
-      if (!fs.existsSync(path.join(root, 'assets/img/posts', f.src))) throw new Error(`posts.json: assets/img/posts/${f.src} is missing (${where})`);
+      if (!fs.existsSync(path.join(root, at(f.src)))) throw new Error(`posts.json: ${at(f.src)} is missing (${where})`);
     }
     for (const v of p.videos || []) {
       if (!/\.mp4$/.test(v.src || '') || !v.poster || !v.label) throw new Error(`posts.json: every video needs an .mp4 src, a poster and a label in: ${where}`);
-      for (const x of [v.src, v.poster]) if (!fs.existsSync(path.join(root, 'assets/img/posts', x))) throw new Error(`posts.json: assets/img/posts/${x} is missing (${where})`);
+      for (const x of [v.src, v.poster]) if (!fs.existsSync(path.join(root, at(x)))) throw new Error(`posts.json: ${at(x)} is missing (${where})`);
     }
   }
   return posts.filter(p => p.show !== false).sort((a, b) => b.date.localeCompare(a.date));
@@ -77,13 +83,13 @@ function listPage(posts, en) {
   const pre = en ? '/en' : '', url = pre + '/news/';
   const name = en ? 'News' : 'お知らせ・ブログ';
   const items = posts.map(p => {
-    const pic = (p.photos || [])[0] || (p.videos || []).map(v => ({ src: v.poster }))[0];
+    const pic = (p.photos || []).map(f => at(f.small || f.src))[0] || (p.videos || []).map(v => at(v.poster))[0];
     return `      <li class="posts__item">
         <a href="${pre}/news/${p.slug}/">
           <p class="posts__meta"><time datetime="${p.date}">${dateText(p.date, en)}</time><span>${esc(en ? KINDS[p.kind] : p.kind)}</span></p>
           <h2>${esc(t(p, 'title', en))}</h2>
           <p class="posts__lead">${esc(t(p, 'lead', en) || t(p, 'text', en)[0])}</p>
-        </a>${pic ? `\n        <img src="/assets/img/posts/${pic.src}" alt="" width="240" height="240" loading="lazy" decoding="async">` : ''}
+        </a>${pic ? `\n        <img src="${pic}" alt="" width="240" height="240" loading="lazy" decoding="async">` : ''}
       </li>`;
   }).join('\n');
   return page({
@@ -109,19 +115,19 @@ function postPage(p, en) {
   const photos = p.photos || [], videos = p.videos || [];
   const ld = [
     { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, datePublished: p.date, inLanguage: en ? 'en' : 'ja', url: SITE + url, mainEntityOfPage: SITE + url,
-      ...(photos.length && { image: photos.map(f => `${SITE}/assets/img/posts/${f.src}`) }), author: { '@id': `${SITE}/#organization` }, publisher: { '@id': `${SITE}/#organization` } },
+      ...(photos.length && { image: photos.map(f => SITE + at(f.src)) }), author: { '@id': `${SITE}/#organization` }, publisher: { '@id': `${SITE}/#organization` } },
     crumbs(en, [[en ? 'Home' : 'トップ', pre + '/'], [en ? 'News' : 'お知らせ・ブログ', pre + '/news/'], [title, url]])
   ];
   const link = p.link ? `\n      <p><a class="link" href="${esc(p.link)}" rel="noopener">${esc(t(p, 'link_text', en) || (en ? 'See details' : '詳しく見る'))}</a></p>` : '';
   const films = videos.length ? `\n    <div class="post__photos post__videos">
-${videos.map(v => `      <figure><video src="/assets/img/posts/${v.src}" poster="/assets/img/posts/${v.poster}" muted loop playsinline controls preload="none" data-loop controlslist="nodownload" disablepictureinpicture aria-label="${esc(en && v.label_en || v.label)}"></video></figure>`).join('\n')}
+${videos.map(v => `      <figure><video src="${at(v.src)}" poster="${at(v.poster)}" muted loop playsinline controls preload="none" data-loop controlslist="nodownload" disablepictureinpicture aria-label="${esc(en && v.label_en || v.label)}"></video></figure>`).join('\n')}
     </div>` : '';
   const gallery = photos.length ? `\n    <div class="post__photos${photos.length === 1 ? ' post__photos--one' : ''}">
-${photos.map((f, i) => `      <figure><img src="/assets/img/posts/${f.src}" alt="${esc(en && f.alt_en || f.alt)}"${i ? ' loading="lazy"' : ''} decoding="async"></figure>`).join('\n')}
+${photos.map((f, i) => `      <figure><img src="${at(f.src)}" alt="${esc(en && f.alt_en || f.alt)}"${i ? ' loading="lazy"' : ''} decoding="async"></figure>`).join('\n')}
     </div>` : '';
   return page({
     en, url, title: `${title}｜${en ? 'abby Inc.' : '株式会社abby'}`, desc: (t(p, 'lead', en) || t(p, 'text', en)[0]).slice(0, 120),
-    image: photos[0] && `/assets/img/posts/${photos[0].src}`, ld,
+    image: photos[0] ? at(photos[0].src) : videos[0] && at(videos[0].poster), ld,
     body: `  <article class="wrap post">
     <p class="post__back"><a href="${pre}/news/">${en ? 'All news' : 'お知らせ・ブログ一覧'}</a></p>
     <header class="post__head">

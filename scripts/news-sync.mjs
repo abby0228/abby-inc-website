@@ -29,7 +29,7 @@ export function csv(s) {
 
 // Saves a file under a name made from its contents. Returns '' when it is not shared, missing, too big or not a picture/video.
 // A temporary fault stops the whole run instead, so a notice does not lose its picture for a while.
-async function save(url, kind, max) {
+export async function save(url, kind, max, dir = out, prefix = '/assets/news/') {
   let r;
   try { r = await fetch(url, { signal: AbortSignal.timeout(60000) }); } catch { throw new Error('a picture could not be fetched, trying again next time'); }
   if (r.status >= 500 || r.status === 429) throw new Error('a picture could not be fetched, trying again next time');
@@ -38,27 +38,28 @@ async function save(url, kind, max) {
   const data = Buffer.from(await r.arrayBuffer());
   if (!data.length || data.length > max) return '';
   const name = createHash('sha256').update(data).digest('hex').slice(0, 16) + '.' + TYPES[type];
-  fs.writeFileSync(path.join(out, name), data);
-  return '/assets/news/' + name;
+  fs.writeFileSync(path.join(dir, name), data);
+  return prefix + name;
 }
 
 // one link in the 画像・動画 column: { small, big, video?, youtube? }, or null when it cannot be shown
-async function media(u) {
+export async function media(u, dir = out, prefix = '/assets/news/') {
+  const save1 = (url, kind, max) => save(url, kind, max, dir, prefix);
   if (!/^https:\/\/[^\s"<>]+$/.test(u)) return null;
   let m = /^https:\/\/(?:drive|docs)\.google\.com\/(?:file\/(?:u\/\d+\/)?d\/|open\?(?:.*&)?id=|uc\?(?:.*&)?id=)([\w-]{10,})/.exec(u);
   if (m) {
-    const pic = n => save(`https://lh3.googleusercontent.com/d/${m[1]}=w${n}-rj`, 'image/', 8 * MB);
+    const pic = n => save1(`https://lh3.googleusercontent.com/d/${m[1]}=w${n}-rj`, 'image/', 8 * MB);
     const big = await pic(1600);
     if (!big) return null;
-    const video = await save(`https://drive.usercontent.google.com/download?id=${m[1]}&export=download`, 'video/', 25 * MB);
+    const video = await save1(`https://drive.usercontent.google.com/download?id=${m[1]}&export=download`, 'video/', 25 * MB);
     return { small: await pic(400) || big, big, ...(video && { video }) };
   }
   m = /^https:\/\/(?:(?:www\.|m\.)?youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/.exec(u);
   if (m) {
-    const big = await save(`https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg`, 'image/', 8 * MB);
+    const big = await save1(`https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg`, 'image/', 8 * MB);
     return big ? { small: big, big, youtube: m[1] } : null;
   }
-  const big = await save(u, 'image/', 8 * MB);
+  const big = await save1(u, 'image/', 8 * MB);
   return big ? { small: big, big } : null;
 }
 
