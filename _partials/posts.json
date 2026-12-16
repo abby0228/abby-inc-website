@@ -79,6 +79,11 @@
           "alt_en": "The display case at the 1st abby auction"
         },
         {
+          "src": "auction1-case-2.jpg",
+          "alt": "第1回 abbyオークションの展示ケース。ジュエリーと会社案内のポスター",
+          "alt_en": "A display case at the 1st abby auction, with jewellery and our company poster"
+        },
+        {
           "src": "auction1-brooch.jpg",
           "alt": "ダイヤモンドの花のブローチ",
           "alt_en": "Diamond flower brooch"
@@ -131,10 +136,10 @@
       ],
       "photos": [
         {
-          "src": "ijt-case.jpg",
-          "small": "ijt-case-s.jpg",
-          "alt": "国際宝飾展のabbyの展示ケース。ジュエリーと会社案内のポスター",
-          "alt_en": "The abby display case at the show, with jewellery and our company poster"
+          "src": "ijt-tiffany.jpg",
+          "small": "ijt-tiffany-s.jpg",
+          "alt": "ティファニーの本の上に並べたオニキスのネックレス、ゴールドのブレスレットとブローチ",
+          "alt_en": "An onyx necklace, gold bracelets and brooches laid on a Tiffany book"
         },
         {
           "src": "ijt-cartier.jpg",
