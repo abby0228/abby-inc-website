@@ -3,6 +3,8 @@
 // Also gives the homepage its three latest articles (latestHtml). Used by build.mjs before it fills in head, header and footer.
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
 
 const SITE = 'https://abby-inc.com';
 const MARK = '<!-- made by scripts/posts.mjs from _partials/posts.json -->';
@@ -24,6 +26,8 @@ const PER_PAGE = 12; // the archive shows this many, then もっと見る
 
 // a file name in assets/img/posts/ (articles typed in _partials/posts.json) or a full address (articles from the sheet)
 const at = src => src.startsWith('/') ? src : '/assets/img/posts/' + src;
+// the address a page uses: a site photo gets ?v= and a short code of its content, so a replaced photo is not taken from an old cache
+const photoUrl = src => { const p = at(src); if (!p.startsWith('/assets/img/posts/')) return p; const file = path.join(fileURLToPath(new URL('..', import.meta.url)), p); return fs.existsSync(file) ? p + '?v=' + crypto.createHash('sha1').update(fs.readFileSync(file)).digest('hex').slice(0, 8) : p; };
 
 // today in Japan. An article dated later waits until then (POSTS_TODAY=2027-01-01 to test).
 const today = () => process.env.POSTS_TODAY || new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
@@ -73,9 +77,9 @@ const plainLines = lines => lines.filter(s => !HEAD.test(s));
 // the list picture: the chosen photo (cover, counted from 1), else the first photo, else the first video's poster
 function thumbOf(p) {
   const f = (p.photos || [])[(p.cover || 1) - 1];
-  if (f) return at(f.small || f.src);
+  if (f) return photoUrl(f.small || f.src);
   const v = (p.videos || [])[0];
-  return v ? at(v.poster) : '';
+  return v ? photoUrl(v.poster) : '';
 }
 
 // one article in a list (archive, homepage, related)
@@ -196,25 +200,25 @@ function related(p, list) {
 function postPage(p, en, list) {
   const pre = en ? '/en' : '', url = `${pre}/news/${p.slug}/`, title = t(p, 'title', en);
   const photos = p.photos || [], videos = p.videos || [], [main, ...rest] = photos;
-  const image = main ? at(main.src) : videos[0] && at(videos[0].poster);
+  const image = main ? photoUrl(main.src) : videos[0] && photoUrl(videos[0].poster);
   const desc = (t(p, 'seo_desc', en) || leadOf(p, en)).slice(0, 120);
   const i = list.indexOf(p), newer = list[i - 1], older = list[i + 1];
   const ld = [
     { '@context': 'https://schema.org', '@type': p.kind === 'イベント' ? 'Article' : 'NewsArticle', headline: title.slice(0, 110), description: desc,
       datePublished: `${p.date}T09:00:00+09:00`, inLanguage: en ? 'en' : 'ja', url: SITE + url, mainEntityOfPage: SITE + url, articleSection: cat(p, en),
-      ...((photos.length || image) && { image: photos.length ? photos.map(f => SITE + at(f.src)) : [SITE + image] }),
+      ...((photos.length || image) && { image: photos.length ? photos.map(f => SITE + photoUrl(f.src)) : [SITE + image] }),
       author: { '@id': `${SITE}/#organization` }, publisher: { '@id': `${SITE}/#organization` } },
     crumbsLd([[HOME(en), pre + '/'], [NAME(en), pre + '/news/'], [title, url]])
   ];
   const text = t(p, 'text', en).map(s => HEAD.test(s) ? `      <h2>${esc(s.replace(HEAD, ''))}</h2>` : `      <p>${esc(s)}</p>`).join('\n');
   const links = linksOf(p).map(l => `\n      <p><a class="link" href="${esc(l.url)}" rel="noopener">${esc((en ? l.text_en : l.text) || (en ? 'See details' : '詳しく見る'))}</a></p>`).join('');
   const lead = t(p, 'lead', en) ? `\n      <p class="post__lead">${esc(t(p, 'lead', en))}</p>` : '';
-  const hero = main ? `\n    <figure class="post__main"><img src="${at(main.src)}" alt="${esc(en && main.alt_en || main.alt)}" decoding="async" fetchpriority="high"></figure>` : '';
+  const hero = main ? `\n    <figure class="post__main"><img src="${photoUrl(main.src)}" alt="${esc(en && main.alt_en || main.alt)}" decoding="async" fetchpriority="high"></figure>` : '';
   const films = videos.length ? `\n    <div class="post__photos post__videos">
-${videos.map(v => `      <figure><video src="${at(v.src)}" poster="${at(v.poster)}" muted loop playsinline controls preload="none" data-loop controlslist="nodownload" disablepictureinpicture aria-label="${esc(en && v.label_en || v.label)}"></video></figure>`).join('\n')}
+${videos.map(v => `      <figure><video src="${photoUrl(v.src)}" poster="${photoUrl(v.poster)}" muted loop playsinline controls preload="none" data-loop controlslist="nodownload" disablepictureinpicture aria-label="${esc(en && v.label_en || v.label)}"></video></figure>`).join('\n')}
     </div>` : '';
   const gallery = rest.length ? `\n    <div class="post__photos${rest.length === 1 ? ' post__photos--one' : ''}">
-${rest.map(f => `      <figure><img src="${at(f.src)}" alt="${esc(en && f.alt_en || f.alt)}" loading="lazy" decoding="async"></figure>`).join('\n')}
+${rest.map(f => `      <figure><img src="${photoUrl(f.src)}" alt="${esc(en && f.alt_en || f.alt)}" loading="lazy" decoding="async"></figure>`).join('\n')}
     </div>` : '';
   const step = (q, rel, label) => q ? `<a class="post__step post__step--${rel}" href="${pre}/news/${q.slug}/" rel="${rel}"><span>${label}</span><b>${esc(t(q, 'title', en))}</b></a>` : '<span></span>';
   const pager = newer || older ? `\n    <nav class="post__pager" aria-label="${en ? 'More news' : '前後の記事'}">
