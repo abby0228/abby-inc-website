@@ -34,7 +34,7 @@
 </script>
 <script src="/assets/js/news-archive.js?v=a2" defer></script>
 <script src="/assets/js/news-modal.js?v=m2" defer></script>
-<script src="/assets/js/news-past.js?v=p1" defer></script>
+<script src="/assets/js/news-past.js?v=p2" defer></script>
 </head>
 <body class="posts">
 <!-- @header -->
@@ -136,9 +136,11 @@
     <p class="archive__none" hidden>No news matches. <button type="button" class="link">Clear</button></p>
     <p class="archive__more" hidden><button type="button" class="more-btn link">Show more</button></p>
     <section class="past-notices" aria-labelledby="past-title" hidden>
-      <h2 id="past-title">Past notices</h2>
-      <p>Auctions, viewings and other notices that have ended.</p>
-      <ul class="past-notices__list"></ul>
+      <div class="archive__head">
+        <h2 id="past-title">Past notices</h2>
+        <p>Auctions, viewings and other notices that have ended.</p>
+      </div>
+      <ul class="pcards past-notices__list"></ul>
     </section>
   </div>
 </main>

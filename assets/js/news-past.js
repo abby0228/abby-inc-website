@@ -2,7 +2,7 @@
  * Without this script the section stays hidden; the notices still in date are on the top page. */
 (function () {
   'use strict';
-  var box = document.querySelector('.past-notices'), ul = box && box.querySelector('.past-notices__list');
+  var sec = document.querySelector('.past-notices'), ul = sec && sec.querySelector('.past-notices__list');
   if (!ul || !window.fetch) return;
   var EN = document.documentElement.lang === 'en';
   var KINDS = { 'オークション': 'Auction', '下見会': 'Viewing', '展示会': 'Exhibition', 'イベント': 'Event', '休業': 'Closed', 'お知らせ': 'News' };
@@ -33,15 +33,21 @@
     (Array.isArray(res[1]) ? res[1] : []).forEach(function (n) { var b = iso(n['終了日']) || iso(n['開始日']); if (b && b < today) add(n); });
     if (!list.length) return;
     list.sort(function (x, y) { return x.a < y.a ? 1 : -1; });
+    var year = '';
     list.forEach(function (p) {
-      var n = p.n, ja = EN && !n['英語タイトル'], li = el('li'), div = el('div');
-      li.appendChild(el('p', 'past-notices__when', text(p.a, p.b)));
-      div.appendChild(el('p', 'news__label', EN ? KINDS[n['種類']] : n['種類']));
-      var h = el('h3', '', ja ? n['タイトル'] : EN ? n['英語タイトル'] : n['タイトル']); if (ja) h.lang = 'ja'; div.appendChild(h);
-      var t = EN && !ja ? n['英語説明'] : n['説明'];
-      if (t) { var tp = el('p', '', t); if (ja) tp.lang = 'ja'; div.appendChild(tp); }
-      li.appendChild(div); ul.appendChild(li);
+      var n = p.n, ja = EN && !n['英語タイトル'], y = p.a.slice(0, 4);
+      if (y !== year) { year = y; var yl = el('li', 'pcards__year'); yl.appendChild(el('h3', '', EN ? y : y + '年')); ul.appendChild(yl); }
+      var li = el('li', 'pcard pcard--past'), link = /^https?:\/\//.test(n['リンク'] || '') ? n['リンク'] : '';
+      var box = el(link ? 'a' : 'div');
+      if (link) { box.href = link; box.rel = 'noopener'; }
+      var pic = el('span', 'pcard__pic'), w = el('span', 'pcard__word', KINDS[n['種類']]); w.setAttribute('aria-hidden', 'true'); pic.appendChild(w); box.appendChild(pic);
+      var meta = el('span', 'pcard__meta'); meta.appendChild(el('span', 'pcard__cat', EN ? KINDS[n['種類']] : n['種類']));
+      var t = el('time', '', text(p.a, p.b)); t.dateTime = p.a; meta.appendChild(t); box.appendChild(meta);
+      var h = el('h4', 'pcard__title', ja ? n['タイトル'] : EN ? n['英語タイトル'] : n['タイトル']); if (ja) h.lang = 'ja'; box.appendChild(h);
+      var d = EN && !ja ? n['英語説明'] : n['説明'];
+      if (d) { var dp = el('span', 'pcard__lead', d); if (ja) dp.lang = 'ja'; box.appendChild(dp); }
+      li.appendChild(box); ul.appendChild(li);
     });
-    box.hidden = false;
+    sec.hidden = false;
   });
 })();

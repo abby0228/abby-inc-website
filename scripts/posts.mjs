@@ -150,7 +150,7 @@ function listPage(posts, en) {
     title: en ? 'News｜abby Inc.' : 'お知らせ・ニュース｜株式会社abby',
     desc: en ? 'News from abby Inc.: company news, auctions, press and events.' : '株式会社abbyのお知らせ・ニュース。会社情報、事業活動、オークション、メディア掲載、イベントなどをお伝えします。',
     ld: [crumbsLd([[HOME(en), pre + '/'], [NAME(en), url]])],
-    script: ['/assets/js/news-archive.js?v=a2', MODAL, '/assets/js/news-past.js?v=p1'],
+    script: ['/assets/js/news-archive.js?v=a2', MODAL, '/assets/js/news-past.js?v=p2'],
     body: `  <div class="wrap archive">
     ${crumbsNav(en, [[HOME(en), pre + '/'], [NAME(en), url]])}
     <header class="archive__head">
@@ -177,9 +177,11 @@ ${items}
     <p class="archive__none" hidden>${L.none} <button type="button" class="link">${L.clear}</button></p>
     <p class="archive__more" hidden><button type="button" class="more-btn link">${L.more}</button></p>
     <section class="past-notices" aria-labelledby="past-title" hidden>
-      <h2 id="past-title">${en ? 'Past notices' : '過去のお知らせ'}</h2>
-      <p>${en ? 'Auctions, viewings and other notices that have ended.' : '終了したオークション・下見会などのお知らせです。'}</p>
-      <ul class="past-notices__list"></ul>
+      <div class="archive__head">
+        <h2 id="past-title">${en ? 'Past notices' : '過去のお知らせ'}</h2>
+        <p>${en ? 'Auctions, viewings and other notices that have ended.' : '終了したオークション・下見会などのお知らせです。'}</p>
+      </div>
+      <ul class="pcards past-notices__list"></ul>
     </section>
   </div>`
   });
