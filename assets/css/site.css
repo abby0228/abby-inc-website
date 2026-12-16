@@ -834,16 +834,22 @@ html[lang="en"] .loop__node .loop__long { font-size: 18px; }
 .news--now { margin-bottom: clamp(48px, 5vw, 80px); padding-top: 0; }
 .news--now:not(:has(.news__list)) { display: none; }
 
-/* ---------- home: the creed inside the banner, under the lead ----------
- * Three short lines (label | phrase) between fine rules, the phrase in the display face, one step under the lead's measure. */
-.hero__creed { max-width: 30em; margin-top: clamp(24px, 2.4vw, 36px); border-top: 1px solid #C9C6BF; }
-.hero__creed > div { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); align-items: baseline; gap: 0 16px; padding: 10px 0 9px; border-bottom: 1px solid #C9C6BF; }
-.hero__creed dt { justify-self: start; font-size: 13px; font-weight: 500; letter-spacing: .06em; line-height: 1.6; color: var(--black); box-shadow: inset 0 -2px var(--yellow); }
-.hero__creed dd { margin: 0; font: 400 clamp(17px, 1.35vw, 20px)/1.55 var(--f-display); letter-spacing: .04em; color: var(--black); font-feature-settings: "palt"; }
-.hero__creed + .hero__links { margin-top: clamp(24px, 2.4vw, 32px); }
+/* ---------- home: the creed as a thin black stripe under the banner ----------
+ * Only the three phrases (their longer explanations are on the company page), side by side between fine rules. */
+.stripe { display: grid; grid-template-columns: calc((100% - var(--col)) * 2 / 12) repeat(3, minmax(0, 1fr)); gap: 0 clamp(20px, 2.4vw, 40px); align-items: start; padding: clamp(32px, 3.2vw, 44px) var(--gutter); background: var(--black); color: var(--on-black); }
+.stripe__head { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.stripe h2 { font-size: clamp(24px, 2.2vw, 32px); color: var(--ivory); }
+.stripe .link { color: var(--ivory); font-size: 15px; }
+.stripe :focus-visible { outline-color: var(--ivory); }
+.stripe__list { display: contents; }
+.stripe__list > div { padding-left: clamp(20px, 2.4vw, 36px); border-left: 1px solid #4A4743; }
+.stripe dt { font-size: 13px; font-weight: 500; letter-spacing: .06em; line-height: 1.6; color: var(--yellow); }
+.stripe dd { margin: 6px 0 0; font: 400 clamp(18px, 1.45vw, 21px)/1.5 var(--f-display); letter-spacing: .04em; color: var(--ivory); font-feature-settings: "palt"; text-wrap: balance; }
 @media (max-width: 900px) {
-  .hero__creed { margin-top: 20px; }
-  .hero__creed > div { grid-template-columns: 5.5em minmax(0, 1fr); padding: 9px 0 8px; }
+  .stripe { grid-template-columns: minmax(0, 1fr); padding-block: 32px 28px; }
+  .stripe__head { flex-direction: row; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+  .stripe__list > div { display: grid; grid-template-columns: 5.2em minmax(0, 1fr); align-items: baseline; gap: 0 12px; padding: 12px 0; border-left: 0; border-top: 1px solid #4A4743; }
+  .stripe dd { margin: 0; font-size: clamp(16px, 4.6vw, 19px); }
 }
 
 /* what is on now or coming up: a small yellow tag, so a live auction is easy to tell from a past result */
@@ -864,3 +870,40 @@ html[lang="en"] .loop__node .loop__long { font-size: 18px; }
 
 /* no sound on the site: the sound and volume buttons are not shown in video controls */
 video::-webkit-media-controls-mute-button, video::-webkit-media-controls-volume-slider, video::-webkit-media-controls-volume-control-container { display: none !important; }
+
+/* ---------- home: this morning's large type, figures, brand list and photo row (the owner preferred them) ---------- */
+.home main h2 { font-size: clamp(27px, 3.1vw, 44px); }
+.home main .stripe h2 { font-size: clamp(22px, 1.9vw, 28px); }
+.home .hero h1 { font-size: clamp(31px, 3.8vw, 60px); }
+.home .intro h2 { font-size: clamp(26px, 2.7vw, 40px); }
+.home .services h3 { font-size: clamp(23px, 2.2vw, 32px); }
+.home .feature h3 { font-size: clamp(24px, 2.5vw, 36px); }
+.home .past-title { margin-top: clamp(64px, 7vw, 104px); font-size: clamp(22px, 2vw, 30px); }
+.home .ledger { display: block; columns: 2; column-gap: var(--col); margin-top: 40px; }
+.home .ledger li { break-inside: avoid; font-size: clamp(26px, 3.2vw, 50px); }
+.home .figures { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0 var(--col); margin-top: clamp(48px, 6vw, 88px); }
+.home .figures p { display: flex; flex-direction: column; justify-content: center; gap: 0; padding: clamp(20px, 2.2vw, 32px) 0; }
+.home .figures .figures__main { grid-row: span 2; justify-content: flex-end; }
+.home .figures p:last-child { padding-left: 0; border-top: 1px solid var(--line); }
+.home .figures__label { font-size: 15px; line-height: 1.7; }
+.home .figures__num { gap: .12em; }
+.home .figures__num b { font-size: clamp(60px, 7vw, 116px); line-height: 1.15; letter-spacing: -.02em; }
+.home .figures__main b { font-size: clamp(88px, 23vw, 400px); line-height: 1; letter-spacing: -.045em; }
+.home .figures__num i { font-size: clamp(20px, 2vw, 34px); }
+.home .figures__main i { font-size: clamp(26px, 3.2vw, 50px); }
+.home .figures__types { margin-top: 8px; font-size: clamp(21px, 2vw, 31px); line-height: 1.6; }
+.home .mosaic.past-more { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 56px clamp(12px, 1.6vw, 24px); }
+.js .home .past-more:not(.is-open) .tile:nth-child(n+5) { display: none; }
+.home .past-more .tile__brand { font-size: 19px; }
+.home .past-more .tile__name { font-size: 15px; line-height: 1.7; }
+@media (max-width: 900px) {
+  .home .ledger { columns: 2; column-gap: 20px; margin-top: 24px; }
+  .home .ledger li { font-size: clamp(17px, 4.8vw, 30px); line-height: 1.5; }
+  .home .figures { grid-template-columns: minmax(0, 1fr); gap: 0 24px; }
+  .home .figures .figures__main { grid-row: auto; }
+  .home .figures p + p { border-top: 1px solid var(--line); }
+  .home .figures__main b { font-size: clamp(130px, 46vw, 320px); }
+  .home .figures__num b:not(.figures__main b) { font-size: clamp(56px, 17vw, 120px); }
+  .home .mosaic.past-more { grid-template-columns: 1fr 1fr; gap: 40px 12px; }
+}
+.home main .news h2 { font-size: clamp(22px, 1.9vw, 28px); }
