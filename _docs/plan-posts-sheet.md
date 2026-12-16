@@ -1,6 +1,6 @@
-﻿# Plan: news and blog posts from the Google Sheet
+# Plan: news and blog posts from the Google Sheet
 
-16 Dec 2026. Step 1 built and tested locally (not pushed). Step 2 done: tab 記事 made, published as CSV, secret POSTS_SHEET. Nothing goes live without the owner's yes.
+16 Dec 2026. Steps 1–4 done: code pushed (e944f37), tab 記事 published as CSV, secret POSTS_SHEET, first run OK, how-to in updating.md. Nothing goes live without the owner's yes.
 
 **Goal:** staff write a post in a new tab, 記事, of the same Google Sheet they use for news. After the next run (or after pressing Run workflow) the post is on /news/ and /en/news/ with its photos and videos. No file editing.
 

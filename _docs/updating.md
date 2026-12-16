@@ -30,6 +30,28 @@ publishes. With no notices, the section hides. Use only dates that have been ann
 
 Next auction: the dates are on https://abby-auction.com/auction and @abby_auction (viewing 13–15, auction on the 16th each month; check before adding).
 
+## News and blog posts (/news/)
+
+Each post gets its own page under /news/ (and /en/news/ when the English columns are filled in). The top page's news list links to it.
+
+**Normal way: the sheet tab 記事** (same spreadsheet). One row per post.
+
+1. Fill in 日付, 種類 (お知らせ, メディア掲載, イベント, オークション, ブログ), タイトル and 本文. Each line break in 本文 starts a new paragraph. 一覧の説明 is the short line in the list; left empty, the first paragraph is used.
+2. 写真・動画: Google Drive links, one per line, up to 8, each shared with "Anyone with the link". 写真の説明: one line per photo or video, in the same order (it is read aloud to blind visitors and shown to Google).
+3. リンク / リンクの文字: an optional https link to an article or page, and the words on its button.
+4. English columns are optional. Without 英語タイトル and 英語本文 the post is Japanese only.
+5. Check that 確認 says OK, then set 表示 to はい. At the next run (about twice a day, or at once with Run workflow) the post is on the site.
+
+- ページ名 is made by the sheet (date-number). Changing the date of a published post changes its address, so old links stop working.
+- Photos: no price tags, item numbers, serial numbers or people's faces. Figures, results and news about other companies need the CEO's check first. No prices, costs or customer details.
+- A row with a problem is left out and the run log says which row and why; the other posts still publish. If the tab cannot be read at all, the posts stay as they were and the run is marked failed.
+- Setting 表示 back to いいえ, or deleting the row, removes the post and its pictures at the next run.
+- The tab's address is the GitHub secret `POSTS_SHEET` (Publish to web → 記事 → CSV). Never write it in a file.
+
+**Fixed posts:** the first posts live in `_partials/posts.json` (pictures in `assets/img/posts/`). Edit there and run `node scripts/build.mjs`. A sheet row may not reuse one of their page names.
+
+Post pages load `assets/css/news-fonts.css`, which covers common kanji, so new posts need no font step. A rare kanji shows in the phone's own font.
+
 ## Company details (phone, address, hours, licence)
 
 **Normal way: the sheet tab 会社情報** (same spreadsheet as the news). Change a cell in the 値 Value column. At the next run every page shows the new value. GitHub runs the job far less often than
