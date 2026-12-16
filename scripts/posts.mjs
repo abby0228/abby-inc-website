@@ -154,7 +154,7 @@ function listPage(posts, en) {
     title: en ? 'News｜abby Inc.' : 'お知らせ・ニュース｜株式会社abby',
     desc: en ? 'News from abby Inc.: company news, auctions, press and events.' : '株式会社abbyのお知らせ・ニュース。会社情報、事業活動、オークション、メディア掲載、イベントなどをお伝えします。',
     ld: [crumbsLd([[HOME(en), pre + '/'], [NAME(en), url]])],
-    script: ['/assets/js/news-archive.js?v=a2', MODAL, '/assets/js/news-past.js?v=p2', '/assets/js/news.js?v=c12'],
+    script: ['/assets/js/news-archive.js?v=a2', MODAL, '/assets/js/news-past.js?v=p3', '/assets/js/news.js?v=c12'],
     body: `  <div class="wrap archive">
     ${crumbsNav(en, [[HOME(en), pre + '/'], [NAME(en), url]])}
     <header class="archive__head">
@@ -189,7 +189,10 @@ ${items}
         <h2 id="past-title">${en ? 'Past notices' : '過去のお知らせ'}</h2>
         <p>${en ? 'Auctions, viewings and other notices that have ended.' : '終了したオークション・下見会などのお知らせです。'}</p>
       </div>
-      <ul class="pcards past-notices__list"></ul>
+      <details class="past-notices__box">
+        <summary class="link">${en ? 'Show past notices' : '過去のお知らせを見る'}<span class="past-notices__count"></span></summary>
+        <ul class="past-notices__list"></ul>
+      </details>
     </section>
   </div>`
   });

@@ -33,21 +33,17 @@
     (Array.isArray(res[1]) ? res[1] : []).forEach(function (n) { var b = iso(n['終了日']) || iso(n['開始日']); if (b && b < today) add(n); });
     if (!list.length) return;
     list.sort(function (x, y) { return x.a < y.a ? 1 : -1; });
-    var year = '';
+    // one plain line each: date, kind, title (a link when there is one); no pictures or summaries
     list.forEach(function (p) {
-      var n = p.n, ja = EN && !n['英語タイトル'], y = p.a.slice(0, 4);
-      if (y !== year) { year = y; var yl = el('li', 'pcards__year'); yl.appendChild(el('h3', '', EN ? y : y + '年')); ul.appendChild(yl); }
-      var li = el('li', 'pcard pcard--past'), link = /^https?:\/\//.test(n['リンク'] || '') ? n['リンク'] : '';
-      var box = el(link ? 'a' : 'div');
-      if (link) { box.href = link; box.rel = 'noopener'; }
-      var pic = el('span', 'pcard__pic'), w = el('span', 'pcard__word', KINDS[n['種類']]); w.setAttribute('aria-hidden', 'true'); pic.appendChild(w); box.appendChild(pic);
-      var meta = el('span', 'pcard__meta'); meta.appendChild(el('span', 'pcard__cat', EN ? KINDS[n['種類']] : n['種類']));
-      var t = el('time', '', text(p.a, p.b)); t.dateTime = p.a; meta.appendChild(t); box.appendChild(meta);
-      var h = el('h4', 'pcard__title', ja ? n['タイトル'] : EN ? n['英語タイトル'] : n['タイトル']); if (ja) h.lang = 'ja'; box.appendChild(h);
-      var d = EN && !ja ? n['英語説明'] : n['説明'];
-      if (d) { var dp = el('span', 'pcard__lead', d); if (ja) dp.lang = 'ja'; box.appendChild(dp); }
-      li.appendChild(box); ul.appendChild(li);
+      var n = p.n, ja = EN && !n['英語タイトル'], link = /^https?:\/\//.test(n['リンク'] || '') ? n['リンク'] : '';
+      var li = el('li'), t = el('time', 'past-notices__date', text(p.a, p.b)); t.dateTime = p.a;
+      var kind = el('span', 'past-notices__kind', EN ? KINDS[n['種類']] : n['種類']);
+      var title = el(link ? 'a' : 'span', 'past-notices__title', ja ? n['タイトル'] : EN ? n['英語タイトル'] : n['タイトル']);
+      if (ja) title.lang = 'ja';
+      if (link) { title.href = link; title.rel = 'noopener'; }
+      li.appendChild(t); li.appendChild(kind); li.appendChild(title); ul.appendChild(li);
     });
+    var c = sec.querySelector('.past-notices__count'); if (c) c.textContent = EN ? '(' + list.length + ')' : '（' + list.length + '件）';
     sec.hidden = false;
   });
 })();

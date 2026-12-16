@@ -21,7 +21,7 @@
 <link rel="icon" href="/assets/img/brand/icons/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/img/brand/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/css/site.css?v=c28">
+<link rel="stylesheet" href="/assets/css/site.css?v=c29">
 <script>document.documentElement.classList.add('js')</script>
 <script src="/assets/js/site.js?v=c21" defer></script>
 <link rel="alternate" hreflang="ja" href="https://abby-inc.com/news/">
@@ -34,7 +34,7 @@
 </script>
 <script src="/assets/js/news-archive.js?v=a2" defer></script>
 <script src="/assets/js/news-modal.js?v=m2" defer></script>
-<script src="/assets/js/news-past.js?v=p2" defer></script>
+<script src="/assets/js/news-past.js?v=p3" defer></script>
 <script src="/assets/js/news.js?v=c12" defer></script>
 </head>
 <body class="posts">
@@ -145,7 +145,10 @@
         <h2 id="past-title">過去のお知らせ</h2>
         <p>終了したオークション・下見会などのお知らせです。</p>
       </div>
-      <ul class="pcards past-notices__list"></ul>
+      <details class="past-notices__box">
+        <summary class="link">過去のお知らせを見る<span class="past-notices__count"></span></summary>
+        <ul class="past-notices__list"></ul>
+      </details>
     </section>
   </div>
 </main>

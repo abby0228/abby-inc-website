@@ -394,10 +394,23 @@ a.pcard__cat { display: inline-flex; align-items: center; min-height: 44px; marg
   .mvv--home .mvv__pair { gap: 20px; margin-top: 32px; }
   .mvv--home .mvv__sub > p:last-child { display: none; }
 }
-.past-notices { margin-top: clamp(80px, 9vw, 136px); padding-top: clamp(40px, 4vw, 64px); border-top: 1px solid var(--line); }
+.past-notices { margin-top: clamp(64px, 6vw, 96px); padding-top: clamp(32px, 3vw, 48px); border-top: 1px solid var(--line); }
 .past-notices[hidden] { display: none; }
-.past-notices .archive__head h2 { font-size: clamp(24px, 2.4vw, 34px); }
-.past-notices__list { margin-top: clamp(20px, 2vw, 28px); }
+.past-notices .archive__head { padding: 0 0 8px; }
+.past-notices .archive__head h2 { font-size: clamp(19px, 1.6vw, 23px); }
+.past-notices .archive__head p { margin-top: 6px; font-size: 14px; }
+.past-notices__box > summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; list-style: none; font-size: 15px; }
+.past-notices__box > summary::-webkit-details-marker { display: none; }
+:lang(en) .past-notices__count { margin-left: .35em; }
+.past-notices__box > summary::after { content: "+"; margin-left: .6em; font-weight: 400; }
+.past-notices__box[open] > summary::after { content: "–"; }
+.past-notices__list { margin-top: 12px; border-top: 1px solid var(--line); }
+.past-notices__list li { display: grid; grid-template-columns: 15em 7em minmax(0, 1fr); gap: 2px 24px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1.7; }
+.past-notices__date, .past-notices__kind { color: var(--grey); }
+.past-notices__title { color: var(--black); }
+a.past-notices__title { text-decoration: underline 1px var(--line); text-underline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) { a.past-notices__title:hover { text-decoration-color: var(--yellow); } }
+@media (max-width: 700px) { .past-notices__list li { grid-template-columns: auto minmax(0, 1fr); } .past-notices__title { grid-column: 1 / -1; } }
 .pcard--past .pcard__pic { background: #EFEEEA; }
 .pcard--past .pcard__word { color: #8B867B; }
 .creed { margin-top: clamp(36px, 4vw, 64px); border-top: 1px solid var(--line); }
