@@ -834,30 +834,11 @@ html[lang="en"] .loop__node .loop__long { font-size: 18px; }
 .news--now { margin-bottom: clamp(48px, 5vw, 80px); padding-top: 0; }
 .news--now:not(:has(.news__list)) { display: none; }
 
-/* ---------- home: the creed as a black stripe under the banner ----------
- * The banner carries the mission as its catch phrase, so the stripe shows the vision and values, each in full. */
-.stripe { display: grid; grid-template-columns: calc((100% - var(--col)) * 3 / 12) repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 3vw, 56px); align-items: start; padding: clamp(36px, 3.6vw, 52px) var(--gutter); background: var(--black); color: var(--on-black); }
-.stripe__head { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
-.stripe h2 { color: var(--ivory); }
-.stripe .link { color: var(--ivory); font-size: 15px; }
-.stripe :focus-visible { outline-color: var(--ivory); }
-.stripe__list { display: contents; }
-.stripe__list > div { padding-left: clamp(20px, 2.4vw, 40px); border-left: 1px solid #4A4743; }
-.stripe dt { font-size: 13px; font-weight: 500; letter-spacing: .06em; line-height: 1.6; color: var(--yellow); }
-.stripe dd { margin: 6px 0 0; }
-.stripe dd b { display: block; font: 400 clamp(20px, 1.8vw, 26px)/1.5 var(--f-display); letter-spacing: .04em; color: var(--ivory); font-feature-settings: "palt"; text-wrap: balance; }
-.stripe dd > span { display: block; max-width: 30em; margin-top: 8px; font-size: 15px; line-height: 1.85; color: var(--on-black); }
-@media (max-width: 900px) {
-  .stripe { grid-template-columns: minmax(0, 1fr); padding-block: 32px 12px; }
-  .stripe__head { flex-direction: row; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
-  .stripe__list > div { padding: 18px 0 20px; border-left: 0; border-top: 1px solid #4A4743; }
-  .stripe dd b { font-size: clamp(19px, 5vw, 22px); }
-}
-
 /* what is on now or coming up: a small yellow tag, so a live auction is easy to tell from a past result */
 .news .news__label b { display: inline-block; margin: 0 0 0 .6em; padding: 0 .5em; background: var(--yellow); box-shadow: none; color: var(--black); font-size: 13px; font-weight: 500; line-height: 1.75; }
 /* home: 開催中・開催予定, then お知らせ, each with its heading in the left column */
-.news--events + .news--latest { margin-top: clamp(40px, 4vw, 64px); padding-top: clamp(40px, 4vw, 64px); border-top: 1px solid var(--line); }
+.news--events + .news--latest { position: relative; margin-top: clamp(40px, 4vw, 64px); padding-top: clamp(40px, 4vw, 64px); }
+.news--events + .news--latest::before { content: ""; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); height: 1px; background: var(--line); }
 
 /* ---------- home: one type scale ----------
  * 13 labels · 15 small text · 16 body · 19 names · 23 small headings · 28 headings in a section · 36 section titles · 50 title.
@@ -875,7 +856,6 @@ video::-webkit-media-controls-mute-button, video::-webkit-media-controls-volume-
 
 /* ---------- home: this morning's large type, figures, brand list and photo row (the owner preferred them) ---------- */
 .home main h2 { font-size: clamp(27px, 3.1vw, 44px); }
-.home main .stripe h2 { font-size: clamp(22px, 1.9vw, 28px); }
 .home .hero h1 { font-size: clamp(31px, 3.8vw, 60px); }
 .home .intro h2 { font-size: clamp(26px, 2.7vw, 40px); }
 .home .services h3 { font-size: clamp(23px, 2.2vw, 32px); }
