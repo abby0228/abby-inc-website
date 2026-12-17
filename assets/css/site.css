@@ -834,22 +834,24 @@ html[lang="en"] .loop__node .loop__long { font-size: 18px; }
 .news--now { margin-bottom: clamp(48px, 5vw, 80px); padding-top: 0; }
 .news--now:not(:has(.news__list)) { display: none; }
 
-/* ---------- home: the creed as a thin black stripe under the banner ----------
- * Only the three phrases (their longer explanations are on the company page), side by side between fine rules. */
-.stripe { display: grid; grid-template-columns: calc((100% - var(--col)) * 2 / 12) repeat(3, minmax(0, 1fr)); gap: 0 clamp(20px, 2.4vw, 40px); align-items: start; padding: clamp(32px, 3.2vw, 44px) var(--gutter); background: var(--black); color: var(--on-black); }
+/* ---------- home: the creed as a black stripe under the banner ----------
+ * The banner carries the mission as its catch phrase, so the stripe shows the vision and values, each in full. */
+.stripe { display: grid; grid-template-columns: calc((100% - var(--col)) * 3 / 12) repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 3vw, 56px); align-items: start; padding: clamp(36px, 3.6vw, 52px) var(--gutter); background: var(--black); color: var(--on-black); }
 .stripe__head { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
-.stripe h2 { font-size: clamp(24px, 2.2vw, 32px); color: var(--ivory); }
+.stripe h2 { color: var(--ivory); }
 .stripe .link { color: var(--ivory); font-size: 15px; }
 .stripe :focus-visible { outline-color: var(--ivory); }
 .stripe__list { display: contents; }
-.stripe__list > div { padding-left: clamp(20px, 2.4vw, 36px); border-left: 1px solid #4A4743; }
+.stripe__list > div { padding-left: clamp(20px, 2.4vw, 40px); border-left: 1px solid #4A4743; }
 .stripe dt { font-size: 13px; font-weight: 500; letter-spacing: .06em; line-height: 1.6; color: var(--yellow); }
-.stripe dd { margin: 6px 0 0; font: 400 clamp(18px, 1.45vw, 21px)/1.5 var(--f-display); letter-spacing: .04em; color: var(--ivory); font-feature-settings: "palt"; text-wrap: balance; }
+.stripe dd { margin: 6px 0 0; }
+.stripe dd b { display: block; font: 400 clamp(20px, 1.8vw, 26px)/1.5 var(--f-display); letter-spacing: .04em; color: var(--ivory); font-feature-settings: "palt"; text-wrap: balance; }
+.stripe dd > span { display: block; max-width: 30em; margin-top: 8px; font-size: 15px; line-height: 1.85; color: var(--on-black); }
 @media (max-width: 900px) {
-  .stripe { grid-template-columns: minmax(0, 1fr); padding-block: 32px 28px; }
-  .stripe__head { flex-direction: row; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
-  .stripe__list > div { display: grid; grid-template-columns: 5.2em minmax(0, 1fr); align-items: baseline; gap: 0 12px; padding: 12px 0; border-left: 0; border-top: 1px solid #4A4743; }
-  .stripe dd { margin: 0; font-size: clamp(16px, 4.6vw, 19px); }
+  .stripe { grid-template-columns: minmax(0, 1fr); padding-block: 32px 12px; }
+  .stripe__head { flex-direction: row; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+  .stripe__list > div { padding: 18px 0 20px; border-left: 0; border-top: 1px solid #4A4743; }
+  .stripe dd b { font-size: clamp(19px, 5vw, 22px); }
 }
 
 /* what is on now or coming up: a small yellow tag, so a live auction is easy to tell from a past result */
@@ -907,3 +909,4 @@ video::-webkit-media-controls-mute-button, video::-webkit-media-controls-volume-
   .home .mosaic.past-more { grid-template-columns: 1fr 1fr; gap: 40px 12px; }
 }
 .home main .news h2 { font-size: clamp(22px, 1.9vw, 28px); }
+@media (min-width: 901px) { .home .ledger { columns: 3; column-gap: clamp(32px, 4vw, 72px); } .home .ledger li { font-size: clamp(24px, 2.4vw, 36px); } }
