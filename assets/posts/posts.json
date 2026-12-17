@@ -114,6 +114,12 @@
    ],
    "photos": [
     {
+     "src": "/assets/img/posts/ijt-autumn-2026-logo.jpg",
+     "small": "/assets/img/posts/ijt-autumn-2026-logo-s.jpg",
+     "alt": "第14回 国際宝飾展 秋（秋のIJT）のロゴ",
+     "alt_en": "Logo of the 14th International Jewellery Tokyo Autumn"
+    },
+    {
      "src": "/assets/img/posts/ijt-tiffany.jpg",
      "small": "/assets/img/posts/ijt-tiffany-s.jpg",
      "alt": "ティファニーの本の上に並べたオニキスのネックレス、ゴールドのブレスレットとブローチ",
