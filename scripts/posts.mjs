@@ -232,6 +232,11 @@ ${rest.map(f => `      <figure><img src="${photoUrl(f.src)}" alt="${esc(en && f.
       ${step(older, 'prev', en ? 'Previous' : '前の記事')}
       ${step(newer, 'next', en ? 'Next' : '次の記事')}
     </nav>` : '';
+  const cta = en ? '' : `\n    <section class="post__related" aria-labelledby="cta-title">
+      <h2 id="cta-title">ブランドジュエリーの買取・仕入れのご相談</h2>
+      <p><a class="link" href="/contact/?type=kaitori">買取のご相談</a></p>
+      <p><a class="link" href="/contact/?type=wholesale">仕入れのお問い合わせ</a></p>
+    </section>`;
   const rel = related(p, list);
   const more = rel.length ? `\n    <section class="post__related" aria-labelledby="related-title">
       <h2 id="related-title">${en ? 'Related news' : '関連記事'}</h2>
@@ -249,7 +254,7 @@ ${rel.map(q => '        ' + card(q, en, { h: 'h3' })).join('\n')}
     </header>${hero}
     <div class="post__body">
 ${text}${links}
-    </div>${films}${gallery}${pager}${more}
+    </div>${films}${gallery}${cta}${pager}${more}
     <p class="post__back"><a href="${pre}/news/">${en ? 'All news' : 'お知らせ・ニュース一覧へ'}</a></p>
   </article>`
   });
