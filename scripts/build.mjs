@@ -66,7 +66,7 @@ for (const file of pages(root)) {
   const hreflang = both ? `
 <link rel="alternate" hreflang="ja" href="${SITE}${jaUrl}">
 <link rel="alternate" hreflang="en" href="${SITE}${enUrl}">
-<link rel="alternate" hreflang="x-default" href="${SITE}${jaUrl}">` : '';
+<link rel="alternate" hreflang="x-default" href="${SITE}${enUrl}">` : '';
   for (const [name, body0] of Object.entries(parts[en ? 'en' : 'ja'])) {
     let body = body0;
     if (name === 'head') body += hreflang;
