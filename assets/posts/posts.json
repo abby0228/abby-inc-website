@@ -214,6 +214,42 @@
     "Here are some photos and videos of the display cases and jewellery from the first auction.",
     "Dates of the next auctions and how to take part are on the abby auction website."
    ]
+  },
+  {
+   "slug": "reuse-keizai-shimbun-1st-auction",
+   "date": "2026-12-09",
+   "show": true,
+   "kind": "メディア掲載",
+   "title": "リユース経済新聞に第1回abbyオークションの記事が掲載されました",
+   "text": [
+    "業界紙のリユース経済新聞（2026年12月9日）に、ブランドジュエリー専門の「abbyオークション」第1回開催についての記事が掲載されました。 / 記事の見出し：「abbyオークション、BJ専門市場が盛況 初競り出来高8億円」"
+   ],
+   "photos": [
+    {
+     "src": "/assets/img/posts/reuse-keizai-shimbun.jpg",
+     "small": "/assets/img/posts/reuse-keizai-shimbun-s.jpg",
+     "alt": "リユース経済新聞 掲載",
+     "alt_en": "Featured in Reuse Keizai Shimbun"
+    }
+   ],
+   "videos": [],
+   "from": "sheet",
+   "lead": "リユース経済新聞に、初競り出来高や落札実績を報じるabbyオークションの記事が掲載されました。",
+   "links": [
+    {
+     "url": "https://rej.media/news/detail_13581.php",
+     "text": "記事を読む（リユース経済新聞、全文は有料会員向け）",
+     "text_en": "Read the article (Japanese, full text for subscribers)"
+    },
+    {
+     "url": "https://rej.media/news/detail_13581.php"
+    }
+   ],
+   "title_en": "Reuse Keizai Shimbun covers the 1st abby auction",
+   "text_en": [
+    "Reuse Keizai Shimbun (9 December 2026) ran an article on the first abby auction for branded jewellery, headlined \"abby auction: BJ specialty market thrives with 800M yen debut volume.\""
+   ],
+   "lead_en": "Reuse Keizai Shimbun published a report on the debut abby auction and its results."
   }
  ]
 }

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://abby-inc.com/</loc><lastmod>2026-12-18</lastmod>
+  <url><loc>https://abby-inc.com/</loc><lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://abby-inc.com/assets/img/photos/tiffany-curb-link.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/posts/reuse-keizai-shimbun-s.jpg?v=62b18d69</image:loc></image:image>
     <image:image><image:loc>https://abby-inc.com/assets/img/posts/results-fy2026-09-s.jpg?v=f4546563</image:loc></image:image>
-    <image:image><image:loc>https://abby-inc.com/assets/img/posts/ijt-autumn-2026-logo-s.jpg?v=325cdd63</image:loc></image:image>
     <image:image><image:loc>https://abby-inc.com/assets/img/products/past-cartier-nigeria.webp</image:loc></image:image>
     <image:image><image:loc>https://abby-inc.com/assets/img/products/past-tiffany-hardwear.webp</image:loc></image:image>
     <image:image><image:loc>https://abby-inc.com/assets/img/products/past-chaumet-bee.webp</image:loc></image:image>
@@ -93,10 +93,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://abby-inc.com/en/tokusho/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://abby-inc.com/en/tokusho/"/>
   </url>
-  <url><loc>https://abby-inc.com/en/</loc><lastmod>2026-12-18</lastmod>
+  <url><loc>https://abby-inc.com/en/</loc><lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://abby-inc.com/assets/img/photos/tiffany-curb-link.webp</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/posts/reuse-keizai-shimbun-s.jpg?v=62b18d69</image:loc></image:image>
     <image:image><image:loc>https://abby-inc.com/assets/img/posts/results-fy2026-09-s.jpg?v=f4546563</image:loc></image:image>
-    <image:image><image:loc>https://abby-inc.com/assets/img/posts/ijt-autumn-2026-logo-s.jpg?v=325cdd63</image:loc></image:image>
     <image:image><image:loc>https://abby-inc.com/assets/img/products/past-cartier-nigeria.webp</image:loc></image:image>
     <image:image><image:loc>https://abby-inc.com/assets/img/products/past-tiffany-hardwear.webp</image:loc></image:image>
     <image:image><image:loc>https://abby-inc.com/assets/img/products/past-chaumet-bee.webp</image:loc></image:image>
@@ -186,10 +186,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://abby-inc.com/en/tokusho/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://abby-inc.com/en/tokusho/"/>
   </url>
-  <url><loc>https://abby-inc.com/news/</loc><lastmod>2026-12-18</lastmod>
+  <url><loc>https://abby-inc.com/news/</loc><lastmod>2026-12-21</lastmod>
+    <image:image><image:loc>https://abby-inc.com/assets/img/posts/reuse-keizai-shimbun-s.jpg?v=62b18d69</image:loc></image:image>
     <image:image><image:loc>https://abby-inc.com/assets/img/posts/results-fy2026-09-s.jpg?v=f4546563</image:loc></image:image>
-    <image:image><image:loc>https://abby-inc.com/assets/img/posts/ijt-autumn-2026-logo-s.jpg?v=325cdd63</image:loc></image:image>
-    <image:image><image:loc>https://abby-inc.com/assets/img/posts/reuse-keizai-shimbun-s.jpg?v=62b18d69</image:loc></image:image></url>
+    <image:image><image:loc>https://abby-inc.com/assets/img/posts/ijt-autumn-2026-logo-s.jpg?v=325cdd63</image:loc></image:image></url>
   <url><loc>https://abby-inc.com/news/first-abby-auction-results/</loc><lastmod>2026-12-18</lastmod>
     <image:image><image:loc>https://abby-inc.com/assets/img/posts/auction1-case.jpg?v=c1fa10a0</image:loc></image:image>
     <image:image><image:loc>https://abby-inc.com/assets/img/posts/auction1-case-2.jpg?v=98cd73cf</image:loc></image:image>
@@ -203,13 +203,14 @@
     <image:image><image:loc>https://abby-inc.com/assets/img/posts/ijt-cartier.jpg?v=f139ca0b</image:loc></image:image>
     <image:image><image:loc>https://abby-inc.com/assets/img/posts/ijt-watches.jpg?v=5789a973</image:loc></image:image>
     <image:image><image:loc>https://abby-inc.com/assets/img/posts/reuse-keizai-shimbun-s.jpg?v=62b18d69</image:loc></image:image></url>
-  <url><loc>https://abby-inc.com/news/reuse-keizai-shimbun/</loc><lastmod>2026-12-18</lastmod>
+  <url><loc>https://abby-inc.com/news/reuse-keizai-shimbun/</loc><lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://abby-inc.com/assets/img/posts/reuse-keizai-shimbun.jpg?v=2a3e3465</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/posts/reuse-keizai-shimbun-s.jpg?v=62b18d69</image:loc></image:image>
     <image:image><image:loc>https://abby-inc.com/assets/img/posts/ijt-autumn-2026-logo-s.jpg?v=325cdd63</image:loc></image:image></url>
-  <url><loc>https://abby-inc.com/en/news/</loc><lastmod>2026-12-18</lastmod>
+  <url><loc>https://abby-inc.com/en/news/</loc><lastmod>2026-12-21</lastmod>
+    <image:image><image:loc>https://abby-inc.com/assets/img/posts/reuse-keizai-shimbun-s.jpg?v=62b18d69</image:loc></image:image>
     <image:image><image:loc>https://abby-inc.com/assets/img/posts/results-fy2026-09-s.jpg?v=f4546563</image:loc></image:image>
-    <image:image><image:loc>https://abby-inc.com/assets/img/posts/ijt-autumn-2026-logo-s.jpg?v=325cdd63</image:loc></image:image>
-    <image:image><image:loc>https://abby-inc.com/assets/img/posts/reuse-keizai-shimbun-s.jpg?v=62b18d69</image:loc></image:image></url>
+    <image:image><image:loc>https://abby-inc.com/assets/img/posts/ijt-autumn-2026-logo-s.jpg?v=325cdd63</image:loc></image:image></url>
   <url><loc>https://abby-inc.com/en/news/first-abby-auction-results/</loc><lastmod>2026-12-18</lastmod>
     <image:image><image:loc>https://abby-inc.com/assets/img/posts/auction1-case.jpg?v=c1fa10a0</image:loc></image:image>
     <image:image><image:loc>https://abby-inc.com/assets/img/posts/auction1-case-2.jpg?v=98cd73cf</image:loc></image:image>
@@ -223,14 +224,17 @@
     <image:image><image:loc>https://abby-inc.com/assets/img/posts/ijt-cartier.jpg?v=f139ca0b</image:loc></image:image>
     <image:image><image:loc>https://abby-inc.com/assets/img/posts/ijt-watches.jpg?v=5789a973</image:loc></image:image>
     <image:image><image:loc>https://abby-inc.com/assets/img/posts/reuse-keizai-shimbun-s.jpg?v=62b18d69</image:loc></image:image></url>
-  <url><loc>https://abby-inc.com/en/news/reuse-keizai-shimbun/</loc><lastmod>2026-12-18</lastmod>
+  <url><loc>https://abby-inc.com/en/news/reuse-keizai-shimbun/</loc><lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://abby-inc.com/assets/img/posts/reuse-keizai-shimbun.jpg?v=2a3e3465</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/posts/reuse-keizai-shimbun-s.jpg?v=62b18d69</image:loc></image:image>
     <image:image><image:loc>https://abby-inc.com/assets/img/posts/ijt-autumn-2026-logo-s.jpg?v=325cdd63</image:loc></image:image></url>
-  <url><loc>https://abby-inc.com/news/results-fy2026-09/</loc><lastmod>2026-12-18</lastmod>
+  <url><loc>https://abby-inc.com/news/results-fy2026-09/</loc><lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://abby-inc.com/assets/img/posts/results-fy2026-09.jpg?v=9b2ec067</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/posts/reuse-keizai-shimbun-s.jpg?v=62b18d69</image:loc></image:image>
     <image:image><image:loc>https://abby-inc.com/assets/img/posts/ijt-autumn-2026-logo-s.jpg?v=325cdd63</image:loc></image:image></url>
-  <url><loc>https://abby-inc.com/en/news/results-fy2026-09/</loc><lastmod>2026-12-18</lastmod>
+  <url><loc>https://abby-inc.com/en/news/results-fy2026-09/</loc><lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://abby-inc.com/assets/img/posts/results-fy2026-09.jpg?v=9b2ec067</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/posts/reuse-keizai-shimbun-s.jpg?v=62b18d69</image:loc></image:image>
     <image:image><image:loc>https://abby-inc.com/assets/img/posts/ijt-autumn-2026-logo-s.jpg?v=325cdd63</image:loc></image:image></url>
   <url><loc>https://abby-inc.com/news/okura-alliance/</loc><lastmod>2026-12-18</lastmod>
     <image:image><image:loc>https://abby-inc.com/assets/img/posts/reuse-keizai-shimbun-s.jpg?v=62b18d69</image:loc></image:image>
@@ -238,4 +242,12 @@
   <url><loc>https://abby-inc.com/en/news/okura-alliance/</loc><lastmod>2026-12-18</lastmod>
     <image:image><image:loc>https://abby-inc.com/assets/img/posts/reuse-keizai-shimbun-s.jpg?v=62b18d69</image:loc></image:image>
     <image:image><image:loc>https://abby-inc.com/assets/img/posts/ijt-autumn-2026-logo-s.jpg?v=325cdd63</image:loc></image:image></url>
+  <url><loc>https://abby-inc.com/news/reuse-keizai-shimbun-1st-auction/</loc><lastmod>2026-12-21</lastmod>
+    <image:image><image:loc>https://abby-inc.com/assets/img/posts/reuse-keizai-shimbun.jpg?v=2a3e3465</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/posts/reuse-keizai-shimbun-s.jpg?v=62b18d69</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/posts/results-fy2026-09-s.jpg?v=f4546563</image:loc></image:image></url>
+  <url><loc>https://abby-inc.com/en/news/reuse-keizai-shimbun-1st-auction/</loc><lastmod>2026-12-21</lastmod>
+    <image:image><image:loc>https://abby-inc.com/assets/img/posts/reuse-keizai-shimbun.jpg?v=2a3e3465</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/posts/reuse-keizai-shimbun-s.jpg?v=62b18d69</image:loc></image:image>
+    <image:image><image:loc>https://abby-inc.com/assets/img/posts/results-fy2026-09-s.jpg?v=f4546563</image:loc></image:image></url>
 </urlset>
