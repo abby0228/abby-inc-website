@@ -216,5 +216,5 @@ if (document.querySelector('[data-showcase]')) {
 
 // Instagram posts (only where there is a grid for them)
 if (document.querySelector('[data-instagram]')) {
-  var ig = document.createElement('script'); ig.src = '/assets/js/instagram.js?v=c8'; ig.defer = true; document.head.appendChild(ig);
+  var ig = document.createElement('script'); ig.src = '/assets/js/instagram.js?v=c9'; ig.defer = true; document.head.appendChild(ig);
 }

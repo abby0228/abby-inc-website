@@ -1,7 +1,8 @@
 /* Instagram: fills every list marked data-instagram="<feed URL>" with that account's latest posts.
  *
  * Instagram does not let a website read posts directly, so each account is connected once to a feed
- * service (Behold, behold.so) and its JSON feed URL goes in the data-instagram attribute in the HTML.
+ * service (Behold, behold.so). scripts/instagram-sync.mjs saves a copy of each feed once a day, and the
+ * data-instagram attribute in the HTML points to that copy, so visits do not use up Behold's monthly views.
  * If a feed fails, its grid stays hidden and the account's heading and follow link still show.
  */
 (function () {
@@ -64,7 +65,7 @@
   if (!window.fetch) return;
   Array.prototype.forEach.call(document.querySelectorAll('[data-instagram]'), function (grid) {
     var url = grid.getAttribute('data-instagram');
-    if (!/^https:\/\//.test(url)) return;
+    if (!/^(https:\/\/|\/assets\/instagram\/)/.test(url)) return;
     fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (j) { var list = posts(j); if (list.length >= 3) show(grid, list); })
       .catch(function () { /* keep the profile link only */ });

@@ -138,10 +138,12 @@ The top page shows the latest 6 posts from two accounts, each through a Behold f
 | @_abby0228_ | https://feeds.behold.so/v96Yg5Hn5Mdod9QlzXiX |
 | @abby_auction | https://feeds.behold.so/TOfC3VDT3docLmU1M5yi |
 
-New posts appear by themselves (Behold refreshes the feed on its own schedule). The URL is in the
-`data-instagram` attribute of each grid in `index.html`; to add or swap an account, change it there and
-in `tool/en/home.mjs` if the text around it changes. If a feed fails, that grid is hidden and the
-account name and follow link still show.
+New posts appear by themselves, within about a day. The pages do not ask Behold directly: once a day
+the news job runs `scripts/instagram-sync.mjs`, which saves a copy of each feed in `assets/instagram/`.
+Behold's free plan allows 1,200 views a month and counts every request for a feed, so only the job
+should ask it. To add or swap an account, change the feed URL in that script, and the `data-instagram`
+attribute in `index.html`, `wholesale/index.html`, `en/index.html` and `en/wholesale/index.html`. If a feed fails, the last copy
+stays; with no copy, that grid is hidden and the account name and follow link still show.
 
 ## Search engines
 
