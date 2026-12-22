@@ -129,6 +129,16 @@ node scripts/build.mjs
 
 Remove a piece once it has sold, or keep it and change the section note to say these are past examples.
 
+## Jewellery catalogue (/catalogue/, unlisted)
+
+The online version of the printed jewellery catalogue, First Edition. Visitors arrive from the QR code on its back cover.
+Keep it out of the menu, footer, sitemap and `llms.txt`; the page itself is marked noindex, nofollow. No prices, serial numbers or store codes.
+
+- When a piece sells: open `catalogue/index.html`, find `data-out=""` near the top and type the catalogue numbers, for example `data-out="07 25"`. Those pieces then show 現在、在庫がございません. Do not delete or renumber pieces: the numbers match the printed catalogue.
+- The shared head, header and footer are filled in by `node scripts/build.mjs`, as on the other pages.
+- Its few extra letters come from three small fonts in `catalogue/`, so a `FONTS:` line about this page can be ignored.
+- After changing `catalogue.css` or `catalogue.js`, raise the `?v=` number in `catalogue/index.html`.
+
 ## Instagram posts (top page)
 
 The top page shows the latest 6 posts from two accounts, each through a Behold feed (behold.so):
