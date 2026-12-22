@@ -1,105 +1,74 @@
 #!/usr/bin/env python3
-"""Fills the unlisted jewellery catalogue from the Shopify store. Runs in .github/workflows/news.yml every few hours, or at once from catalogue.yml.
+"""Fills the unlisted jewellery catalogue from a Google Sheet. Runs in .github/workflows/news.yml every few hours, or at
+once from catalogue.yml.
 
-A product is shown when it has the tag "catalogue", is Active and has stock. It leaves the page when it sells,
-is no longer Active, or loses the tag. Products tagged sold, reserved, broken or "do not upload" are left out.
-Prices, serial numbers and store codes are never requested, so they cannot reach this public repository.
-Only counts are printed: the logs are public too.
+One row per piece. A row is shown when 表示 is はい and it has 番号, ブランド, 商品名 and a photo. Only the columns named in
+COLS and 写真1 / 写真2 are read; 管理番号 and any other column never reach this public repository. A row with a price in it
+is left out. Only counts are printed: the logs are public too.
+
+番号 is the piece: 1-40 belong to the printed First Edition, so a number is never used again for another piece.
+Photos: Google Drive links ("Anyone with the link") or cdn.shopify.com links. With the photo cells empty, a piece keeps
+the photos it already has on the site.
 
 With no piece to show, or after --close, the page says that nothing is on show. --open brings the pieces back.
-The buttons for both are in .github/workflows/catalogue.yml. If Shopify cannot be read, the page stays as it is.
+If the sheet cannot be read, the page stays as it is.
 
-Numbers: 01-40 belong to the printed First Edition and keep its wording and photos. Later pieces get the next
-free number and keep it (_partials/catalogue.json). They also need the tag "website-ok", as on the top page:
-somebody has looked at the first two photos and no serial number, certificate or stock tag can be read.
-
-Secrets: SHOPIFY_CLIENT_ID and SHOPIFY_CLIENT_SECRET of a Shopify app with read_products only.
-Test without the store:  python3 scripts/catalogue-sync.py --from answer.json
+Secret: CATALOGUE_SHEET, the sheet's "Publish to web" CSV link (tab カタログ).
+Test with a file:  python3 scripts/catalogue-sync.py --from sheet.csv
 """
-import hashlib, io, json, os, re, sys, unicodedata, urllib.parse, urllib.request
+import csv, hashlib, io, json, os, re, sys, unicodedata, urllib.error, urllib.parse, urllib.request
 from html import escape as E
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SHOP, TAG, OK_TAG, LEAVE_OUT = 'pdfypy-8e.myshopify.com', 'catalogue', 'website-ok', {'sold', 'reserved', 'broken', 'do not upload'}
-PER_RUN = 60   # new photos prepared in one run
 STATE = os.path.join(ROOT, '_partials', 'catalogue.json')
 FOLDER = os.path.join(ROOT, json.load(open(STATE, encoding='utf-8'))['folder'])
 PAGE, IMG = os.path.join(FOLDER, 'index.html'), os.path.join(FOLDER, 'img')
-QUERY = '''query($after:String){ products(first:50, after:$after, query:"tag:catalogue status:active", sortKey:CREATED_AT){ pageInfo{hasNextPage endCursor} nodes{
- id title vendor status totalInventory tags material:metafield(namespace:"custom",key:"material"){value} size:metafield(namespace:"custom",key:"size"){value}
- media(first:6, query:"media_type:IMAGE"){nodes{ ... on MediaImage { id image{url} } } } } } }'''
+PER_RUN = 60   # pieces whose photos are prepared in one run
+COLS = ['表示', '番号', 'ブランド', '商品名', '種類', '素材', '重量', 'サイズ', '石', '付属品', '備考']
+SPEC = ['素材', '重量', 'サイズ', '石', '付属品', '備考']
 JA = {'BVLGARI': 'ブルガリ', 'BOUCHERON': 'ブシュロン', 'Carrera y Carrera': 'カレライカレラ', 'Cartier': 'カルティエ', 'CHANEL': 'シャネル', 'CHAUMET': 'ショーメ', 'Chopard': 'ショパール',
       'Christian Dior': 'クリスチャン ディオール', 'DAMIANI': 'ダミアーニ', 'FABERGE': 'ファベルジェ', 'FRED': 'フレッド', 'Gimel': 'ギメル', 'GRAFF': 'グラフ', 'GUCCI': 'グッチ', 'Harry Winston': 'ハリー・ウィンストン',
       'HERMES': 'エルメス', 'Louis Vuitton': 'ルイ・ヴィトン', 'MIKIMOTO': 'ミキモト', 'PIAGET': 'ピアジェ', 'PICCHIOTTI': 'ピキョッティ', 'Pomellato': 'ポメラート', 'TASAKI': 'タサキ', 'Tiffany & Co.': 'ティファニー',
       'Van Cleef & Arpels': 'ヴァン クリーフ＆アーペル', 'AUDEMARS PIGUET': 'オーデマ・ピゲ', 'ROLEX': 'ロレックス'}
-SHOW = {'HERMES': 'Hermès', 'FABERGE': 'Fabergé'}
-KINDS = [('ピアス・イヤリング', 'ピアス|イヤリング'), ('ネックレス', 'ネックレス|ペンダントトップ|ペンダント|チョーカー'), ('ブレスレット', 'ブレスレット|バングル'), ('ブローチ・カフス', 'ブローチ|カフス'), ('リング', 'リング')]
+JA = {k.lower(): v for k, v in {**JA, 'Hermès': 'エルメス', 'Fabergé': 'ファベルジェ'}.items()}
 ORDER = ['リング', 'ネックレス', 'ブレスレット', 'ピアス・イヤリング', 'ブローチ・カフス', 'その他']
-STONE = '(?:(?:グレー|ホワイト|ブラック|ピンク)?マザーオブパール|マルチカラーストーン|グリーンカルセドニー|カルセドニー|パライバトルマリン|(?:ピンク|グリーン)?トルマリン|(?:ピンク|ブルー|グリーン)?エナメル|(?:ピンク|イエロー)?サファイア|(?:ピンク|ブラック)?ダイヤモンド|ラピスラズリ|ラピス|ロッククリスタル|ロードライトガーネット|ガーネット|ルビー|エメラルド|パール|オニキス|マラカイト|カーネリアン|ターコイズ|オブシディアン|アメジスト|アメシスト|シトリン|クォーツ|クリソプレーズ|アクアマリン|ペリドット|タンザナイト|トパーズ|オパール|サンゴ|ヒスイ|ネフライト|シェル|スピネル|ムーンストーン|マルチ)'
-JEWEL_NOT = re.compile('時計|ウォッチ|バッグ|財布|watch|bag|wallet', re.I)
 MATERIAL = {'YG': 'イエローゴールド', 'WG': 'ホワイトゴールド', 'PG': 'ピンクゴールド', 'Pt': 'プラチナ', 'SV': 'シルバー', '750': 'ゴールド 18金'}
+PRICE = re.compile(r'[¥￥]|\d\s*(?:円|万円|yen|jpy)', re.I)
 
 
-def key(gid): return hashlib.sha1(gid.split('/')[-1].encode()).hexdigest()[:12]
+def fetch(url):
+    with urllib.request.urlopen(url, timeout=60) as r: return r.read(25_000_000)
 
 
-def fetch(url, data=None, headers=None):
-    with urllib.request.urlopen(urllib.request.Request(url, data, headers or {}), timeout=60) as r: return r.read()
+def rows():
+    if '--from' in sys.argv: text = open(sys.argv[sys.argv.index('--from') + 1], encoding='utf-8-sig').read()
+    else:
+        link = os.environ.get('CATALOGUE_SHEET', '').strip()
+        if not link: print('catalogue: CATALOGUE_SHEET is not set, nothing done'); sys.exit()
+        if not re.match(r'https://docs\.google\.com/spreadsheets/[^\s"<>]+output=csv', link): sys.exit('catalogue: CATALOGUE_SHEET is not a "Publish to web" CSV link')
+        text = fetch(link).decode('utf-8-sig')
+    table = list(csv.reader(io.StringIO(text))); first = lambda r: [c.split('\n')[0].strip() for c in r]
+    at = next((i for i, r in enumerate(table[:6]) if set(COLS[:4] + ['写真1']) <= set(first(r))), None)
+    if at is None: sys.exit('catalogue: this is not the catalogue sheet; the page was not changed')
+    col = first(table[at]); out = [dict(zip(col, (re.sub(r'\s+', ' ', c).strip() for c in r))) for r in table[at + 1:]]
+    out = [r for r in out if r.get('商品名')]
+    if not out: sys.exit('catalogue: the sheet has no pieces at all; the page was not changed')
+    return out
 
 
-def store():
-    if '--from' in sys.argv: return json.load(open(sys.argv[sys.argv.index('--from') + 1], encoding='utf-8'))
-    cid, sec = os.environ.get('SHOPIFY_CLIENT_ID'), os.environ.get('SHOPIFY_CLIENT_SECRET')
-    if not (cid and sec): print('catalogue: no Shopify secrets, nothing done'); sys.exit()
-    body = urllib.parse.urlencode({'grant_type': 'client_credentials', 'client_id': cid, 'client_secret': sec}).encode()
-    token = json.loads(fetch(f'https://{SHOP}/admin/oauth/access_token', body))['access_token']
-    out, after = [], None
-    while True:
-        ans = json.loads(fetch(f'https://{SHOP}/admin/api/2026-07/graphql.json', json.dumps({'query': QUERY, 'variables': {'after': after}}).encode(), {'Content-Type': 'application/json', 'X-Shopify-Access-Token': token}))
-        if ans.get('errors'): raise RuntimeError('Shopify refused the question')
-        p = ans['data']['products']; out += p['nodes']
-        if not p['pageInfo']['hasNextPage']: return out
-        after = p['pageInfo']['endCursor']
-
-
-def describe(p):
-    """カルティエ ラブ ダイヤモンド #51 リング 750YG イエローゴールド 4.1g【保証書】 -> name, type and facts"""
-    val = lambda k: ((p.get(k) or {}).get('value') or '').strip()
-    t = p['title'].replace('　', ' ')
-    acc = [a for a in re.split('[・、/]', ''.join(re.findall('【([^】]*)】', t)).replace('付き', '')) if a]
-    t = re.sub('【[^】]*】', '', t).strip()
-    ja = JA.get(p['vendor'])
-    if ja and t.startswith(ja): t = t[len(ja):]
-    elif not ja and ' ' in t: t = t.split(' ', 1)[1]
-    metal, _, weight = val('material').partition(' / ')
-    m = re.search(r'(\d+(?:\.\d+)?)\s?g\b', t); weight = weight or (m.group(0) if m else '')
-    metal = metal or (re.search(r'\b(750/\w+|750[A-Z]{0,2}|K1[048][A-Z]{0,2}|Pt\d{3}|SV\d*)\b', t) or [''])[0]
-    m = re.search(r'#\s?\d+(?:\.\d+)?', t); size = val('size') or (m.group(0) if m else '')
-    t = re.sub(r'\s(?:750|K1[048]|Pt\d|Pt\b|SV)\S*.*$|\s(?:イエロー|ホワイト|ピンク)?ゴールド.*$|\s\d+(?:\.\d+)?\s?g\b.*$', '', t)
-    t = re.sub(r'#\s?\d+(?:\.\d+)?', ' ', t)
-    stones = []
-    def take(m): stones.append(re.sub(r'\s+', ' ', m.group(0)).strip()); return ' '
-    ct = r'(?:\s?\d+(?:\.\d+)?ct)?(?:\s?[D-K]/(?:VVS\d|VS\d|SI\d|IF|FL))?'
-    t = re.sub(rf'(?<!\S){STONE}{ct}(?:[・\s]{STONE}{ct})*(?!\S)', take, t)
-    kind = next((k for k, r in KINDS if re.search(r, t)), 'その他')
-    name = re.sub(r'\s+', ' ', re.sub(r'その他', '', t)).strip(' ・')
-    typ = re.search('|'.join(r for _, r in KINDS), name)
-    stone = '、'.join(re.split(r'[・\s](?=' + STONE + ')', ' '.join(stones))) if stones else ''
-    if typ and name == typ.group(0) and stone: name = re.sub(r'\s.*', '', stone.split('、')[0]) + ' ' + name   # "リング" alone says too little
-    spec = [('素材', metal.replace('(', '（').replace(')', '）')), ('重量', weight), ('サイズ', size), ('石', stone),
-            ('付属品', '、'.join({'修明': '修理明細', 'CGL': 'CGL鑑別書', '保証書JP': '保証書'}.get(a, a) for a in acc))]
-    if '鑑別' not in name and 'シリコン' in p['title']: spec.append(('備考', '重量はシリコンを含みます'))
-    return dict(brand=SHOW.get(p['vendor'], p['vendor']), ja=ja or '', name=name, kind=kind, en='', spec=[[a, b] for a, b in spec if b])
+def picture(link):
+    """The address to download, or None when the link is not a Drive file or a Shopify photo."""
+    m = re.match(r'https://(?:drive|docs)\.google\.com/(?:file/d/|open\?id=|uc\?(?:\S*&)?id=)([\w-]{20,})', link)
+    if m: return f'https://lh3.googleusercontent.com/d/{m[1]}=w2400'
+    if link.startswith('https://cdn.shopify.com/'): return link + ('&' if '?' in link else '?') + 'width=2400'
 
 
 def photo(data, out, small):
-    """Same look as the printed catalogue: plain background evened out, the piece centred in a square. False if it is not a studio photo."""
+    """Same look as the printed catalogue: plain background evened out, the piece centred in a square."""
     import numpy as np
     from PIL import Image, ImageOps
     from scipy import ndimage as N
     im = ImageOps.exif_transpose(Image.open(io.BytesIO(data))).convert('RGB'); W, H = im.size; s = 700 / max(W, H)
     sm = np.asarray(im.resize((round(W * s), round(H * s)), Image.LANCZOS)).astype(float); h, w, _ = sm.shape
-    edge = np.concatenate([sm[:8].reshape(-1, 3), sm[-8:].reshape(-1, 3), sm[:, :8].reshape(-1, 3), sm[:, -8:].reshape(-1, 3)]).mean(1)
-    if (edge < 120).mean() > .25: return False   # dark tray, desk or certificate
     y, x = np.mgrid[0:h, 0:w]; x = x / w - .5; y = y / h - .5; B = np.stack([np.ones_like(x), x, y, x * x, y * y, x * y], -1)
     sat = sm.max(2) - sm.min(2); m = (sm.mean(2) > np.percentile(sm.mean(2), 35)) & (sat < np.percentile(sat, 60) + 6)
     for _ in range(6):
@@ -124,7 +93,6 @@ def photo(data, out, small):
         im = Image.fromarray(np.clip(a, 0, 255).round().astype('uint8'))
     im.save(out, quality=80, method=4)
     if small: im.resize((640, 640), Image.LANCZOS).save(small, quality=80, method=4)
-    return True
 
 
 def card(it, k):
@@ -156,38 +124,34 @@ def main():
     for flag, value in (('--open', True), ('--close', False)):
         if flag in sys.argv: state['open'] = value
     if {'--open', '--close', '--write'} & set(sys.argv): print('catalogue:', write(state), 'piece(s) shown'); return
-    wanted = [p for p in store() if TAG in p['tags'] and p['status'] == 'ACTIVE' and p['totalInventory'] > 0 and not LEAVE_OUT & {t.lower() for t in p['tags']} and not JEWEL_NOT.search(p['title'])]
-    have = {i['key']: i for i in state['items']}; now = set(); skipped = waiting = done = unchecked = 0
-    for p in wanted:
-        k = key(p['id']); it = have.get(k)
-        if it and it.get('printed'): now.add(k); continue
-        if OK_TAG not in p['tags']: unchecked += 1; continue
-        pics = [m for m in p['media']['nodes'] if m.get('image')][:2]
-        mark = hashlib.sha1(' '.join(m['id'] + m['image']['url'] for m in pics).encode()).hexdigest()[:8]
-        new = it or dict(key=k, no=state['next'], img=[], mark='')
-        if new['mark'] != mark and done >= PER_RUN:   # a large batch arrives over several runs
-            waiting += 1
-            if it: now.add(k)
-            continue
-        if new['mark'] != mark:
-            done += 1
-            n, got = f"{new['no']:02d}", []
-            for m in pics:
-                j = len(got) + 1; u = m['image']['url']
-                if photo(fetch(u + ('&' if '?' in u else '?') + 'width=2400'), f'{IMG}/{n}-{j}.webp', f'{IMG}/{n}-1-s.webp' if j == 1 else None): got.append(j)
-                elif j == 1: break   # the first photo must be the piece itself
-            if not got: skipped += 1; continue
-            for j in new['img']:
-                if j not in got: os.remove(f'{IMG}/{n}-{j}.webp')
-            new.update(img=got, mark=mark, v='?' + mark)
-        new.update(describe(p))
-        if not it: state['items'].append(new); have[k] = new; state['next'] += 1
-        now.add(k)
-    for i in state['items']: i['shown'] = i['key'] in now
-    print('catalogue:', write(state), 'piece(s) shown,', skipped, 'left out because the first photo is missing or not a studio photo,', waiting, 'more in the next run,', unchecked, 'waiting for the website-ok tag')
+    have = {i['no']: i for i in state['items']}; now = set(); left = dict.fromkeys(('no number or number used twice', 'name, brand or photo missing', 'price in the row', 'photo could not be opened', 'photos wait for the next run'), 0); done = 0
+    wanted = [r for r in rows() if r.get('表示') == 'はい']; numbers = [r.get('番号', '') for r in wanted]
+    for r in wanted:
+        num = unicodedata.normalize('NFKC', r['番号'])
+        if not re.fullmatch(r'0*[1-9]\d{0,3}', num) or numbers.count(r['番号']) > 1: left['no number or number used twice'] += 1; continue
+        if any(PRICE.search(r.get(c, '')) for c in COLS): left['price in the row'] += 1; continue
+        links = [r[c] for c in ('写真1', '写真2') if r.get(c)]; no = int(num); it = have.get(no) or dict(no=no, img=[], mark='', en='')
+        mark = hashlib.sha1(' '.join(links).encode()).hexdigest()[:8] if links else it.get('mark', '')
+        if not r['ブランド'] or not (links or it['img']): left['name, brand or photo missing'] += 1; continue
+        if links and mark != it.get('mark'):
+            if done >= PER_RUN:
+                left['photos wait for the next run'] += 1; continue
+            done += 1; n = f'{no:02d}'
+            try:
+                data = [fetch(picture(u) or 'bad:') for u in links]
+                for f in os.listdir(IMG):
+                    if re.fullmatch(rf'{n}-\d(-s)?\.webp', f): os.remove(os.path.join(IMG, f))
+                for k, d in enumerate(data, 1): photo(d, f'{IMG}/{n}-{k}.webp', f'{IMG}/{n}-1-s.webp' if k == 1 else None)
+            except (OSError, ValueError): left['photo could not be opened'] += 1; it['img'], it['mark'] = [k for k in it['img'] if os.path.exists(f'{IMG}/{n}-{k}.webp')], ''; continue
+            it.update(img=list(range(1, len(data) + 1)), mark=mark, v='?' + mark)
+        kind = r.get('種類', '') if r.get('種類') in ORDER else 'その他'
+        it.update(brand=r['ブランド'], ja=JA.get(r['ブランド'].lower(), ''), name=r['商品名'], kind=kind, spec=[[c, r[c]] for c in SPEC if r.get(c)])
+        have[no] = it; now.add(no)
+    state['items'] = [have[k] for k in sorted(have)]
+    for i in state['items']: i['shown'] = i['no'] in now
+    print('catalogue:', write(state), 'piece(s) shown;', '; '.join(f'{v} left out: {k}' for k, v in left.items() if v) or 'none left out')
 
 
 if __name__ == '__main__':
     try: main()
-    except urllib.error.HTTPError as e: sys.exit(f'catalogue: Shopify answered {e.code}; the page was not changed')
-    except urllib.error.URLError: sys.exit('catalogue: Shopify could not be reached; the page was not changed')
+    except urllib.error.URLError: sys.exit('catalogue: the sheet could not be read; the page was not changed')

@@ -1,4 +1,4 @@
-# Updates the unlisted jewellery catalogue from Shopify at once, or closes or opens it: Actions tab > "Catalogue: update, close or open" > Run workflow.
+# Updates the unlisted jewellery catalogue from the sheet at once, or closes or opens it: Actions tab > "Catalogue: update, close or open" > Run workflow.
 name: "Catalogue: update, close or open"
 on:
   workflow_dispatch:
@@ -22,8 +22,7 @@ jobs:
           pip install -q --break-system-packages pillow numpy scipy
           python3 -B scripts/catalogue-sync.py
         env:
-          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
-          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
+          CATALOGUE_SHEET: ${{ secrets.CATALOGUE_SHEET }}
       - if: inputs.page != 'update'
         run: python3 -B scripts/catalogue-sync.py "--$PAGE"
         env:

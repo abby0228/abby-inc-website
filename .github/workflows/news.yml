@@ -3,7 +3,7 @@
 #   NEWS_SHEET for the お知らせ tab, COMPANY_SHEET for the 会社情報 tab, POSTS_SHEET for the 記事 tab. Without one, that part does nothing.
 # A company detail that changes is written into every page by scripts/build.mjs, in the same commit; so are the news and blog pages.
 # Once a day it also saves a copy of the two Instagram feeds (scripts/instagram-sync.mjs).
-# The jewellery catalogue (scripts/catalogue-sync.py) needs SHOPIFY_CLIENT_ID and SHOPIFY_CLIENT_SECRET.
+# The jewellery catalogue (scripts/catalogue-sync.py) needs CATALOGUE_SHEET for the カタログ tab.
 name: News from the sheet
 on:
   schedule:
@@ -16,7 +16,7 @@ jobs:
   news:
     runs-on: ubuntu-latest
     env:
-      SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }} # only to know whether the catalogue step can run
+      CATALOGUE_SHEET: ${{ secrets.CATALOGUE_SHEET }} # also to know whether the catalogue step can run
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -47,14 +47,11 @@ jobs:
         run: node scripts/instagram-sync.mjs
       - name: Jewellery catalogue
         id: catalogue
-        if: env.SHOPIFY_CLIENT_ID != ''
-        continue-on-error: true # if Shopify cannot be read, the page stays as it was; the run is marked failed at the end
+        if: env.CATALOGUE_SHEET != ''
+        continue-on-error: true # if the sheet cannot be read, the page stays as it was; the run is marked failed at the end
         run: |
           pip install -q --break-system-packages pillow numpy scipy
           python3 -B scripts/catalogue-sync.py
-        env:
-          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
-          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
       - name: Save if something changed
         run: |
           git add -A
@@ -74,4 +71,4 @@ jobs:
         run: echo "The 記事 tab could not be used, see the News and blog posts step. The posts stayed as they were." && exit 1
       - name: Report a catalogue problem
         if: steps.catalogue.outcome == 'failure'
-        run: echo "The catalogue could not be updated from Shopify, see the Jewellery catalogue step. The page stayed as it was." && exit 1
+        run: echo "The catalogue could not be updated from the sheet, see the Jewellery catalogue step. The page stayed as it was." && exit 1
