@@ -99,7 +99,7 @@ export async function sync(sheet) {
     const n = Object.fromEntries(KEEP.map(k => [k, (row[col.indexOf(k)] || '').trim()]));
     if (n['表示'] !== 'はい' || !n['タイトル']) continue; // drafts never reach the website
     delete n['表示'];
-    for (const k of Object.keys(n)) if (k !== '画像・動画') n[k] = n[k].replace(/https:\/\/(?:drive|docs)\.google\.com\/\S*/g, '').trim(); // a Drive link typed in another column
+    for (const k of Object.keys(n)) if (k !== '画像・動画') n[k] = n[k].replace(/https:\/\/(?:drive|docs)\.google\.com\/\S*/g, '').replace(/\babby auction\b/gi, 'Abby auction').trim(); // a Drive link typed in another column; the auction name always has a big A
     const pics = [];
     for (const u of n['画像・動画'].split(/[\s,、]+/).filter(Boolean).slice(0, 3)) { const p = await media(u); if (p) pics.push(p); else console.log('a picture was left out (not shared, or not a picture)'); }
     n['画像・動画'] = pics;
