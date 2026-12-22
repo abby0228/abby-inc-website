@@ -129,15 +129,18 @@ node scripts/build.mjs
 
 Remove a piece once it has sold, or keep it and change the section note to say these are past examples.
 
-## Jewellery catalogue (/catalogue/, unlisted)
+## Jewellery catalogue (unlisted)
 
-The online version of the printed jewellery catalogue, First Edition. Visitors arrive from the QR code on its back cover.
-Keep it out of the menu, footer, sitemap and `llms.txt`; the page itself is marked noindex, nofollow. No prices, serial numbers or store codes.
+Visitors arrive from the QR code in the printed catalogue. The address is hard to guess on purpose: the folder name is in `_partials/catalogue.json`. Do not rename it once the catalogue is printed, and never put it in the menu, footer, sitemap, `robots.txt` or `llms.txt`.
 
-- When a piece sells: open `catalogue/index.html`, find `data-out=""` near the top and type the catalogue numbers, for example `data-out="07 25"`. Those pieces then show 現在、在庫がございません. Do not delete or renumber pieces: the numbers match the printed catalogue.
-- It looks like a separate site on purpose: its own header and footer, and one link to the home page. `node scripts/build.mjs` fills in only the shared head.
-- Its few extra letters come from three small fonts in `catalogue/`, so a `FONTS:` line about this page can be ignored.
-- After changing `catalogue.css` or `catalogue.js`, raise the `?v=` number in `catalogue/index.html`.
+- **Add a piece:** in Shopify, give it the tags `catalogue` and `website-ok`. It must be Active with stock of 1 or more. It appears within about 15 to 30 minutes.
+- **Remove a piece:** take the tag off. Sold pieces and pieces tagged `sold`, `reserved`, `broken` or `do not upload` leave by themselves.
+- **Photos:** the first two photos are used. Add `website-ok` only after checking that neither shows a serial number, certificate or stock tag (many Cartier rings show the serial inside the band). `website-ok` also allows the piece on the top page showcase. The printed 40 need only the tag `catalogue`: they keep their checked photos.
+- **Numbers:** 01-40 are the printed First Edition and keep the printed wording. Later pieces get 41, 42 and so on, and keep their number.
+- **Close or open the page:** GitHub → Actions → "Catalogue: open or close" → Run workflow. While closed, or with no pieces, the page says 現在、公開中の商品はございません.
+- Prices, serial numbers and store codes are never requested from Shopify.
+- It needs two GitHub secrets, `SHOPIFY_CLIENT_ID` and `SHOPIFY_CLIENT_SECRET`, from a Shopify app with *read_products* only. Without them the page simply stays as it is.
+- It looks like a separate site on purpose, with one link to the home page. `node scripts/build.mjs` fills in only the shared head. After changing `catalogue.css` or `catalogue.js`, raise the `?v=` number in its `index.html`. It loads `news-fonts.css`, so a `FONTS:` line about it can be ignored.
 
 ## Instagram posts (top page)
 

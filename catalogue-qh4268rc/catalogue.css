@@ -1,8 +1,4 @@
 /* Unlisted jewellery catalogue. Uses the variables and base styles of /assets/css/site.css. */
-/* Characters this page needs that the site fonts do not include */
-@font-face{font-family:"Zen Kaku Gothic New";src:url(zen-gothic-cat.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+4f3c,U+5237,U+5973,U+5c11,U+7248}
-@font-face{font-family:"Zen Kaku Gothic New";src:url(zen-gothic-medium-cat.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+4f3c,U+5237,U+5973,U+5c11,U+7248}
-@font-face{font-family:"Zen Old Mincho";src:url(zen-mincho-cat.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+307f,U+30a5,U+30a7,U+30b4,U+30bf,U+30c0,U+30c7,U+30cd,U+30ce,U+30d1,U+30d4,U+30de,U+30df,U+30e1,U+30e2,U+30e4,U+30e8,U+30ef,U+5973,U+5ba2,U+5c11,U+627f,U+6708,U+6e08,U+9023}
 .cat-head{background:var(--yellow);color:var(--black)}
 .cat-head .wrap{position:relative;padding-block:clamp(22px,3vw,44px) clamp(24px,3vw,44px)}
 .cat-word{font:400 clamp(58px,8vw,112px)/1 "Young Serif",serif;letter-spacing:-.01em}
@@ -31,13 +27,14 @@
 .cat-line b{display:block;font-weight:500;color:var(--black)}
 .cat-line .nm{display:block;font:400 16px/1.5 var(--f-display);color:var(--black);font-feature-settings:"palt";word-break:auto-phrase}
 .cat-line .mt{color:var(--grey)}
-.cat-out{display:none;margin-top:2px;font-weight:500;color:var(--black)}.is-out .cat-out{display:block}
 .cat-spec{display:grid;grid-template-columns:5em 1fr;margin:18px 0 0;border-top:1px solid var(--line);font-size:15px;line-height:1.7}
 .cat-spec dt,.cat-spec dd{margin:0;padding:9px 0;border-bottom:1px solid var(--line)}.cat-spec dt{color:var(--grey)}
 .js .cat-item .cat-spec,.js .cat-item .cat-ask{display:none}
 .cat-none{padding:40px 0}
+[data-state=open] .cat-closed,[data-state=closed] :is(.cat-tools,.cat-count,.cat-list,.cat-none){display:none}
+.cat-closed{padding-block:clamp(64px,10vw,130px) 0}.cat-closed p{margin-top:14px}
 .cat-ways{margin-top:clamp(64px,8vw,110px);padding-block:clamp(36px,4vw,56px) clamp(56px,7vw,88px);border-top:1px solid var(--line)}
-.cat-ways div{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.cat-ways .btn--line{background:none;box-shadow:inset 0 0 0 1px var(--black)}
+.cat-ways div,.cat-closed div{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.btn--line{background:none;box-shadow:inset 0 0 0 1px var(--black)}
 .cat-foot{background:var(--black);color:var(--on-black);font-size:14px}.cat-foot .wrap{display:flex;flex-wrap:wrap;gap:2px 28px;padding-block:26px}
 /* product view */
 .cat-view{width:min(1080px,100vw - 32px);max-width:none;max-height:calc(100dvh - 32px);padding:0;border:0;background:var(--white);color:var(--charcoal);overflow:auto;overscroll-behavior:contain}
@@ -49,11 +46,10 @@
 .cat-info{display:flex;flex-direction:column;padding:24px clamp(20px,3vw,40px) 28px}
 .cat-info .no{font:400 30px/1 "Young Serif",serif;color:var(--black)}.cat-info .bd{margin-top:14px;font-weight:500;color:var(--black)}.cat-info h2{font-size:clamp(22px,2.2vw,28px)}.cat-info .en{font-size:14px;color:var(--grey)}
 .cat-info .btn{width:100%;margin-top:24px}.cat-info .nt{margin-top:12px;font-size:14px;line-height:1.75;color:var(--grey)}
-.cat-info .out{margin-top:16px;font-weight:500;color:var(--black)}
 .cat-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;background:var(--white);border-bottom:1px solid var(--line)}
 .cat-bar button{min-width:48px;min-height:48px;padding:0 16px;border:0;background:none;font:500 15px/1 var(--f-text);color:var(--black);cursor:pointer}
 .cat-bar button:focus-visible{outline-offset:-4px}
-@media(max-width:719px){.cat-ways .btn{width:100%}}
+@media(max-width:719px){:is(.cat-ways,.cat-closed) .btn{width:100%}}
 html.cat-lock{overflow:hidden}
 @media(max-width:719px){.cat-tools{top:-54px;padding-block:6px 10px}.cat-tools .wrap{gap:6px}.cat-find{flex-basis:100%}.cat-find input,.cat-find select{flex:1 1 0;max-width:none}
 .cat-view{width:100vw;height:100dvh;max-height:none;margin:0}.cat-view__in{grid-template-columns:minmax(0,1fr)}.cat-info{padding-top:14px}}

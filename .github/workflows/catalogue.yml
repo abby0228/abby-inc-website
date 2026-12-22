@@ -1,0 +1,32 @@
+# Opens or closes the unlisted jewellery catalogue: Actions tab > "Catalogue: open or close" > Run workflow.
+name: "Catalogue: open or close"
+on:
+  workflow_dispatch:
+    inputs:
+      page:
+        description: Catalogue page
+        type: choice
+        options: [close, open]
+        required: true
+permissions:
+  contents: write
+concurrency: news
+jobs:
+  switch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -B scripts/catalogue-sync.py "--$PAGE"
+        env:
+          PAGE: ${{ inputs.page }}
+      - run: |
+          git add -A
+          git diff --cached --quiet && exit 0
+          git config user.name "abby news"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Catalogue page: $PAGE"
+          for try in 1 2; do git pull -q --rebase && git push -q && exit 0; sleep 10; done
+          exit 1
+        env:
+          PAGE: ${{ inputs.page }}
