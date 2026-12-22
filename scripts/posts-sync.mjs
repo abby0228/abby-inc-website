@@ -104,7 +104,7 @@ export async function sync(text, { fixed = [] } = {}) {
     }
     posts.push(p);
   }
-  const json = JSON.stringify({ _note: 'Made by scripts/posts-sync.mjs from the sheet tab 記事. Do not edit: the next run replaces it.', posts }, null, 1).replace(/\babby auction\b/gi, 'Abby auction') + '\n'; // the auction name always has a big A
+  const json = JSON.stringify({ _note: 'Made by scripts/posts-sync.mjs from the sheet tab 記事. Do not edit: the next run replaces it.', posts }, null, 1).replace(/\babby auction\b/gi, 'Abby auction').replace(/\babbyオークション/gi, 'Abbyオークション') + '\n'; // the auction name always has a big A
   fs.writeFileSync(path.join(out, 'posts.json'), json);
   for (const f of fs.readdirSync(out)) if (f !== 'posts.json' && !json.includes(f)) fs.rmSync(path.join(out, f)); // files no longer used
   for (const n of notes) console.log(n);

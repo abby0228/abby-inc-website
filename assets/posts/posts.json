@@ -46,9 +46,9 @@
    "date": "2026-10-05",
    "show": true,
    "kind": "メディア掲載",
-   "title": "リユース経済新聞にabbyオークションの記事が掲載されました",
+   "title": "リユース経済新聞にAbbyオークションの記事が掲載されました",
    "text": [
-    "業界紙のリユース経済新聞に、ブランドジュエリー専門のオークション「abbyオークション by OKURA」についての記事が掲載されました。",
+    "業界紙のリユース経済新聞に、ブランドジュエリー専門のオークション「Abbyオークション by OKURA」についての記事が掲載されました。",
     "記事の見出し：「ブランドジュエリー専門古物市、abbyがOKURAと共同開催」"
    ],
    "photos": [
@@ -79,10 +79,10 @@
    "date": "2026-10-10",
    "show": true,
    "kind": "オークション",
-   "title": "abbyオークション：株式会社OKURAが日本オークション協会とアライアンス契約を締結",
+   "title": "Abbyオークション：株式会社OKURAが日本オークション協会とアライアンス契約を締結",
    "text": [
-    "2026年10月10日、ブランドジュエリー専門のオークション「abbyオークション by OKURA」に関わる株式会社OKURAが、株式会社日本オークション協会（JWA）とアライアンス契約を締結しました。",
-    "第1回 abbyオークションは、2026年11月16日に開催予定です。"
+    "2026年10月10日、ブランドジュエリー専門のオークション「Abbyオークション by OKURA」に関わる株式会社OKURAが、株式会社日本オークション協会（JWA）とアライアンス契約を締結しました。",
+    "第1回 Abbyオークションは、2026年11月16日に開催予定です。"
    ],
    "photos": [
     {
@@ -94,7 +94,7 @@
    ],
    "videos": [],
    "from": "sheet",
-   "lead": "abbyオークションに関わる株式会社OKURAと、株式会社日本オークション協会（JWA）とのアライアンス契約についてのお知らせです。",
+   "lead": "Abbyオークションに関わる株式会社OKURAと、株式会社日本オークション協会（JWA）とのアライアンス契約についてのお知らせです。",
    "title_en": "Abby auction: OKURA Inc. signs an alliance agreement with the Japan Auction Association",
    "text_en": [
     "On 10 October 2026, OKURA Inc., which takes part in the Abby auction by OKURA, an auction for branded jewellery, signed an alliance agreement with Japan Auction Association Inc. (JWA).",
@@ -149,29 +149,29 @@
    "date": "2026-11-16",
    "show": true,
    "kind": "オークション",
-   "title": "第1回 abbyオークション 開催結果",
+   "title": "第1回 Abbyオークション 開催結果",
    "text": [
-    "2026年11月16日、ブランドジュエリー専門のWEB入札オークション「abbyオークション」の第1回が開かれました。運営はグループ会社の株式会社Abby auctionです。",
+    "2026年11月16日、ブランドジュエリー専門のWEB入札オークション「Abbyオークション」の第1回が開かれました。運営はグループ会社の株式会社Abby auctionです。",
     "総出品数は2,900点、出来高は8億円でした。ご出品・ご参加いただいた皆さま、誠にありがとうございました。",
     "第1回の展示ケースとジュエリーの一部を、写真と動画でご紹介します。",
-    "次回以降の日程と参加方法は、abbyオークションのサイトでご確認ください。"
+    "次回以降の日程と参加方法は、Abbyオークションのサイトでご確認ください。"
    ],
    "photos": [
     {
      "src": "/assets/posts/d745b58522c5e384.jpg",
      "small": "/assets/posts/39280847a0f58a99.jpg",
-     "alt": "第1回 abbyオークション 開催結果のポスター。総出品数2,900点、出来高8億円",
+     "alt": "第1回 Abbyオークション 開催結果のポスター。総出品数2,900点、出来高8億円",
      "alt_en": "Poster for the results of the 1st Abby auction: 2,900 items offered, 800 million yen traded"
     },
     {
      "src": "/assets/img/posts/auction1-case.jpg",
      "small": "/assets/img/posts/auction1-case-s.jpg",
-     "alt": "第1回 abbyオークションの展示ケース",
+     "alt": "第1回 Abbyオークションの展示ケース",
      "alt_en": "The display case at the 1st Abby auction"
     },
     {
      "src": "/assets/img/posts/auction1-case-2.jpg",
-     "alt": "第1回 abbyオークションの展示ケース。ジュエリーと会社案内のポスター",
+     "alt": "第1回 Abbyオークションの展示ケース。ジュエリーと会社案内のポスター",
      "alt_en": "A display case at the 1st Abby auction, with jewellery and our company poster"
     },
     {
@@ -203,7 +203,7 @@
    "links": [
     {
      "url": "https://abby-auction.com/auction",
-     "text": "abbyオークションのサイトへ",
+     "text": "Abbyオークションのサイトへ",
      "text_en": "Abby auction website (in Japanese)"
     }
    ],
@@ -220,9 +220,9 @@
    "date": "2026-12-09",
    "show": true,
    "kind": "メディア掲載",
-   "title": "リユース経済新聞に第1回 abbyオークションが掲載されました",
+   "title": "リユース経済新聞に第1回 Abbyオークションが掲載されました",
    "text": [
-    "2026年11月16日に開催した「第1回 abbyオークション」について、リユース経済新聞に掲載されました。",
+    "2026年11月16日に開催した「第1回 Abbyオークション」について、リユース経済新聞に掲載されました。",
     "今回のオークションでは、2,873点が出品され、1,863点が落札されました。落札率は約65％、出来高は7億5,485万6,500円（税抜）となり、初回開催から多くの商品にご参加・ご入札いただきました。",
     "また、平均落札額は約40万円となり、ブルガリのヴィンテージブローチが600万円で落札されるなど、注目を集める取引もありました。",
     "今回の開催を通じて、多くの皆様にご参加いただけたことを大変嬉しく思います。",
@@ -240,7 +240,7 @@
    ],
    "videos": [],
    "from": "sheet",
-   "lead": "リユース経済新聞に、初競り出来高や落札実績を報じるabbyオークションの記事が掲載されました。",
+   "lead": "リユース経済新聞に、初競り出来高や落札実績を報じるAbbyオークションの記事が掲載されました。",
    "links": [
     {
      "url": "https://rej.media/news/detail_13581.php?shem=aimgspe,i3ppal,",
