@@ -1,12 +1,12 @@
-# Opens or closes the unlisted jewellery catalogue: Actions tab > "Catalogue: open or close" > Run workflow.
-name: "Catalogue: open or close"
+# Updates the unlisted jewellery catalogue from Shopify at once, or closes or opens it: Actions tab > "Catalogue: update, close or open" > Run workflow.
+name: "Catalogue: update, close or open"
 on:
   workflow_dispatch:
     inputs:
       page:
         description: Catalogue page
         type: choice
-        options: [close, open]
+        options: [update, close, open]
         required: true
 permissions:
   contents: write
@@ -14,10 +14,18 @@ concurrency: news
 jobs:
   switch:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -B scripts/catalogue-sync.py "--$PAGE"
+      - if: inputs.page == 'update'
+        run: |
+          pip install -q --break-system-packages pillow numpy scipy
+          python3 -B scripts/catalogue-sync.py
+        env:
+          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
+      - if: inputs.page != 'update'
+        run: python3 -B scripts/catalogue-sync.py "--$PAGE"
         env:
           PAGE: ${{ inputs.page }}
       - run: |

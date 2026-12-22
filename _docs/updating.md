@@ -133,11 +133,11 @@ Remove a piece once it has sold, or keep it and change the section note to say t
 
 Visitors arrive from the QR code in the printed catalogue. The address is hard to guess on purpose: the folder name is in `_partials/catalogue.json`. Do not rename it once the catalogue is printed, and never put it in the menu, footer, sitemap, `robots.txt` or `llms.txt`.
 
-- **Add a piece:** in Shopify, give it the tags `catalogue` and `website-ok`. It must be Active with stock of 1 or more. It appears within about 15 to 30 minutes.
-- **Remove a piece:** take the tag off. Sold pieces and pieces tagged `sold`, `reserved`, `broken` or `do not upload` leave by themselves.
+- **Add a piece:** in Shopify, give it the tags `catalogue` and `website-ok`. It must be Active with stock of 1 or more. It appears at the next automatic update (GitHub runs it every 3 to 9 hours in practice), or a minute or two after GitHub → Actions → "Catalogue: update, close or open" → Run workflow → update.
+- **Remove a piece:** take the tag off. Sold pieces and pieces tagged `sold`, `reserved`, `broken` or `do not upload` leave by themselves at the next update.
 - **Photos:** the first two photos are used. Add `website-ok` only after checking that neither shows a serial number, certificate or stock tag (many Cartier rings show the serial inside the band). `website-ok` also allows the piece on the top page showcase. The printed 40 need only the tag `catalogue`: they keep their checked photos.
 - **Numbers:** 01-40 are the printed First Edition and keep the printed wording. Later pieces get 41, 42 and so on, and keep their number.
-- **Close or open the page:** GitHub → Actions → "Catalogue: open or close" → Run workflow. While closed, or with no pieces, the page says 現在、公開中の商品はございません.
+- **Close or open the page:** the same button, with close or open. While closed, or with no pieces, the page says 現在、公開中の商品はございません.
 - Prices, serial numbers and store codes are never requested from Shopify.
 - It needs two GitHub secrets, `SHOPIFY_CLIENT_ID` and `SHOPIFY_CLIENT_SECRET`, from a Shopify app with *read_products* only. Without them the page simply stays as it is.
 - It looks like a separate site on purpose, with one link to the home page. `node scripts/build.mjs` fills in only the shared head. After changing `catalogue.css` or `catalogue.js`, raise the `?v=` number in its `index.html`. It loads `news-fonts.css`, so a `FONTS:` line about it can be ignored.

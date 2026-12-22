@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fills the unlisted jewellery catalogue from the Shopify store. Runs in .github/workflows/news.yml every 15 minutes or so.
+"""Fills the unlisted jewellery catalogue from the Shopify store. Runs in .github/workflows/news.yml every few hours, or at once from catalogue.yml.
 
 A product is shown when it has the tag "catalogue", is Active and has stock. It leaves the page when it sells,
 is no longer Active, or loses the tag. Products tagged sold, reserved, broken or "do not upload" are left out.
