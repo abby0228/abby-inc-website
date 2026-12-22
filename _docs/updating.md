@@ -135,7 +135,7 @@ The online version of the printed jewellery catalogue, First Edition. Visitors a
 Keep it out of the menu, footer, sitemap and `llms.txt`; the page itself is marked noindex, nofollow. No prices, serial numbers or store codes.
 
 - When a piece sells: open `catalogue/index.html`, find `data-out=""` near the top and type the catalogue numbers, for example `data-out="07 25"`. Those pieces then show 現在、在庫がございません. Do not delete or renumber pieces: the numbers match the printed catalogue.
-- The shared head, header and footer are filled in by `node scripts/build.mjs`, as on the other pages.
+- It looks like a separate site on purpose: its own header and footer, and one link to the home page. `node scripts/build.mjs` fills in only the shared head.
 - Its few extra letters come from three small fonts in `catalogue/`, so a `FONTS:` line about this page can be ignored.
 - After changing `catalogue.css` or `catalogue.js`, raise the `?v=` number in `catalogue/index.html`.
 

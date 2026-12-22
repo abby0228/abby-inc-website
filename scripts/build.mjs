@@ -52,7 +52,7 @@ function pages(dir) {
 let changed = 0;
 for (const file of pages(root)) {
   let html = fs.readFileSync(file, 'utf8');
-  if (!html.includes('<!-- @header -->')) continue;
+  if (!html.includes('<!-- @header -->') && !html.includes('<!-- @head -->')) continue; // the catalogue has its own header
   const has = name => html.includes(`<!-- @${name} -->`);
   const url = '/' + path.relative(root, file).replace(/\\/g, '/').replace(/index\.html$/, '');
   const en = url.startsWith('/en/');
@@ -77,7 +77,7 @@ for (const file of pages(root)) {
       out = out.replace(/<a href="([^"]+)">/g, (m, href) => href === section && href !== '/' && href !== '/en/' ? `<a href="${href}" aria-current="page">` : m);
     }
     // phone contact bar: wholesale pages lead to their own enquiry, every other page to the selling enquiry
-    if (name === 'footer') out = out.replace('<!-- cta -->', /^\/(wholesale|stock|catalogue)\//.test(jaUrl)
+    if (name === 'footer') out = out.replace('<!-- cta -->', /^\/(wholesale|stock)\//.test(jaUrl)
       ? `<a class="callbar__cta" href="${en ? '/en' : ''}/contact/?type=wholesale">${en ? 'Buying enquiry' : '販売のご相談'}</a>`
       : `<a class="callbar__cta" href="${en ? '/en' : ''}/contact/?type=kaitori">${en ? 'Sell to us' : '買取のご相談'}</a>`);
     const re = new RegExp(`<!-- @${name} -->[\\s\\S]*?<!-- /@${name} -->`);

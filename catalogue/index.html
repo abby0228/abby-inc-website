@@ -15,35 +15,12 @@
 <script>document.documentElement.classList.add('js')</script>
 <script src="/assets/js/site.js?v=c23" defer></script>
 <!-- /@head -->
-<link rel="stylesheet" href="catalogue.css?v=1">
-<script src="catalogue.js?v=1" defer></script>
+<link rel="stylesheet" href="catalogue.css?v=2">
+<script src="catalogue.js?v=2" defer></script>
 </head>
 <body>
-<!-- @header -->
-<a class="visually-hidden" href="#main">本文へ移動</a>
-<header class="site-header">
-  <a class="brand" href="/" aria-label="株式会社abby トップページ">
-    <span class="brand__mark"><img src="/assets/img/brand/cat-mark.webp" alt="" width="88" height="88"></span>
-    <span class="brand__word">abby</span>
-  </a>
-  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">メニュー</button>
-  <nav class="nav" id="site-nav" aria-label="メインメニュー">
-    <a href="/wholesale/">販売</a>
-    <a href="/kaitori/">買取</a>
-    <a href="/company/">会社情報</a>
-    <a href="/news/">お知らせ</a>
-    <a class="lang" href="/en/" lang="en" hreflang="en">English</a>
-    <a href="/contact/">お問い合わせ</a>
-    <div class="nav__contact">
-      <a class="num" href="tel:+81364164057">03-6416-4057</a>
-      <a href="mailto:contact@abby-inc.com">contact@abby-inc.com</a>
-      <span>10:00–19:00</span>
-    </div>
-  </nav>
-</header>
-<!-- /@header -->
+<header class="cat-head"><div class="wrap"><a class="cat-home" href="/">ホームページへ</a><p class="cat-word">abby</p><h1>ジュエリー卸販売カタログ</h1><p class="cat-ed">First Edition</p></div></header>
 <main id="main" data-out="">
-<div class="wrap cat-top"><h1>ジュエリー卸販売カタログ</h1><p class="cat-ed">First Edition</p><p>商品番号は、印刷版のカタログと共通です。掲載商品はすべて一点ものです。価格と在庫状況は、商品ごとにお問い合わせください。</p></div>
 <div class="cat-tools"><div class="wrap">
 <div class="cat-kinds" role="group" aria-label="種類で絞り込む"><button type="button" value="" aria-pressed="true">すべて</button><button type="button" value="リング" aria-pressed="false">リング</button><button type="button" value="ネックレス" aria-pressed="false">ネックレス</button><button type="button" value="ブレスレット" aria-pressed="false">ブレスレット</button><button type="button" value="ピアス・イヤリング" aria-pressed="false">ピアス・イヤリング</button><button type="button" value="ブローチ・カフス" aria-pressed="false">ブローチ・カフス</button></div>
 <div class="cat-find" role="search"><select id="cat-brand" aria-label="ブランド"><option value="">すべてのブランド</option><option>BOUCHERON</option><option>BVLGARI</option><option>Carrera y Carrera</option><option>Cartier</option><option>CHANEL</option><option>DAMIANI</option><option>Fabergé</option><option>Gimel</option><option>Harry Winston</option><option>Louis Vuitton</option><option>MIKIMOTO</option><option>PICCHIOTTI</option><option>TASAKI</option><option>Tiffany &amp; Co.</option><option>Van Cleef &amp; Arpels</option></select><input id="cat-q" type="search" placeholder="番号・商品名・石" aria-label="番号・商品名・石で検索" autocomplete="off"></div>
@@ -172,75 +149,11 @@
 <dl class="cat-spec"><dt>素材</dt><dd>750WG</dd><dt>重量</dt><dd>6.6g</dd><dt>サイズ</dt><dd>#49</dd><dt>石</dt><dd>パール、ダイヤモンド 0.04ct</dd></dl><a class="cat-ask" href="/contact/?type=wholesale&amp;item=%E3%82%AB%E3%82%BF%E3%83%AD%E3%82%B0%20No.40%20TASAKI%20%E3%83%90%E3%83%A9%E3%83%B3%E3%82%B9%E3%83%8E%E3%83%BC%E3%83%88%20%E3%83%AA%E3%83%B3%E3%82%B0">この商品を問い合わせる</a></li>
 </ul>
 <div class="cat-none" id="cat-none" hidden><p>条件に合う商品がありません。</p><p><button class="btn" type="button" id="cat-reset">すべての商品を表示</button></p></div>
-<section class="cat-ways" aria-label="オンライン卸販売ストア">
-<div><h2>オンライン卸販売ストアのご利用</h2><p>承認済みの法人様は、最新の在庫と卸販売価格をオンラインでご確認いただけます。ご利用をご希望の法人様は、まずはお問い合わせください。</p><a class="btn" href="/contact/?type=wholesale">利用について問い合わせる</a></div>
-<div><h2>承認済みのお客様</h2><p>アカウントをお持ちのお客様は、こちらからログインしてください。</p><a class="btn btn--line" href="https://b2b.abby-inc.com/account/login" rel="noopener">卸販売ストアにログイン</a></div>
-</section></div>
+<section class="cat-ways"><h2>オンライン卸販売ストア</h2><div><a class="btn" href="/contact/?type=wholesale">はじめての方：お問い合わせ</a><a class="btn btn--line" href="https://b2b.abby-inc.com/account/login" rel="noopener">承認済みの方：ログイン</a></div></section></div>
 </main>
 <dialog class="cat-view" id="cat-view" aria-labelledby="cat-name"><div class="cat-bar"><span><button type="button" class="prev">前へ</button><button type="button" class="next">次へ</button></span><button type="button" class="shut">閉じる</button></div>
 <div class="cat-view__in"><div><div class="cat-shots" tabindex="0" role="group" aria-label="商品写真"></div><div class="cat-thumbs"></div></div>
-<div class="cat-info"><p class="no"></p><p class="bd"></p><h2 id="cat-name"></h2><p class="en"></p><p class="out" hidden>現在、在庫がございません。似た商品をお探しします。</p><dl class="cat-spec"></dl><a class="btn" href="/contact/?type=wholesale">この商品を問い合わせる</a><p class="nt">価格と在庫状況をご案内します。お電話は <span class="nw">03-6416-4057</span>（<span class="nw">10:00–19:00</span>）です。</p></div></div></dialog>
-<!-- @footer -->
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="ft-main">
-      <div class="ft-company">
-        <a class="ft-brand" href="/">
-          <span class="brand__mark"><img src="/assets/img/brand/cat-mark.webp" alt="" width="88" height="88" loading="lazy"></span>
-          <span class="brand__word">abby</span>
-        </a>
-        <p class="ft-name">株式会社abby</p>
-        <address>〒150-0034<br>東京都渋谷区代官山町11-12<br>Cozy Place代官山 5階</address>
-        <p>TEL <a href="tel:+81364164057" class="num">03-6416-4057</a><br>FAX <span class="num">03-6416-4058</span><br><a href="mailto:contact@abby-inc.com">contact@abby-inc.com</a></p>
-      </div>
-      <nav class="ft-nav" aria-label="サイトの案内">
-        <div>
-          <h2>事業</h2>
-          <ul>
-            <li><a href="/reuse/">リユース事業</a></li>
-            <li><a href="/wholesale/">販売</a></li>
-            <li><a href="/kaitori/">買取</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2>会社</h2>
-          <ul>
-            <li><a href="/company/">会社情報</a></li>
-            <li><a href="/news/">お知らせ・ニュース</a></li>
-            <li><a href="/contact/">お問い合わせ</a></li>
-            <li><a href="/privacy/">プライバシーポリシー</a></li>
-            <li><a href="/tokusho/">特定商取引法に基づく表記</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2>グループ</h2>
-          <ul>
-            <li><a href="https://abby-auction.com/" rel="noopener"><span>株式会社Abby auction<small>オークション</small></span></a></li>
-            <li><a href="https://abbygroup-inc.com/" rel="noopener"><span>abby GROUP<small>3社のグループサイト</small></span></a></li>
-          </ul>
-        </div>
-        <div>
-          <h2>SNS</h2>
-          <ul>
-            <li><a href="https://lin.ee/yBD59DW" rel="noopener">LINE</a></li>
-            <li><a href="https://www.instagram.com/_abby0228_" rel="noopener">Instagram</a></li>
-            <li><a href="https://www.instagram.com/abby_auction" rel="noopener">abby Auction</a></li>
-          </ul>
-        </div>
-      </nav>
-    </div>
-    <div class="ft-bottom">
-      <span>© 2026 abby Inc.</span>
-      <span>古物商許可 東京都公安委員会 第303312617887号</span>
-      <a href="/en/" lang="en" hreflang="en">English</a>
-    </div>
-  </div>
-</footer>
-<nav class="callbar" aria-label="すぐに相談する">
-  <a href="tel:+81364164057">電話</a>
-  <a href="https://lin.ee/yBD59DW" rel="noopener">LINE</a>
-  <a class="callbar__cta" href="/contact/?type=wholesale">販売のご相談</a>
-</nav>
-<!-- /@footer -->
+<div class="cat-info"><p class="no"></p><p class="bd"></p><h2 id="cat-name"></h2><p class="en"></p><p class="out" hidden>現在、在庫がございません</p><dl class="cat-spec"></dl><a class="btn" href="/contact/?type=wholesale">この商品を問い合わせる</a><p class="nt"><a class="num" href="tel:+81364164057">03-6416-4057</a></p></div></div></dialog>
+<footer class="cat-foot"><div class="wrap"><span>株式会社abby</span><span>古物商許可 東京都公安委員会 第303312617887号</span></div></footer>
 </body>
 </html>
