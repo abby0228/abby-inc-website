@@ -133,13 +133,13 @@ Remove a piece once it has sold, or keep it and change the section note to say t
 
 Visitors arrive from the QR code in the printed catalogue. The address is hard to guess on purpose: the folder name is in `_partials/catalogue.json`. Do not rename it once the catalogue is printed, and never put it in the menu, footer, sitemap, `robots.txt` or `llms.txt`.
 
-- **The stock comes from a Google Sheet** (tab カタログ), one row per piece. Shown: 表示 is はい, with a number, brand, name and photo. The last column, 確認, says what is missing.
+- **The stock comes from the website's usual Google Sheet**, tab カタログ, one row per piece. Shown: 表示 is はい, with a number, brand, name and photo. The last column, 確認, says what is missing.
 - **Sold:** change はい to いいえ. **New:** fill in the next free row with the next number. Never use an old number for another piece; 1-40 are the printed First Edition.
 - **Photos:** links to Google Drive files ("Anyone with the link") or Shopify photos. Look first that no serial number, certificate or stock tag can be read: many Cartier rings show the serial inside the band. To change a photo, paste a new link (a new version under the same link is not noticed). With no link, a piece keeps the photos already on the site.
 - **When:** GitHub updates every 3 to 9 hours in practice, or at once: GitHub → Actions → "Catalogue: update, close or open" → Run workflow → update. Up to 60 new pieces per run.
 - **Close or open the page:** the same button, with close or open. While closed, or with no pieces, the page says 現在、公開中の商品はございません.
 - No prices: a row with a price is left out. 管理番号 (the store code) is only for staff and is never copied.
-- The sheet's address is the GitHub secret `CATALOGUE_SHEET`: File → Share → Publish to web → tab カタログ → CSV. Never write it in a file. Without it the page stays as it is.
+- The tab カタログ is in the same sheet as お知らせ, 記事 and 会社情報. It needs no secret of its own: the script finds it from `NEWS_SHEET`, once the tab is published (File → Share → Publish to web → カタログ → CSV). If it cannot be found, the page stays as it is.
 - It looks like a separate site on purpose, with one link to the home page. `node scripts/build.mjs` fills in only the shared head. After changing `catalogue.css` or `catalogue.js`, raise the `?v=` number in its `index.html`. It loads `news-fonts.css`, so a `FONTS:` line about it can be ignored.
 
 ## Instagram posts (top page)

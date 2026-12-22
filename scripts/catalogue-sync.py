@@ -13,8 +13,10 @@ the photos it already has on the site.
 With no piece to show, or after --close, the page says that nothing is on show. --open brings the pieces back.
 If the sheet cannot be read, the page stays as it is.
 
-Secret: CATALOGUE_SHEET, the sheet's "Publish to web" CSV link (tab カタログ).
-Test with a file:  python3 scripts/catalogue-sync.py --from sheet.csv
+The tab カタログ sits in the website's usual sheet (お知らせ, 記事, 会社情報). Its address is found from the secret NEWS_SHEET:
+the published page of that sheet lists its published tabs. The optional secret CATALOGUE_SHEET (the tab's own CSV link)
+is used instead when it is set.
+Test with a file:   python3 scripts/catalogue-sync.py --from sheet.csv
 """
 import csv, hashlib, io, json, os, re, sys, unicodedata, urllib.error, urllib.parse, urllib.request
 from html import escape as E
@@ -22,6 +24,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, '_partials', 'catalogue.json')
 FOLDER = os.path.join(ROOT, json.load(open(STATE, encoding='utf-8'))['folder'])
 PAGE, IMG = os.path.join(FOLDER, 'index.html'), os.path.join(FOLDER, 'img')
+TAB = 'カタログ'
 PER_RUN = 60   # pieces whose photos are prepared in one run
 COLS = ['表示', '番号', 'ブランド', '商品名', '種類', '素材', '重量', 'サイズ', '石', '付属品', '備考']
 SPEC = ['素材', '重量', 'サイズ', '石', '付属品', '備考']
@@ -39,11 +42,26 @@ def fetch(url):
     with urllib.request.urlopen(url, timeout=60) as r: return r.read(25_000_000)
 
 
+def tab_link():
+    """The CSV link of the tab カタログ, or None when that tab is not published."""
+    own, news = (os.environ.get(k, '').strip() for k in ('CATALOGUE_SHEET', 'NEWS_SHEET'))
+    if own: return own
+    m = re.match(r'(https://docs\.google\.com/spreadsheets/d/e/[\w-]+)/pub\?', news)
+    if not m: return None
+    page = fetch(m[1] + '/pubhtml').decode('utf-8', 'replace')
+    page = re.sub(r'\\u([0-9a-fA-F]{4})', lambda c: chr(int(c[1], 16)), page).replace('\\x22', '"').replace('\\/', '/')
+    for pattern in (r'name:\s*"([^"]*)"[^{}]*?gid:\s*"(\d+)"', r'id="sheet-button-(?P<g>\d+)"[^>]*>(?:<a[^>]*>)?([^<]*)<'):
+        for t in re.finditer(pattern, page):
+            name, gid = (t[2], t['g']) if 'g' in t.groupdict() else (t[1], t[2])
+            if name.strip() == TAB: return f'{m[1]}/pub?gid={gid}&single=true&output=csv'
+    return None
+
+
 def rows():
     if '--from' in sys.argv: text = open(sys.argv[sys.argv.index('--from') + 1], encoding='utf-8-sig').read()
     else:
-        link = os.environ.get('CATALOGUE_SHEET', '').strip()
-        if not link: print('catalogue: CATALOGUE_SHEET is not set, nothing done'); sys.exit()
+        link = tab_link()
+        if not link: print('catalogue: no published tab カタログ in the sheet yet, nothing done'); sys.exit()
         if not re.match(r'https://docs\.google\.com/spreadsheets/[^\s"<>]+output=csv', link): sys.exit('catalogue: CATALOGUE_SHEET is not a "Publish to web" CSV link')
         text = fetch(link).decode('utf-8-sig')
     table = list(csv.reader(io.StringIO(text))); first = lambda r: [c.split('\n')[0].strip() for c in r]
