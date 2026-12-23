@@ -208,6 +208,22 @@ if (document.body.classList.contains('home')) { // the team's news sheet
   window.addEventListener('load', function () { document.fonts.ready.then(align); });
 })();
 
+// the links to the parts of a page: mark the part being read
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.jump a'));
+  if (!links.length) return;
+  var parts = links.map(function (a) { return document.querySelector(a.getAttribute('href')); }), waiting = false;
+  var mark = function () {
+    waiting = false;
+    var line = innerHeight * .4, now = -1;
+    parts.forEach(function (p, i) { if (p && p.getBoundingClientRect().top <= line) now = i; });
+    links.forEach(function (a, i) { if (i === now) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+  };
+  window.addEventListener('scroll', function () { if (!waiting) { waiting = true; requestAnimationFrame(mark); } }, { passive: true });
+  window.addEventListener('resize', mark);
+  mark();
+})();
+
 // visitor statistics (does nothing until its ID is filled in)
 var ga = document.createElement('script'); ga.src = '/assets/js/analytics.js?v=c10'; ga.defer = true; document.head.appendChild(ga);
 

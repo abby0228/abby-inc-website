@@ -171,7 +171,7 @@ a.news__pic { cursor: pointer; }
 .is-viewing body { padding-right: var(--scrollbar, 0); }
 @keyframes viewer { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .viewer[open] { animation: none; } }
-.news + .wrap .intro { margin-top: clamp(32px, 3vw, 48px); border-top: 1px solid #BDB8AC; padding-top: var(--gap); }
+.news + .wrap .intro { padding-top: var(--space); }
 @media (max-width: 900px) { .news { grid-template-columns: 1fr; } }
 /* homepage お知らせ: the dated notices (assets/js/news.js) and the latest articles (scripts/posts.mjs) */
 .news__main { display: grid; gap: 28px; }
@@ -522,7 +522,6 @@ a.past-notices__title { text-decoration: underline 1px var(--line); text-underli
 .sell__txt { padding: clamp(56px, 6.5vw, 104px) clamp(28px, 6vw, 104px) clamp(56px, 6.5vw, 104px) var(--gutter); }
 .sell h2 + p { margin-top: 24px; max-width: 34em; }
 .sell .spec, .sell .spec > div { border-color: #CFCDC8; }
-.sell + .houses::before { display: none; }
 @media (max-width: 900px) { .sell { grid-template-columns: 1fr; } .sell__img { order: -1; min-height: 0; aspect-ratio: 4 / 3; } .sell__txt { padding-right: var(--gutter); } }
 
 /* ---------- inner pages ---------- */
@@ -546,13 +545,18 @@ a.past-notices__title { text-decoration: underline 1px var(--line); text-underli
   .co-band__text { padding: 28px var(--gutter) 40px; }
 }
 
-/* Two sections are parted by equal space and one hairline, the same everywhere */
-.section-block, .kaitori, .flow, .split, .houses, .pieces { position: relative; margin-top: var(--gap); padding-top: var(--gap); }
-:is(.section-block, .kaitori, .flow, .split, .houses, .pieces)::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: #BDB8AC; transform-origin: 0 50%; }
-:is(.wrap.section-block, .kaitori, .flow, .houses, .pieces)::before { left: var(--gutter); right: var(--gutter); }
-.wrap:has(> .co-band:last-child) + .wrap > :first-child, .split--contact, .split:has(> .legal) { margin-top: 0; padding-top: 0; }
-:is(.wrap:has(> .co-band:last-child) + .wrap > :first-child, .split--contact, .split:has(> .legal))::before { display: none; }
+/* Two sections are parted by space alone. A line only ever separates rows of one list or table. */
+.section-block, .kaitori, .flow, .split, .houses, .pieces { position: relative; padding-top: var(--space); }
+.wrap:has(> .co-band:last-child) + .wrap > :first-child, .split--contact, .split:has(> .legal) { padding-top: 0; }
 .wrap:has(> .co-band--reuse:last-child) + .wrap > :first-child { padding-top: var(--gap); } /* room under the banner */
+/* a full-width field of the quiet grey for "how it works" and for questions, on every page */
+.band { --line: rgba(22, 21, 20, .18); margin-top: var(--space); padding-block: var(--space); background: var(--plate); }
+.wrap > .band { margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+.band .prep { background: var(--ivory); }
+@media (max-width: 860px) { .band:has(.prep) { padding-bottom: 0; } } /* the last panel fills the width there */
+main:has(> .wrap:last-child > .band:last-child) { padding-bottom: 0; }
+/* beside a long list the heading stays in view, so it is always clear which part this is */
+@media (min-width: 901px) { .js .split:not(.split--stack, .split--contact) > .split__side, .js .contact-band > div:first-child { position: sticky; top: calc(var(--bar) - var(--tuck) + 40px); align-self: start; } }
 .split__side h2 + p { margin-top: 18px; }
 .lead { max-width: 44em; }
 .sec-head h2 + p { margin-top: 18px; max-width: 44em; }
@@ -565,7 +569,14 @@ main { padding-bottom: var(--space); }
 @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
 
 /* links to the parts of a long page */
-.jump { display: flex; flex-wrap: wrap; gap: 0 clamp(20px, 2.4vw, 36px); margin-bottom: clamp(40px, 5vw, 72px); }
+.jump { display: flex; flex-wrap: wrap; gap: 0 clamp(20px, 2.4vw, 36px); padding: 14px var(--gutter); background: var(--ivory); }
+.jump a[aria-current] { font-weight: 500; text-decoration-color: var(--underline); }
+.jump + .kaitori { padding-top: clamp(40px, 5vw, 72px); }
+@media (min-width: 901px) {
+  .js .jump { position: sticky; top: calc(var(--bar) - var(--tuck)); z-index: 5; padding-block: 4px; border-bottom: 1px solid var(--line); }
+  .js:has(.jump) { scroll-padding-top: calc(var(--bar) - var(--tuck) + 52px); }
+  .js:has(.jump) .split > .split__side, .js:has(.jump) .contact-band > div:first-child { top: calc(var(--bar) - var(--tuck) + 92px); }
+}
 .jump a { display: inline-flex; align-items: center; min-height: 44px; color: var(--black); text-decoration: underline 2px transparent; text-underline-offset: .4em; }
 @media (hover: hover) and (pointer: fine) { .jump a:hover { text-decoration-color: var(--underline); } }
 
@@ -603,10 +614,11 @@ main { padding-bottom: var(--space); }
   .methods dd { padding-right: 0; }
   .methods b { font-size: 17px; }
   .rules { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-inline: calc(var(--gutter) * -1); padding: 36px var(--gutter); }
-  .jump { margin-bottom: 32px; }
 }
 .terms { margin-top: 56px; border-top: 1px solid var(--line); }
 .terms > div { display: grid; grid-template-columns: 4fr 8fr; gap: 4px var(--col); padding: 20px 0; border-bottom: 1px solid var(--line); }
+.terms--brands { margin-top: 0; }
+.terms--brands > div { grid-template-columns: minmax(0, 13em) minmax(0, 1fr); gap: 4px clamp(24px, 3vw, 48px); }
 .terms dt { color: var(--black); font-weight: 500; }
 @media (max-width: 900px) { .terms > div { grid-template-columns: 1fr; } }
 
@@ -734,13 +746,10 @@ main { padding-bottom: var(--space); }
 .mvv__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px clamp(32px, 4vw, 64px); margin-top: clamp(36px, 3.6vw, 56px); padding-top: clamp(28px, 2.6vw, 40px); border-top: 1px solid var(--line-black); }
 .mvv__sub h3 { margin-top: 6px; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.5; }
 .mvv__sub > p:last-child { margin-top: 12px; line-height: 1.85; }
-.mvv + .split, .co-group + .split { margin-top: 0; }
 .mvv:not(.mvv--home) { padding-block: clamp(56px, 6vw, 96px); }
 @media (min-width: 901px) { .mvv:not(.mvv--home) { grid-template-columns: calc((100% - var(--col)) * 4 / 12) minmax(0, 1fr); } } /* same column edge and band padding as the profile, group and access sections */
-.mvv + .split::before, .co-group + .split::before { display: none; }
 
-.co-group { margin-top: var(--gap); grid-template-columns: calc((100% - var(--col)) * 4 / 12) minmax(0, 1fr); margin-inline: calc(var(--gutter) * -1); padding: clamp(56px, 6vw, 96px) var(--gutter); background: var(--plate); }
-.co-group::before { display: none; }
+.co-group { margin-top: var(--space); grid-template-columns: calc((100% - var(--col)) * 4 / 12) minmax(0, 1fr); margin-inline: calc(var(--gutter) * -1); padding: clamp(56px, 6vw, 96px) var(--gutter); background: var(--plate); }
 .co-group .group { grid-template-columns: minmax(0, 1fr); border-top-color: #C9C6BF; }
 .co-group .group__more { grid-column: 2; margin-top: -8px; }
 :is(.mvv, .co-group, #profile, #access) { scroll-margin-top: 64px; }
@@ -857,7 +866,6 @@ html[lang="en"] .loop__node .loop__long { font-size: 18px; }
 
 /* after a full-width band the change of colour parts the sections: no rule needed */
 :is(.co-band, .loop-stage) + section, .wrap:has(> .co-band:last-child) + section, .co-band + .wrap > section:first-child { margin-top: 0; }
-:is(.co-band, .loop-stage) + section::before, .wrap:has(> .co-band:last-child) + section::before, .co-band + .wrap > section:first-child::before { display: none; }
 /* a list that closes a section leaves the closing line to the section rule */
 :is(.services, .creed, .reasons, .faq) > :last-child, .profile tr:last-child > * { border-bottom: 0; }
 
@@ -878,8 +886,6 @@ html[lang="en"] .loop__node .loop__long { font-size: 18px; }
   /* site.js adds .is-waiting only to things still below the screen, and takes it off when they come into view */
   .tile { transition: opacity .4s var(--ease-out) var(--wait, 0s), transform .4s var(--ease-out) var(--wait, 0s); }
   .tile.is-waiting { opacity: 0; transform: translateY(18px); }
-  section::before { transition: transform .6s var(--ease-out); }
-  section.is-waiting::before { transform: scaleX(0); }
   :is(.company__cat, .co-band__cat) img { transition: transform .9s var(--ease-out); }
   :is(.company__cat, .co-band__cat).is-waiting img { transform: translateY(28%); }
   .faq details::details-content { height: 0; overflow: clip; transition: height .26s var(--ease-out), content-visibility .26s allow-discrete; }
@@ -896,7 +902,6 @@ html[lang="en"] .loop__node .loop__long { font-size: 18px; }
 .news .news__label b { display: inline-block; margin: 0 0 0 .6em; padding: 0 .5em; background: var(--yellow); box-shadow: none; color: var(--black); font-size: 13px; font-weight: 500; line-height: 1.75; }
 /* home: 開催中・開催予定, then お知らせ, each with its heading in the left column */
 .news--events + .news--latest { position: relative; margin-top: clamp(40px, 4vw, 64px); padding-top: clamp(40px, 4vw, 64px); }
-.news--events + .news--latest::before { content: ""; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); height: 1px; background: var(--line); }
 
 /* ---------- home: one type scale ----------
  * 13 labels · 15 small text · 16 body · 19 names · 23 small headings · 28 headings in a section · 36 section titles · 50 title.
@@ -944,7 +949,7 @@ video::-webkit-media-controls-mute-button, video::-webkit-media-controls-volume-
 
 /* ---------- home: 企業理念, after the Instagram posts and before the company profile ----------
  * Heading and link on one line, then the three statements side by side, each with its full sentence. */
-.ig-home + .philo { margin-top: 0; }
+.ig-home:has(+ .philo) { padding-bottom: 0; }
 .philo { padding-bottom: var(--space); }
 .philo__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px; }
 .philo__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(24px, 3vw, 56px); margin-top: clamp(32px, 3.2vw, 48px); }

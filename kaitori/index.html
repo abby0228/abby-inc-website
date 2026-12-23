@@ -80,10 +80,12 @@
     </div>
   </div>
 
+  <!-- the parts of this page, in view while reading -->
+  <nav class="jump" aria-label="このページの内容"><a href="#kaitori">3つの方法</a><a href="#flow">買取の流れ</a><a href="#items">買取品目</a><a href="#brands">ブランド別の買取</a><a href="#results">買取・取扱例</a><a href="#faq">よくある質問</a></nav>
+
   <!-- kaitori -->
   <section class="kaitori" id="kaitori" aria-labelledby="kaitori-title">
     <div class="wrap">
-      <nav class="jump" aria-label="このページの内容"><a href="#kaitori">3つの方法</a><a href="#flow">買取の流れ</a><a href="#items">買取品目</a><a href="#brands">ブランド別の買取</a><a href="#results">買取・取扱例</a><a href="#faq">よくある質問</a></nav>
       <div class="sec-head">
         <div class="sec-head__body">
           <h2 id="kaitori-title">ジュエリー買取は3つの方法から</h2>
@@ -105,7 +107,7 @@
   </section>
 
   <!-- flow: selling step by step -->
-  <section class="flow" id="flow" aria-labelledby="flow-title">
+  <section class="flow band" id="flow" aria-labelledby="flow-title">
     <div class="wrap">
       <div class="sec-head">
         <div class="sec-head__body"><h2 id="flow-title">買取の流れ</h2></div>
@@ -162,22 +164,22 @@
     </section>
 
     <!-- brands -->
-    <section class="section-block" id="brands" aria-labelledby="brands-title">
-      <div class="sec-head">
-        <div class="sec-head__body">
-          <h2 id="brands-title">ブランド別の買取</h2>
-          <p>主なブランドの、これまでの買取・取扱例です。ここにないモデルやブランドも、お気軽にご相談ください。</p>
+    <section class="section-block split" id="brands" aria-labelledby="brands-title">
+      <div class="split__side">
+        <h2 id="brands-title">ブランド別の買取</h2>
+        <p>主なブランドの、これまでの買取・取扱例です。ここにないモデルやブランドも、お気軽にご相談ください。</p>
+      </div>
+      <div>
+        <div class="terms terms--brands">
+          <div><h3>カルティエの買取</h3><p>パンテール、ジュスト アン クル、ラブ、ダムール、ニジェリアなど、リング・ネックレス・ブレスレットの買取・取扱例があります。</p></div>
+          <div><h3>ヴァン クリーフ＆アーペルの買取</h3><p>ヴィンテージ アルハンブラ、フリヴォル、ペルレ、ゾディアックなど、ネックレス・ブレスレット・リング・ピアスの買取・取扱例があります。</p></div>
+          <div><h3>ハリー・ウィンストンの買取</h3><p>リリークラスター、トリスト、ミニクロスなど、ネックレス・リング・ピアスの買取・取扱例があります。</p></div>
+          <div><h3>ブルガリの買取</h3><p>セルペンティ、ビーゼロワン、モネーテ、トゥボガスなど、ブレスレット・ネックレス・リングの買取・取扱例があります。</p></div>
+          <div><h3>ティファニーの買取</h3><p>ハードウェア、バイザヤード、シュランバージェ、ビクトリアなど、ネックレス・ブレスレット・リングの買取・取扱例があります。</p></div>
         </div>
+        <p class="brands-more">ほかにも、ブシュロン、ショーメ、グラフ、ピアジェ、ショパール、ポメラート、ダミアーニ、ブチェラッティ、タサキ、ミキモトなどの買取・取扱例があります。</p>
+        <p class="actions-row"><a class="link-arrow" href="#results">これまでの買取・取扱例を見る</a></p>
       </div>
-      <div class="terms terms--brands">
-        <div><h3>カルティエの買取</h3><p>パンテール、ジュスト アン クル、ラブ、ダムール、ニジェリアなど、リング・ネックレス・ブレスレットの買取・取扱例があります。</p></div>
-        <div><h3>ヴァン クリーフ＆アーペルの買取</h3><p>ヴィンテージ アルハンブラ、フリヴォル、ペルレ、ゾディアックなど、ネックレス・ブレスレット・リング・ピアスの買取・取扱例があります。</p></div>
-        <div><h3>ハリー・ウィンストンの買取</h3><p>リリークラスター、トリスト、ミニクロスなど、ネックレス・リング・ピアスの買取・取扱例があります。</p></div>
-        <div><h3>ブルガリの買取</h3><p>セルペンティ、ビーゼロワン、モネーテ、トゥボガスなど、ブレスレット・ネックレス・リングの買取・取扱例があります。</p></div>
-        <div><h3>ティファニーの買取</h3><p>ハードウェア、バイザヤード、シュランバージェ、ビクトリアなど、ネックレス・ブレスレット・リングの買取・取扱例があります。</p></div>
-      </div>
-      <p class="brands-more">ほかにも、ブシュロン、ショーメ、グラフ、ピアジェ、ショパール、ポメラート、ダミアーニ、ブチェラッティ、タサキ、ミキモトなどの買取・取扱例があります。</p>
-      <p class="actions-row"><a class="link-arrow" href="#results">これまでの買取・取扱例を見る</a></p>
     </section>
 
     <!-- results -->
@@ -368,7 +370,7 @@
     </section>
 
     <!-- faq -->
-    <section class="section-block split" id="faq" aria-labelledby="faq-title">
+    <section class="section-block split band" id="faq" aria-labelledby="faq-title">
       <div class="split__side"><h2 id="faq-title">よくある質問</h2></div>
       <div class="faq">
         <details><summary>査定だけでも大丈夫ですか？</summary><p>はい。査定料は無料で、査定額にご納得いただけない場合はキャンセルできます。</p></details>
