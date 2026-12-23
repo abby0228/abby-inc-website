@@ -73,6 +73,8 @@
     // coming from a stock photo: start the message with the item
     var item = (new URLSearchParams(location.search).get('item') || '').slice(0, 120);
     if (item && !form.elements.message.value) form.elements.message.value = (EN ? 'Item: ' : 'お問い合わせ商品：') + item + '\n\n';
+    // coming from the online store section: start the message with that wish
+    if (new URLSearchParams(location.search).get('about') === 'store' && !form.elements.message.value) form.elements.message.value = (EN ? 'We would like to join your online store for dealers.' : '業者様向けオンラインストアの利用を希望します。') + '\n\n';
     var status = document.getElementById('form-status');
     form.addEventListener('submit', function (e) {
       if (!window.fetch || !window.FormData) return; // normal POST fallback
@@ -135,7 +137,7 @@
   });
 })();
 
-// past pieces: one row at first (six, four on a phone), the rest on request
+// past pieces: the first eight, the rest on request
 (function () {
   var box = document.querySelector('.past-more');
   if (!box) return;
@@ -207,11 +209,11 @@ if (document.body.classList.contains('home')) { // the team's news sheet
 })();
 
 // visitor statistics (does nothing until its ID is filled in)
-var ga = document.createElement('script'); ga.src = '/assets/js/analytics.js?v=c8'; ga.defer = true; document.head.appendChild(ga);
+var ga = document.createElement('script'); ga.src = '/assets/js/analytics.js?v=c10'; ga.defer = true; document.head.appendChild(ga);
 
 // live showcase tiles (only on pages that have them)
 if (document.querySelector('[data-showcase]')) {
-  var sc = document.createElement('script'); sc.src = '/assets/js/showcase.js?v=c8'; sc.defer = true; document.head.appendChild(sc);
+  var sc = document.createElement('script'); sc.src = '/assets/js/showcase.js?v=c10'; sc.defer = true; document.head.appendChild(sc);
 }
 
 // Instagram posts (only where there is a grid for them)

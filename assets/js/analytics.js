@@ -24,6 +24,8 @@
   else gtag('config', ID);
   var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/' + (gtm ? 'gtm.js' : 'gtag/js') + '?id=' + ID; document.head.appendChild(s);
 
+  function send(name, more) { more.transport_type = 'beacon'; gtag('event', name, more); }
+
   // what visitors do: call, LINE, email, open the rest of the examples
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a, button');
@@ -31,7 +33,26 @@
     var to = a.getAttribute('href') || '';
     var name = /^tel:/.test(to) ? 'click_phone' : /^mailto:/.test(to) ? 'click_email' : /^https:\/\/lin\.ee\//.test(to) ? 'click_line' : a.closest('[data-stock-more]') ? 'show_more_stock' : '';
     if (name) gtag('event', name, { transport_type: 'beacon' });
+    // which menu item and which banner link is used, and which other sites people go on to (only the address, never a name)
+    var path = a.pathname || '';
+    if (a.closest('.site-header')) { if (path) send('menu_click', { link_path: path }); }
+    else if (a.closest('.hero, .co-band')) { if (path) send('banner_click', { link_path: path }); }
+    else if (/^https?:/.test(to) && a.hostname !== location.hostname && !name) send('outbound_click', { link_host: a.hostname });
+    // the stock filter, by type
+    if (a.closest('[data-stock-filter]')) send('stock_filter', { filter_type: a.getAttribute('data-f') || '' });
   }, true);
+  document.addEventListener('change', function (e) { // the stock filter, by brand
+    if (e.target.closest && e.target.closest('[data-stock-filter] select')) send('stock_filter', { filter_brand: e.target.value || 'all' });
+  });
+  document.addEventListener('toggle', function (e) { // a question in the FAQ was opened
+    var d = e.target;
+    if (d.open && d.closest && d.closest('.faq')) send('faq_open', { question: d.querySelector('summary').textContent.trim().slice(0, 90) });
+  }, true);
+  // a piece in stock was opened, or its enquiry button was used: the piece only
+  document.addEventListener('abby:piece', function (e) {
+    var p = e.detail;
+    send(p.action === 'enquiry' ? 'stock_enquiry' : 'stock_item_open', { item_id: p.id, item_brand: p.brand, item_type: p.type });
+  });
   // the enquiry form was sent: only which kind of enquiry
   document.addEventListener('abby:sent', function (e) { gtag('event', 'generate_lead', { enquiry_type: e.detail || '' }); });
 })();
