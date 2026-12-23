@@ -564,26 +564,51 @@ main { padding-bottom: var(--space); }
 .home main, main:has(> .trade:last-child), main:has(> .consult:last-child) { padding-bottom: 0; }
 @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
 
-/* facts a visitor can check */
-.trust { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(20px, 2.6vw, 40px); margin-top: 40px; border-block: 1px solid var(--line); }
-.trust li { padding: 20px 0; }
-.trust strong { display: block; color: var(--black); line-height: 1.6; }
-.trust span { display: block; font-size: 14px; line-height: 1.7; color: var(--grey); }
-@media (max-width: 1000px) { .trust { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 480px) { .trust { grid-template-columns: 1fr; } .trust li { padding: 14px 0; } .trust li + li { border-top: 1px solid var(--line); } }
+/* links to the parts of a long page */
+.jump { display: flex; flex-wrap: wrap; gap: 0 clamp(20px, 2.4vw, 36px); margin-bottom: clamp(40px, 5vw, 72px); }
+.jump a { display: inline-flex; align-items: center; min-height: 44px; color: var(--black); text-decoration: underline 2px transparent; text-underline-offset: .4em; }
+@media (hover: hover) and (pointer: fine) { .jump a:hover { text-decoration-color: var(--underline); } }
 
-.methods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto repeat(4, auto); gap: 0 clamp(28px, 4vw, 72px); margin-top: 56px; }
-/* the same four facts for each way of selling, on shared lines so they can be compared */
-.methods li, .methods dl { display: grid; grid-row: span 5; grid-template-rows: subgrid; }
-.methods dl { grid-row: span 4; }
-.methods dl > div { padding: 16px 0; border-top: 1px solid var(--line); }
-.methods dt { font-size: 14px; line-height: 1.6; color: var(--grey); }
-.methods dd { line-height: 1.75; }
-.methods h3, .steps h3 { margin-bottom: 10px; }
+/* three ways of selling as one table: the questions stand once on the left, each way is a column */
+.methods { display: grid; grid-template-columns: 8em repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); margin-top: clamp(32px, 4vw, 56px); border-bottom: 1px solid var(--line); }
+.methods li, .methods dl { display: grid; grid-row: span 5; grid-template: subgrid / subgrid; }
+.methods dl { grid-row: span 4; grid-column: 1 / -1; }
+.methods li:first-child { grid-column: span 2; }
+.methods li:first-child h3 { grid-column: 2; }
+.methods h3 { padding-bottom: 18px; font-size: clamp(22px, 2vw, 30px); }
+.methods h3 small { margin-left: .7em; font: 400 15px/1.6 var(--f-text); color: var(--grey); white-space: nowrap; }
+.methods dl > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; padding: 22px 0; border-top: 1px solid var(--line); }
+.methods dl > div:first-child { border-top: 2px solid var(--black); }
+.methods dt { font-size: 15px; line-height: 1.8; color: var(--grey); }
+.methods li + li dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.methods i { font-style: normal; }
+.methods dd { padding-right: clamp(20px, 2.6vw, 44px); }
+.methods b { display: block; font-size: 18px; font-weight: 500; line-height: 1.6; color: var(--black); }
+.methods dd > span { display: block; margin-top: 4px; font-size: 15px; line-height: 1.75; }
+.steps h3 { margin-bottom: 10px; }
+
+/* the rules, each under its answer */
+.rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(28px, 4vw, 72px); margin-top: clamp(28px, 3.4vw, 48px); padding: clamp(28px, 3.4vw, 48px); background: var(--plate); }
+.rules dt { font: 400 clamp(19px, 1.6vw, 23px)/1.5 var(--f-display); color: var(--black); font-feature-settings: "palt"; }
+.rules dd { margin-top: 10px; font-size: 15px; line-height: 1.85; }
+.licence { margin-top: 24px; font-size: 15px; }
+.licence strong { margin-right: .8em; font-weight: 500; color: var(--black); }
+@media (max-width: 900px) {
+  .methods { display: block; border: 0; }
+  .methods li, .methods dl { display: block; }
+  .methods li + li { margin-top: 44px; }
+  .methods h3 { padding-bottom: 12px; }
+  .methods dl > div { grid-template-columns: 6em minmax(0, 1fr); gap: 16px; padding: 13px 0; }
+  .methods li:nth-child(n) dt { position: static; width: auto; height: auto; clip-path: none; font-size: 14px; line-height: 1.95; }
+  .methods dd { padding-right: 0; }
+  .methods b { font-size: 17px; }
+  .rules { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-inline: calc(var(--gutter) * -1); padding: 36px var(--gutter); }
+  .jump { margin-bottom: 32px; }
+}
 .terms { margin-top: 56px; border-top: 1px solid var(--line); }
 .terms > div { display: grid; grid-template-columns: 4fr 8fr; gap: 4px var(--col); padding: 20px 0; border-bottom: 1px solid var(--line); }
 .terms dt { color: var(--black); font-weight: 500; }
-@media (max-width: 900px) { .methods, .terms > div { grid-template-columns: 1fr; } .methods { display: block; margin-top: 40px; } .methods li, .methods dl { display: block; } .methods li + li { margin-top: 36px; } .methods dl > div { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 16px; padding: 12px 0; } .methods dt { line-height: 1.75; padding-top: 2px; } }
+@media (max-width: 900px) { .terms > div { grid-template-columns: 1fr; } }
 
 .steps { counter-reset: step; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px clamp(24px, 3vw, 48px); margin-top: 48px; }
 .steps--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
