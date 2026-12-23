@@ -151,8 +151,8 @@ function listPage(posts, en) {
     : { cats: 'カテゴリー', all: 'すべて', year: '年', anyYear: 'すべての年', search: 'キーワードで検索', ph: 'キーワードで検索', none: '該当するお知らせはありません。', clear: '条件をクリア', more: 'もっと見る' };
   return page({
     en, url,
-    title: en ? 'News｜abby Inc.' : 'お知らせ・ニュース｜株式会社abby',
-    desc: en ? 'News from abby Inc.: company news, auctions, press and events.' : '株式会社abbyのお知らせ・ニュース。会社情報、事業活動、オークション、メディア掲載、イベントなどをお伝えします。',
+    title: en ? 'News and events | abby Inc., pre-owned jewellery, Tokyo' : 'お知らせ・ニュース｜株式会社abby',
+    desc: en ? 'News from abby Inc., a wholesaler of pre-owned branded jewellery in Tokyo: company news, trade events, press coverage and Abby auction reports.' : '株式会社abbyのお知らせ・ニュース。会社情報、事業活動、オークション、メディア掲載、イベントなどをお伝えします。',
     ld: [crumbsLd([[HOME(en), pre + '/'], [NAME(en), url]])],
     script: ['/assets/js/news-archive.js?v=a2', MODAL, '/assets/js/news-past.js?v=p3', '/assets/js/news.js?v=c13'],
     body: `  <div class="wrap archive">
@@ -208,7 +208,7 @@ function postPage(p, en, list) {
   const pre = en ? '/en' : '', url = `${pre}/news/${p.slug}/`, title = t(p, 'title', en);
   const photos = p.photos || [], videos = p.videos || [], [main, ...rest] = photos;
   const image = main ? photoUrl(main.src) : videos[0] && photoUrl(videos[0].poster);
-  const desc = (t(p, 'seo_desc', en) || leadOf(p, en)).slice(0, 120);
+  const desc = (t(p, 'seo_desc', en) || leadOf(p, en)).slice(0, en ? 155 : 120);
   const i = list.indexOf(p), newer = list[i - 1], older = list[i + 1];
   const ld = [
     { '@context': 'https://schema.org', '@type': p.kind === 'イベント' ? 'Article' : 'NewsArticle', headline: title.slice(0, 110), description: desc,
@@ -232,7 +232,11 @@ ${rest.map(f => `      <figure><img src="${photoUrl(f.src)}" alt="${esc(en && f.
       ${step(older, 'prev', en ? 'Previous' : '前の記事')}
       ${step(newer, 'next', en ? 'Next' : '次の記事')}
     </nav>` : '';
-  const cta = en ? '' : `\n    <section class="post__related" aria-labelledby="cta-title">
+  const cta = en ? `\n    <section class="post__related" aria-labelledby="cta-title">
+      <h2 id="cta-title">Pre-owned branded jewellery for dealers</h2>
+      <p><a class="link" href="/en/wholesale/">Wholesale for dealers</a></p>
+      <p><a class="link" href="/en/wholesale/#overseas">For dealers outside Japan</a></p>
+    </section>` : `\n    <section class="post__related" aria-labelledby="cta-title">
       <h2 id="cta-title">ブランドジュエリーの買取・仕入れのご相談</h2>
       <p><a class="link" href="/contact/?type=kaitori">買取のご相談</a></p>
       <p><a class="link" href="/contact/?type=wholesale">仕入れのお問い合わせ</a></p>
