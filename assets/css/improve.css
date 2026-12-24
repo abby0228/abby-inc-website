@@ -1,0 +1,403 @@
+@font-face{font-family:"Zen Old Mincho";src:url("/assets/fonts/zen-mincho-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap;unicode-range:U+21,U+22,U+23,U+24,U+25,U+26,U+27,U+28,U+29,U+2a,U+2b,U+2c,U+2d,U+2e,U+2f,U+30,U+31,U+32,U+33,U+34,U+35,U+36,U+37,U+38,U+39,U+3a,U+3b,U+3c,U+3d,U+3e,U+3f,U+40,U+41,U+42,U+43,U+44,U+45,U+46,U+47,U+48,U+49,U+4a,U+4b,U+4c,U+4d,U+4e,U+4f,U+50,U+51,U+52,U+53,U+54,U+55,U+56,U+57,U+58,U+59,U+5a,U+5b,U+5c,U+5d,U+5e,U+5f,U+60,U+61,U+62,U+63,U+64,U+65,U+66,U+67,U+68,U+69,U+6a,U+6b,U+6c,U+6d,U+6e,U+6f,U+70,U+71,U+72,U+73,U+74,U+75,U+76,U+77,U+78,U+79,U+7a,U+7b,U+7c,U+7d,U+7e,U+e0,U+e7,U+e8,U+e9,U+ea,U+eb,U+f6,U+fc,U+2013,U+2019,U+3001,U+3002,U+3042,U+3044,U+3048,U+304a,U+304b,U+304c,U+304f,U+3050,U+3051,U+3052,U+3053,U+3054,U+3055,U+3059,U+305b,U+305d,U+305f,U+3060,U+3063,U+3064,U+3065,U+3066,U+3067,U+3068,U+306a,U+306b,U+306e,U+306f,U+3073,U+3078,U+307e,U+3081,U+3082,U+3088,U+3089,U+308a,U+308b,U+308c,U+308f,U+3092,U+3093,U+30a1,U+30a2,U+30a3,U+30a4,U+30a6,U+30a8,U+30a9,U+30aa,U+30ab,U+30ac,U+30ad,U+30af,U+30b0,U+30b5,U+30b7,U+30b8,U+30b9,U+30bb,U+30c1,U+30c3,U+30c6,U+30c8,U+30c9,U+30cb,U+30cf,U+30d0,U+30d3,U+30d5,U+30d6,U+30d7,U+30da,U+30dd,U+30e0,U+30e3,U+30e5,U+30e6,U+30e7,U+30e9,U+30ea,U+30eb,U+30ec,U+30ed,U+30f3,U+30f4,U+30fb,U+30fc,U+4e00,U+4e09,U+4e16,U+4e3b,U+4e88,U+4e8b,U+4ea4,U+4eac,U+4eba,U+4ed5,U+4ed6,U+4ee3,U+4ef6,U+4f01,U+4f1a,U+4f53,U+4f8b,U+4f9b,U+4fa1,U+4fdd,U+500b,U+5024,U+505c,U+5148,U+5165,U+5168,U+5199,U+51fa,U+5225,U+5229,U+5236,U+524a,U+52d9,U+5378,U+53ca,U+53ce,U+53d6,U+53e3,U+5408,U+5411,U+544a,U+54c1,U+5546,U+554f,U+55b6,U+56e3,U+5728,U+57fa,U+5831,U+58f2,U+5909,U+5916,U+59d4,U+5b85,U+5b89,U+5b98,U+5b9a,U+5bcc,U+5c71,U+5e45,U+5e83,U+5f0f,U+5f15,U+5f35,U+5ff5,U+60c5,U+610f,U+6240,U+624b,U+6255,U+6271,U+63d0,U+63db,U+652f,U+6570,U+6599,U+65b9,U+6642,U+66f4,U+671f,U+672c,U+6761,U+6765,U+6771,U+6790,U+67fb,U+682a,U+683c,U+696d,U+6975,U+6982,U+69d8,U+6b21,U+6b62,U+6b63,U+6cd5,U+6d41,U+6e21,U+7269,U+7279,U+73fe,U+7406,U+7528,U+754c,U+767a,U+7684,U+76ee,U+76f8,U+771f,U+77e5,U+78ba,U+793a,U+793e,U+7a4d,U+7a93,U+7b2c,U+7b49,U+7ba1,U+7d04,U+7fa9,U+8003,U+8005,U+8868,U+8981,U+898b,U+89e3,U+8a02,U+8a17,U+8a18,U+8a8d,U+8ac7,U+8b77,U+8c4a,U+8ca9,U+8cb7,U+8cea,U+8fd4,U+9001,U+90e8,U+914d,U+91d1,U+958b,U+9593,U+95a2,U+9664,U+96c6,U+9805,U+984d,U+ff06,U+ff08,U+ff09}
+@font-face{font-family:"Zen Old Mincho";src:url("/assets/fonts/zen-mincho-600-more1.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap;unicode-range:U+a5,U+a9,U+b7,U+c8,U+c9,U+d7,U+ee,U+ef,U+2014,U+201c,U+201d,U+203b,U+2160,U+2161,U+3000,U+300c,U+300d,U+3012,U+3046,U+304d,U+304e,U+3056,U+3057,U+3058,U+305a,U+305e,U+3061,U+3069,U+3070,U+3072,U+3076,U+3079,U+307b,U+307c,U+307f,U+3080,U+3084,U+308d,U+30a5,U+30a7,U+30ae,U+30b1,U+30b2,U+30b3,U+30b4,U+30b6,U+30ba,U+30bc,U+30bd,U+30be,U+30bf,U+30c0,U+30c4,U+30c7,U+30ca,U+30cc,U+30cd,U+30ce,U+30d1,U+30d2,U+30d4,U+30d8,U+30d9,U+30db,U+30dc,U+30de,U+30df,U+30e1,U+30e2,U+30e4,U+30ef,U+4e07,U+4e08,U+4e0a,U+4e0b,U+4e0d,U+4e0e,U+4e26,U+4e2d,U+4e86,U+4eca,U+4ecb,U+4ed8,U+4ee4,U+4ee5,U+4efb,U+4f1d,U+4f3a,U+4f4f,U+4f50,U+4f55,U+4f5c,U+4f7f,U+4fbf,U+4fe1,U+4fee,U+5065,U+5099,U+50ac,U+50b7,U+50cf,U+5104,U+5145,U+5149,U+514d,U+5150,U+516c,U+5171,U+517c,U+5185,U+5186,U+51e6,U+5206,U+5207,U+521d,U+5224,U+5230,U+523b,U+5247,U+524d,U+5272,U+5275,U+529b,U+52a0,U+52aa,U+52b9,U+52d5,U+5316,U+533a,U+5341,U+5352,U+5354,U+5358,U+5360,U+5370,U+5373,U+5374,U+539f,U+53bb,U+53c2,U+53c8,U+53cc,U+53cd,U+53d7,U+53e4,U+53ef,U+53f7,U+5404,U+540c,U+540d,U+542b,U+547d,U+54e1,U+5553,U+5584,U+559c,U+56de,U+56f0,U+56f2,U+56fd,U+5730,U+5747,U+57df,U+5834,U+5883,U+58ca,U+58f0,U+591a,U+5927,U+592b,U+5931,U+5951,U+59cb,U+5a92,U+5b09,U+5b50,U+5b58,U+5b88,U+5b9d,U+5b9f,U+5ba2,U+5ba4,U+5bb3,U+5bb9,U+5bc6,U+5be9,U+5bfe,U+5c02,U+5c0f,U+5c4a,U+5c55,U+5c5e,U+5c65,U+5ddd,U+5df1,U+5e02,U+5e0c,U+5e73,U+5e74,U+5ea6,U+5ea7,U+5eab,U+5eb7,U+5ec3,U+5f37,U+5f53,U+5f79,U+5f8b,U+5f8c,U+5f93,U+5f97,U+5fa1,U+5fc3,U+5fc5,U+5fdc,U+601d,U+6025,U+6027,U+611b,U+614b,U+6210,U+627f,U+6280,U+628a,U+6295,U+629c,U+62c5,U+62d2,U+62e0,U+62e1,U+6301,U+6307,U+632f,U+63a2,U+63a5,U+63a8,U+63aa,U+63b2,U+63e1,U+63f4,U+640d,U+6539,U+6559,U+6574,U+6587,U+65ad,U+65b0,U+65bd,U+65e5,U+65e8,U+660e,U+6697,U+66a2,U+66f8,U+6700,U+6708,U+6709,U+671b,U+672d,U+6750,U+677e,U+679c,U+6848,U+68b6,U+68c4,U+691c,U+697d,U+6a29,U+6a2a,U+6a5f,U+6bb5,U+6c0f,U+6c17,U+6c34,U+6c42,U+6c5a,U+6c60,U+6c7a,U+6cc1,U+6ce8,U+6d29,U+6d3b,U+6d5c,U+6d88,U+6e08,U+6e0b,U+6e2c,U+6e2f,U+6ede,U+6f0f,U+70b9,U+70ba,U+7121,U+72b6,U+72ec,U+732b,U+732e,U+733f,U+7387,U+7455,U+74b0,U+751f,U+7523,U+7530,U+7531,U+7533,U+753a,U+753b,U+756a,U+7570,U+75b5,U+767b,U+7686,U+76ca,U+76f4,U+7740,U+77ed,U+77f3,U+7814,U+7834,U+793c,U+79cb,U+79fb,U+7a0b,U+7a0e,U+7a2e,U+7a3f,U+7a81,U+7acb,U+7ae5,U+7af6,U+7b56,U+7b97,U+7bb1,U+7bc4,U+7c73,U+7d0b,U+7d0d,U+7d19,U+7d1b,U+7d20,U+7d22,U+7d30,U+7d39,U+7d42,U+7d44,U+7d4c,U+7d50,U+7d5e,U+7d61,U+7d9a,U+7dcf,U+7de0,U+7e3e,U+7e54,U+7f6e,U+7fcc,U+805e,U+80b2,U+80fd,U+8155,U+81ea,U+8272,U+82e5,U+82e6,U+82f1,U+843d,U+8457,U+8846,U+884c,U+8853,U+885b,U+88cf,U+88fd,U+898f,U+89a7,U+8a08,U+8a2a,U+8a2d,U+8a31,U+8a3c,U+8a71,U+8a72,U+8a73,U+8a9e,U+8aa0,U+8aa4,U+8aac,U+8aad,U+8abf,U+8acb,U+8b1b,U+8b58,U+8c37,U+8c8c,U+8ca0,U+8ca1,U+8ca2,U+8cac,U+8cbb}
+@font-face{font-family:"Zen Old Mincho";src:url("/assets/fonts/zen-mincho-600-more2.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap;unicode-range:U+8cdc,U+8cfc,U+8d85,U+8d8a,U+8eab,U+8ee2,U+8ef8,U+8efd,U+8f09,U+8f38,U+8fbc,U+8fce,U+8ff0,U+8ffd,U+9000,U+9014,U+901a,U+901f,U+9023,U+9032,U+9042,U+9045,U+904b,U+904e,U+9054,U+9055,U+9069,U+9075,U+9078,U+9081,U+90f5,U+90fd,U+91cd,U+91cf,U+91dd,U+9280,U+9320,U+9332,U+9451,U+9577,U+9580,U+95b2,U+9632,U+963f,U+964d,U+9650,U+967a,U+968e,U+968f,U+969b,U+969c,U+96e3,U+96fb,U+9762,U+9803,U+9808,U+9818,U+983c,U+9858,U+985e,U+9867,U+98fe,U+9ad8,U+9b45,U+ff05,U+ff1a,U+ff1f,U+ff3b,U+ff3d,U+ff5c}
+@font-face{font-family:"Young Serif";src:url("/assets/fonts/young-serif-latin-ext.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Young Serif";src:url("/assets/fonts/young-serif-latin.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* abby-inc.com improvements, version 16. Load after site.css. Banner and content are untouched. */
+
+/* 1. Colours: the existing variables change, so every page follows */
+:root{--ivory:#FFFFFF;--plate:#E9ECEE;--line:#C9CDD2;--field:#868C94;--black:#1F1D20;--charcoal:#1F1D20;--grey:#5B6068;--on-black:#C9CDD2;--line-black:#5B6068;--rule:2px solid var(--black);--sec:clamp(64px,6.6vw,100px);--soft:#F8F6F1;--soft-form:#F8F6F1}
+:root[data-tone="grey"]{--soft:#E7E7E5;--soft-form:#E9ECEE} /* the grey version; without it the site is beige */
+.co-band{--plate:#E7E7E5}
+.hero{--plate:#E7E7E5;--black:#161514;--charcoal:#2B2A28;--grey:#68655F} /* the banner keeps its own colours */
+.req{color:var(--black)}
+
+/* 2. One rhythm: every section has the same space above and below, and touches the next */
+main > section:not(.hero) :is(h2,h3:not(.pcard__title)){font-weight:600;letter-spacing:.01em}
+.home main > section:not(.hero,.trade,.company){position:relative;margin:0;padding-block:var(--sec)}
+.home main > section::before{display:none!important}
+.home main > .trade{margin:0}
+.home main > .news--events{padding-bottom:0}
+.home main > .news{display:block}
+
+/* 3. Section titles sit on a black line, with "view all" at the right */
+.home main :is(.news > h2,.houses > h2,.past-title,.pieces > h2,.ig-home h2,.philo__head h2){font-size:clamp(24px,2.3vw,34px);line-height:1.4;margin:0}
+.home :is(.news > h2,.houses > h2,.past-title,.pieces > h2,.philo__head,.ig-home .sec-head){margin:0 0 clamp(24px,2.6vw,38px);padding-bottom:14px;border-bottom:var(--rule)}
+.home .news__all,.home .houses__also + .actions-row{position:absolute;margin:0;top:calc(var(--sec) - 4px);right:var(--gutter)}
+.home :is(.trade h2,.company h2,.intro h2){font-size:clamp(28px,3.2vw,46px)}
+
+/* 4. Events: the date leads */
+.home .news__list{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);border:0}
+.home .news__list li{display:block;padding:0;border:0}
+.home .news__when b{font:600 clamp(27px,3vw,44px)/1.3 var(--f-display);letter-spacing:0}
+.home .news__label{margin-top:16px}
+.home .news__main .news__list h3{font-size:22px}
+.home .pcard__pic{aspect-ratio:4/3;outline:1px solid var(--line);outline-offset:-1px}
+
+/* 5. About abby and the figures, on the soft colour. The two services are in part 13 */
+.home .news--latest + .wrap{background:var(--soft);padding-bottom:0}
+
+/* 6. Brands: one centred, running list in the logo's typeface */
+.home .ledger{display:block;columns:auto;max-width:1120px;margin:0 auto;text-align:center}
+.home .ledger li{display:inline-block;margin-right:.26em;padding:0;border:0;white-space:nowrap;font:400 clamp(23px,2.7vw,39px)/1.55 "Young Serif",serif}
+.home .ledger li:last-child{margin-right:0}
+.home .ledger li:not(:last-child)::after{content:","}
+.home .houses__also{margin:22px auto 0;text-align:center}
+.home .past-title{margin-top:var(--sec)!important}
+
+/* 7. Products (the rows are in part 16) */
+.home .tile figcaption{margin-top:12px}
+.home .pieces{background:var(--soft)}
+.home .pieces .feature{margin-top:0}
+.home .feature + .mosaic{margin-top:clamp(40px,4vw,60px)}
+
+/* 8. Pieces for sale link to the enquiry form (needs the markup change in the brief) */
+.tile__name a{color:inherit;text-decoration:underline 2px var(--yellow);text-underline-offset:.4em}
+.tile__name a::after{content:"";position:absolute;inset:0}
+.tile__name:has(a){overflow:visible;line-height:1.9}
+.tile:has(.tile__name a:focus-visible){outline:2px solid var(--black);outline-offset:-2px}
+
+/* 9. Instagram and philosophy */
+.home .ig-home{display:block;padding-bottom:0!important}
+.home :is(.ig-home,.intro) h2 br{display:none}
+.home .ig-home .sec-head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:8px 32px}
+.home .ig-home .sec-head p{max-width:none;margin:0;font-size:15px}
+.home .philo__head{align-items:end}
+.philo__list{margin-top:clamp(40px,4vw,64px);text-align:center}
+.philo__list > div{padding:0;border:0}
+.philo dt{box-shadow:none;letter-spacing:0;color:var(--grey);font-size:14px}
+.philo dd{margin-top:6px}
+.philo dd b{font:600 clamp(26px,2.7vw,39px)/1.4 var(--f-display);letter-spacing:.01em}
+.philo dd > span{margin:16px auto 0;text-wrap:balance}
+
+/* 10. Contact and small details */
+.home #contact{background:var(--soft-form)}
+::selection{background:var(--yellow);color:var(--black)}
+.company .spec a{display:inline-block;padding-block:10px;margin-block:-10px}
+
+@media (min-width:901px){.philo dd b .nw{display:block}}
+@media (max-width:900px){
+.home .news__list{grid-template-columns:minmax(0,1fr);gap:40px}
+.home .ig-home .sec-head{grid-template-columns:minmax(0,1fr)}
+.philo__list{gap:44px}
+.philo__list > div{padding:0!important}
+}
+@media (max-width:600px){
+}
+
+/* 11. Catalogue: products sit on the page itself, no photo boxes (works with seamless.js) */
+.home :is(.tile__ph,.feature__ph).has-clean{display:flex;align-items:flex-end;justify-content:center;aspect-ratio:auto;height:auto;background:var(--ivory);overflow:visible;isolation:isolate}
+.home .pieces .has-clean{background:var(--soft)}
+.home .has-clean img.is-clean{width:100%;height:100%;object-fit:contain;object-position:50% 100%;mix-blend-mode:multiply;transform:none;clip-path:inset(1px)}
+
+/* Caption: brand and name lead, material and weight stay small. No lines */
+.home .tile__brand{font-size:18px}
+.home .tile__name{display:block;margin-top:2px;font-size:20px;line-height:1.5;white-space:normal;overflow:visible;-webkit-line-clamp:none}
+.home .tile__spec{display:block;margin-top:8px;padding:0;border:0;font-size:15px;line-height:1.6;color:var(--grey);white-space:normal;overflow:visible}
+
+/* Catalogue spread: five pieces at different sizes, text under or beside */
+.home .spread{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(48px,5.5vw,88px) var(--gap);align-items:end;margin-bottom:clamp(56px,6vw,96px)}
+.home .spread .tile{display:block;opacity:1;transform:none}
+.home .spread .tile__brand{font-size:20px}
+.home .spread .tile__name{font-size:24px;line-height:1.5}
+.home .spread .tile:nth-child(1){grid-area:1/1/3/7}
+.home .spread .tile:nth-child(1) .tile__name{font-size:clamp(30px,3.2vw,46px)}
+.home .spread .tile:nth-child(1) .tile__brand{font-size:clamp(22px,1.8vw,26px)}
+.home .spread .tile:nth-child(1) figcaption{margin-top:22px}
+.home .spread .tile:nth-child(2){grid-area:1/7/2/13}
+.home .spread .tile:nth-child(3){grid-area:2/7/3/13}
+.home .spread .tile:nth-child(4){grid-area:3/1/4/7}
+.home .spread .tile:nth-child(5){grid-area:3/7/4/13}
+.home .spread .tile:nth-child(n+2){display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:end}
+.home .spread .tile:nth-child(3){grid-template-columns:1fr 1.05fr}
+.home .spread .tile:nth-child(3) .tile__ph{order:2}
+
+/* Rows: every piece stands on the same line */
+.home .mosaic .tile .tile__name{font-size:20px}
+.home .mosaic .tile .tile__brand{font-size:18px}
+.home .mosaic .tile .tile__spec{font-size:15px}
+.home .mosaic .tile__ph{aspect-ratio:auto;height:clamp(190px,17vw,250px)}
+
+/* The large piece for sale */
+.home .feature__ph.has-clean{padding:0 4%}
+.home .feature .piece-brand{font-size:clamp(22px,1.8vw,26px)}
+.home .feature h3{font-size:clamp(28px,2.7vw,40px)}
+.home .feature .spec{border-top:2px solid transparent}
+.home .feature .spec > div{border-color:transparent}
+
+/* Philosophy: vertical, like the opening page of the catalogue */
+@media (min-width:901px){
+.philo dd b{writing-mode:vertical-rl;margin:14px auto 0;text-align:start;font-size:clamp(30px,2.9vw,42px);line-height:1.5;letter-spacing:.06em;height:8.9em}
+.philo dd b .nw{padding-top:1.2em}
+.philo dd{display:block}
+}
+@media (max-width:900px){
+.home .spread .tile:nth-child(1) .tile__ph{max-width:480px}
+.home .spread{gap:44px 20px}
+.home .spread .tile:nth-child(n){grid-area:auto;grid-column:1/-1}
+.home .spread .tile:nth-child(n+2){grid-template-columns:1.1fr 1fr;gap:20px}
+.home .spread .tile:nth-child(odd):nth-child(n+2){grid-template-columns:1fr 1.1fr}
+.home .spread .tile:nth-child(5) .tile__ph{order:2}
+.home .spread .tile__name{font-size:18px}
+.home .spread .tile__brand{font-size:18px}
+}
+
+/* 12. Reading text a step larger */
+.home :is(.spec dt,.spec dd,.trade dt,.trade dd,.figures__label,.ig-account__head p,.way dt,.news__when > span){font-size:16px}
+@media (min-width:901px){.home :is(.intro p,.houses__also,.trade__txt > p,.contact__side > p,.philo dd > span,.news__list p:not(.news__label)){font-size:17px}}
+
+/* 13. Selling and buying are two different places: black with a price tag, yellow with a yen coin.
+   The same colour and icon open each page */
+:root{--icon-sale:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Ccircle cx='36' cy='62' r='25'/%3E%3Ccircle cx='36' cy='62' r='19.5'/%3E%3Cpath fill='%231F1D20' d='M25 13h22l10 11-21 21-21-21z'/%3E%3Cpath d='M15 24h42M28.5 24L36 45l7.5-21L36 13z'/%3E%3Cpath fill='%231F1D20' stroke='%231F1D20' stroke-width='8' d='M56 55h15l19 19-16 16-18-19z'/%3E%3Cpath fill='%231F1D20' d='M55 54h16.5l19 19a2.5 2.5 0 0 1 0 3.5L76.5 90.5a2.5 2.5 0 0 1-3.5 0L55 71.5z'/%3E%3Ccircle cx='63' cy='62' r='3'/%3E%3C/svg%3E");--icon-buy:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' fill='none' stroke='%231F1D20' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Ccircle cx='36' cy='62' r='25'/%3E%3Ccircle cx='36' cy='62' r='19.5'/%3E%3Cpath fill='%23EBC24F' d='M25 13h22l10 11-21 21-21-21z'/%3E%3Cpath d='M15 24h42M28.5 24L36 45l7.5-21L36 13z'/%3E%3Ccircle cx='72' cy='72' r='19' fill='%23EBC24F' stroke='%23EBC24F' stroke-width='8'/%3E%3Ccircle cx='72' cy='72' r='19' fill='%23EBC24F'/%3E%3Cpath stroke-width='2.6' d='M64.5 61.5L72 72l7.5-10.5M72 72v11.5M65.5 73.5h13M65.5 78.5h13'/%3E%3C/svg%3E")}
+/* the two pages */
+.co-band:has([href*="type=wholesale"]) .co-band__text{background:var(--black)}
+.co-band:has([href*="type=wholesale"]) :is(.co-band__title,.co-band__since){color:#fff}
+.co-band--sell .co-band__text{background:var(--yellow)}
+.co-band--sell :is(.co-band__title,.co-band__since,.link-arrow){color:var(--black)}
+.co-band--sell .btn{background:var(--black);color:#fff}
+.co-band--sell .link-arrow{text-decoration-color:var(--black);border-color:var(--black)}
+.co-band:has([href*="type=wholesale"]) .co-band__text::before,.co-band--sell .co-band__text::before{content:"";width:clamp(76px,9vw,132px);aspect-ratio:1;margin-bottom:auto;background:var(--icon-sale) left center/contain no-repeat}
+.co-band--sell .co-band__text::before{background-image:var(--icon-buy)!important}
+@media (max-width:900px){
+.co-band .co-band__text::before{margin-bottom:28px!important}
+}
+
+/* 14. No title line where a new background colour already marks the section.
+   Lines stay only between white sections that follow each other: お知らせ, 取扱例, 企業理念 */
+.home main :is(.news--events > h2,.houses > h2,.pieces > h2,.ig-home .sec-head){border-bottom-color:transparent}
+
+
+/* 15. Fixes found while testing the preview (added to the handoff file) */
+/* the banner's body text, and the menu while it lies over the banner, keep the original colours */
+.hero{color:var(--charcoal)}
+html:not(.is-scrolled) .home .site-header{--black:#161514;--charcoal:#2B2A28;--grey:#68655F}
+/* English philosophy statements stay horizontal: vertical type is for Japanese only, and long lines ran over the text below */
+@media (min-width:901px){html:lang(en) .home .philo dd b{writing-mode:horizontal-tb;height:auto;margin:14px 0 0;text-align:center;font-size:clamp(24px,2.3vw,34px);line-height:1.4;letter-spacing:.01em}
+html:lang(en) .home .philo dd b .nw{padding-top:0}}
+
+/* 16. Product rows: four pieces, then the rest in place with "show more". Nothing slides sideways */
+.home .mosaic,.home .mosaic.past-more{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(44px,4.4vw,64px) clamp(24px,2.8vw,44px)}
+.js .home .pieces .mosaic:not(.is-open) .tile:nth-child(n+5){display:none}
+.home .pieces .mosaic.is-open .tile:nth-child(n){display:flex}
+.home .more-btn{font-weight:500}
+@media (max-width:900px){.home .mosaic,.home .mosaic.past-more{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 20px}}
+@media (max-width:600px){.home .mosaic .tile__ph{height:160px}}
+
+/* 17. ブランドジュエリー販売と買取。: heading left, 82 and 98 equal on a full-width yellow band */
+.home .news--latest + .wrap{padding-bottom:0}
+.home .news + .wrap .intro{display:grid;grid-template-columns:5fr 7fr;gap:24px var(--col);align-items:start;margin:0;padding:0;border:0}
+.home .intro h2{font-size:clamp(26px,2.7vw,40px)}
+.home .intro h2 br{display:inline}
+.home .intro h2{grid-row:1/span 2}
+.home .intro p{grid-column:2;max-width:36em;margin:0;text-wrap:pretty}
+.home .figures{display:grid;grid-template-columns:5fr 7fr;gap:0 var(--col);margin:clamp(44px,4.6vw,68px) calc(var(--gutter)*-1) 0;padding:clamp(36px,3.8vw,58px) var(--gutter);border:0;background:var(--yellow)}
+.home .figures p,.home .figures p + p,.home .figures .figures__main{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0;grid-row:auto;margin:0;padding:0;border:0}
+.home .figures :is(.figures__label,.figures__num,.figures__types){align-self:flex-start;justify-content:flex-start;color:var(--black)}
+.home .figures__num{gap:.12em}
+.home .figures__num b,.home .figures__main b,.home .figures__num b:not(.figures__main b){margin-left:-.04em;font:400 clamp(96px,15vw,220px)/1.1 var(--f-display);letter-spacing:-.03em;font-variant-numeric:lining-nums}
+.home .figures__num i,.home .figures__main i{font-size:clamp(24px,2.8vw,42px)}
+.home .figures p:last-child{grid-column:1/-1;border:0;margin-top:clamp(24px,2.4vw,36px)}
+.home .figures__types{margin-top:8px;font-size:clamp(21px,2vw,31px);line-height:1.6}
+@media (max-width:900px){
+.home .news + .wrap .intro{grid-template-columns:minmax(0,1fr)}
+.home .intro :is(h2,p){grid-area:auto}
+.home .figures{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){.home .figures{grid-template-columns:minmax(0,1fr)}.home .figures p + p{margin-top:20px}}
+
+/* 18. For sellers: answers the black panel for dealers, picture on the other side, on the beige */
+.home main > section.sell:not(.hero,.trade,.company){padding:0}
+.home main > .sell{display:grid;grid-template-columns:7fr 5fr;padding:0;background:var(--soft)}
+.sell__txt{padding:clamp(64px,7vw,112px) clamp(28px,6vw,104px) clamp(64px,7vw,112px) var(--gutter)}
+.sell h2{font-size:clamp(28px,3.2vw,46px)}
+.sell h2 + p{margin-top:24px;max-width:34em}
+.sell .spec{margin-top:36px}
+.home .sell .spec > div{grid-template-columns:8em minmax(0,1fr)}
+.home .sell :is(dt,dd){font-size:16px}
+.sell__ph{display:flex;align-items:center;padding:40px var(--gutter) 40px 0;background:var(--soft);isolation:isolate}
+.home .sell__ph img,.home .sell__ph.has-clean img.is-clean{width:100%;height:auto;object-fit:contain;mix-blend-mode:multiply}
+
+/* 19. Contact: two short lists. The form itself is on the contact page */
+.home main > .reach{display:grid;grid-template-columns:5fr 7fr;gap:36px var(--col);align-items:start;background:var(--soft-form)}
+.reach__head p{max-width:26em;margin-top:24px}
+.reach__cols{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--col)}
+.reach .ways,.reach .way{border:0}
+.reach .way{display:block;padding:0 0 18px}
+.reach .way dt{font-size:16px}
+.reach .way dd{font-size:18px}
+
+/* 20. Brands: the same running list, in the fine face of 82 and 98, larger and with more air */
+.home .ledger{max-width:1240px}
+.home .ledger li{font:400 clamp(27px,3.5vw,54px)/1.62 var(--f-display);letter-spacing:.005em}
+.home .houses__also{margin-top:32px}
+@media (max-width:900px){
+.home main > .sell,.home main > .reach{grid-template-columns:minmax(0,1fr)}
+.sell__txt{padding:16px var(--gutter) var(--sec)}
+.sell__ph{order:-1;padding:48px var(--gutter) 0}
+}
+@media (max-width:600px){
+.reach__cols{grid-template-columns:minmax(0,1fr)}
+.reach .way{display:grid;grid-template-columns:6em minmax(0,1fr);gap:16px;padding:0 0 6px}
+.home .sell .spec > div{grid-template-columns:5.4em minmax(0,1fr)}
+}
+
+/* ---------------------------------------------------------------------------
+   21. The other pages follow the homepage rules
+   Sections touch and share one spacing. White and beige alternate; a black title line only where
+   white follows white. Black = for dealers, yellow = for people selling to abby. */
+body:not(.home) main{padding-bottom:0}
+body:not(.home) main :is(h2,h3):not(.pcard__title,.post__body h2,.legal-item-title){font-weight:600;letter-spacing:.01em}
+body:not(.home) main :is(.section-block,.kaitori,.flow,.split,.co-group,.mvv){margin-block:0;padding-block:var(--sec)}
+body:not(.home) main :is(.section-block,.kaitori,.flow,.split,.co-group)::before{display:none}
+body:not(.home) main .wrap > :is(.section-block,.split,.co-group){margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter)}
+/* first block under a title band: site.css sets its spacing to 0 with a stronger selector */
+body:not(.home) main .wrap > .split:first-child{padding-block:var(--sec)!important}
+/* beige */
+body:not(.home) main :is(.co-band--plain,.split--contact,section#stock,section#terms,section#flow,section#brands,section#profile,section#access,section[aria-labelledby="contact-title"]){background:var(--soft)}
+/* white after white: the title sits on the black line */
+body:not(.home) section[aria-labelledby="ig-title"]{padding-top:0!important}
+body:not(.home) section[aria-labelledby="ig-title"] .sec-head{padding-bottom:18px;border-bottom:var(--rule)}
+
+/* reading text a step larger, as on the homepage */
+body:not(.home) main :is(.way dt,.profile th,.legal-table th,.trust span,.results__cat,.results__name,.brands__ja,.figures__label,.group__biz,.prep__note){font-size:16px}
+@media (min-width:901px){body:not(.home) main :is(.lead,.contact-band__lead,.steps p,.methods p,.faq details p,.terms p,.terms dd,.offices__note){font-size:17px}}
+
+/* title bands without a photo */
+body:not(.home) .co-band--plain{margin-bottom:0}
+body:not(.home) .co-band--plain .co-band__text{padding-block:clamp(44px,5vw,76px)}
+body:not(.home) main .wrap > .split--contact:first-child{padding-top:clamp(8px,1vw,16px)!important}
+
+/* 22. Products: no photo boxes, the same captions as the homepage */
+.mosaic:is(.mosaic--stock,.mosaic--past){gap:clamp(44px,4.4vw,64px) clamp(24px,2.8vw,44px)}
+:is(.mosaic--stock,.mosaic--past,.mosaic--items) .tile__ph{background:transparent}
+:is(.mosaic--stock,.mosaic--past) .tile__ph{aspect-ratio:auto;height:clamp(190px,17vw,250px)}
+:is(.mosaic--stock,.mosaic--past) .tile__ph:not(.has-clean) img:not(.tile__alt){object-fit:contain;mix-blend-mode:multiply}
+:is(.mosaic--stock,.mosaic--past) .tile__ph.has-clean{display:flex;align-items:flex-end;justify-content:center;background:var(--soft);overflow:visible;isolation:isolate}
+:is(.mosaic--stock,.mosaic--past) .has-clean img.is-clean{width:100%;height:100%;object-fit:contain;object-position:50% 100%;mix-blend-mode:multiply;transform:none;clip-path:inset(1px)}
+:is(.mosaic--stock,.mosaic--past) .tile__brand{font-size:18px}
+:is(.mosaic--stock,.mosaic--past) .tile__name{display:block;margin-top:2px;font-size:20px;line-height:1.5;overflow:visible}
+:is(.mosaic--stock,.mosaic--past) .tile__name:has(a){line-height:1.7}
+:is(.mosaic--stock,.mosaic--past) .tile__spec{display:block;margin-top:8px;font-size:15px;line-height:1.6;overflow:visible}
+.stock-bar{background:var(--soft)}
+@media (max-width:900px){.mosaic:is(.mosaic--stock,.mosaic--past){grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 20px}}
+@media (max-width:600px){:is(.mosaic--stock,.mosaic--past) .tile__ph{height:160px}:is(.mosaic--stock,.mosaic--past) .tile__name{font-size:18px}}
+
+/* 23. Two panels side by side, edge to edge: black for dealers, yellow for people selling */
+body:not(.home) .prep{margin:0 calc(var(--gutter)*-1);background:var(--ivory)}
+body:not(.home) #flow .prep{background:var(--soft)}
+body:not(.home) .prep > div{padding:var(--sec) clamp(28px,6vw,104px) var(--sec) var(--gutter)}
+body:not(.home) .prep > div + div{padding-inline:clamp(28px,6vw,104px) var(--gutter)}
+body:not(.home) .prep h3{font-size:clamp(22px,2vw,30px)}
+body:not(.home) .prep li{border-color:var(--line)}
+body:not(.home) .prep .prep__line:not(#line) li{border-color:var(--line-black)}
+body:not(.home) .flow:has(.prep){padding-bottom:0}
+body:not(.home) .flow .prep{margin-top:var(--sec)}
+body:not(.home) .prep > #line{background:var(--yellow);color:var(--black)}
+body:not(.home) .prep > #line h3{color:var(--black)}
+body:not(.home) .prep > #line li{border-color:var(--black)}
+body:not(.home) .prep > #line .btn{background:var(--black);color:#fff}
+body:not(.home) .prep > #line :focus-visible{outline-color:var(--black)}
+@media (max-width:860px){body:not(.home) .prep > div,body:not(.home) .prep > div + div{padding:var(--sec) var(--gutter)}}
+
+/* 24. Brand list on the buying page: larger names, no lines */
+.brands-head{margin-top:calc(var(--sec) - 32px);padding-top:32px}
+.brands{gap:clamp(20px,2vw,32px) clamp(20px,2.6vw,40px)}
+.brands li{padding:0;border:0}
+.brands__en{font-size:clamp(21px,2vw,30px)}
+
+/* 25. Company page: philosophy on white in three columns, as on the homepage */
+body:not(.home) .mvv{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(40px,4vw,64px) var(--col);background:var(--ivory);color:var(--charcoal);text-align:center}
+body:not(.home) .mvv h2{grid-row:auto;grid-column:1/-1;margin:0;color:var(--black);text-align:left}
+body:not(.home) .mvv__pair{display:contents}
+body:not(.home) .mvv__label{color:var(--grey)}
+body:not(.home) .mvv :is(.mvv__main,.mvv__sub) h3{margin:14px 0 0;color:var(--black);font-size:clamp(26px,2.7vw,39px);line-height:1.4}
+body:not(.home) .mvv :is(.mvv__main,.mvv__sub) > p:last-child{max-width:none;margin:16px auto 0;font-size:16px;line-height:1.85;text-wrap:balance}
+@media (min-width:901px){
+html:lang(ja) body:not(.home) .mvv :is(.mvv__main,.mvv__sub) h3{writing-mode:vertical-rl;height:8.9em;margin:14px auto 0;text-align:start;font-size:clamp(30px,2.9vw,42px);line-height:1.5;letter-spacing:.06em}
+html:lang(ja) body:not(.home) .mvv h3 .nw{display:block;padding-top:1.2em}
+}
+@media (max-width:900px){body:not(.home) .mvv{grid-template-columns:minmax(0,1fr);gap:44px}}
+body:not(.home) .co-group{background:var(--ivory)}
+body:not(.home) .co-group .group{border-top-color:var(--line)}
+
+/* 26. News: left-aligned, the date leads, the year and the related stories sit on the black line */
+.posts .archive__head{max-width:none;margin:0;text-align:left}
+.posts .archive{max-width:none}
+.posts .filters{justify-items:start;text-align:left}
+.posts .filters :is(.filter,.filters__row){justify-content:flex-start}
+.posts .news--now{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;margin:0 calc(var(--gutter)*-1) clamp(40px,4vw,64px);padding:clamp(48px,5vw,76px) var(--gutter);background:var(--soft)}
+.posts .news--now:not(:has(.news__list)){display:none}
+.posts .news--now .news__list li{grid-template-columns:5fr 7fr auto;gap:4px var(--col);padding:26px 0}
+.posts .news--now .news__list h3{font-size:clamp(20px,1.7vw,24px)}
+.posts .news--now .news__when b{font:600 clamp(25px,2.5vw,37px)/1.3 var(--f-display);letter-spacing:0}
+.posts .news--now .news__when span{font-size:16px}
+.posts .pcards__year{padding:0 0 12px;border-top:0;border-bottom:var(--rule)}
+.posts .past-notices{border-top:0;padding-top:0}
+.posts .past-notices .archive__head{padding-bottom:14px;border-bottom:var(--rule)}
+.posts .past-notices .archive__head h2{font-size:clamp(20px,1.8vw,26px)}
+.posts .post__related h2{padding-bottom:12px;border-bottom:var(--rule)}
+@media (max-width:900px){.posts .news--now .news__list li{grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}}
+
+/* 27. Small fixes */
+body:not(.home) .wrap:has(> .notfound-text){padding-block:var(--sec)}
+@media (hover:hover) and (pointer:fine){.co-band--sell .btn:hover,body:not(.home) .prep > #line .btn:hover{background:var(--grey);color:#fff}}
+.co-band--sell .btn:active,body:not(.home) .prep > #line .btn:active{background:var(--grey)}
+
+/* 28. Tops of the selling and buying pages, built like their homepage sections: no icon.
+   Selling = the black panel for dealers with the photo on the left. Buying = the piece on the beige, words on the left */
+.co-band--reuse .co-band__text.co-band__text::before{display:none}
+main > .wrap:first-child:has(> .co-band--reuse){padding-top:0}
+.co-band--reuse{align-items:stretch}
+.co-band--reuse .co-band__text{justify-content:center;padding-block:clamp(64px,7vw,112px)}
+.co-band--reuse .co-band__title{font-weight:600;font-size:clamp(30px,3.5vw,52px);letter-spacing:.01em}
+.co-band--reuse .co-band__since{max-width:32em;margin-top:24px;font-weight:400}
+.co-band--reuse .actions-row{margin-top:clamp(32px,3vw,44px)}
+@media (min-width:901px){.co-band--reuse .co-band__since{font-size:17px}
+.co-band--reuse:not(.co-band--sell) .co-band__pic{order:-1}
+.co-band--reuse:not(.co-band--sell) .co-band__text{padding-inline:clamp(28px,6vw,104px) var(--gutter)}}
+.co-band--reuse:not(.co-band--sell) .co-band__since{color:var(--on-black)}
+.co-band--reuse:not(.co-band--sell) .co-band__pic img{height:100%;min-height:clamp(420px,46vw,680px)}
+.co-band--sell.co-band--sell,.co-band--sell .co-band__text.co-band__text{background:var(--soft)}
+.co-band--sell .btn.btn{background:var(--yellow);color:var(--black)}
+.co-band--sell .link-arrow.link-arrow{text-decoration-color:var(--yellow);border-color:var(--yellow)}
+.co-band--sell .co-band__pic{display:flex;align-items:center;min-height:clamp(420px,46vw,680px);padding:40px var(--gutter) 40px 0}
+.co-band--sell .co-band__pic img{width:100%;height:auto;object-fit:contain}
+@media (hover:hover) and (pointer:fine){.co-band--sell .btn.btn:hover{background:#F3D377;color:var(--black)}}
+.co-band--sell .btn.btn:active{background:var(--yellow)}
+@media (max-width:900px){.co-band--reuse{grid-template-columns:minmax(0,1fr)}
+.co-band--reuse .co-band__pic{order:-1}
+.co-band--reuse .co-band__text{padding:44px var(--gutter) 56px}
+.co-band--reuse:not(.co-band--sell) .co-band__pic img{height:auto;min-height:0;aspect-ratio:4/3}
+.co-band--sell .co-band__pic{min-height:0;padding:44px var(--gutter) 0}
+.co-band--sell .co-band__pic img{aspect-ratio:auto}
+.co-band--sell .co-band__text{padding-top:32px}}
+/* buying page: the questions follow another white section, so their title sits on the black line */
+#results + #faq{padding-top:0!important;grid-template-columns:minmax(0,1fr);gap:0}
+#results + #faq h2{padding-bottom:14px;border-bottom:var(--rule)}
+#results + #faq .faq{border-top:0}
+.mosaic--past .tile__ph.has-clean{background:var(--ivory)}
+@media (min-width:901px){.co-band--reuse:not(.co-band--sell){grid-template-columns:7fr 5fr}
+.co-band--reuse:not(.co-band--sell) .co-band__text{padding-left:clamp(28px,4.4vw,72px)}}
+.sec-head + .brands{margin-top:clamp(36px,3.6vw,52px)}
+
+/* 29. Product photos: never the grey box first, and on hover only the second photo */
+.seamless :is(.home,.mosaic--stock,.mosaic--past) .tile__ph:not(.has-clean){background-color:transparent}
+.seamless :is(.home,.mosaic--stock,.mosaic--past) .tile__ph > img:not(.tile__alt){transition:opacity .2s ease}
+.seamless :is(.home,.mosaic--stock,.mosaic--past) .tile__ph > img:not(.tile__alt,.is-clean,.is-raw){opacity:0}
+.tile .tile__ph .tile__alt{opacity:0!important;transition:none}
+@media (hover:hover) and (pointer:fine){
+.tile:hover .tile__ph .tile__alt.is-loaded:is(.is-clean,.is-raw){opacity:1!important;transition:opacity .2s ease}
+.tile:hover .tile__ph:has(.tile__alt.is-loaded:is(.is-clean,.is-raw)) > img:not(.tile__alt){opacity:0!important;transition:none}
+}
+
+/* 30. Buying page: the four assurances as a small note under the buttons */
+body:not(.home) main .trust{display:flex;flex-wrap:wrap;gap:6px 36px;margin-top:36px;border:0}
+body:not(.home) main .trust li{padding:0;border:0;font-size:14px;line-height:1.7;color:var(--grey)}
+body:not(.home) main .trust :is(strong,span){display:inline;font-size:inherit;line-height:inherit;color:inherit}
+body:not(.home) main .trust strong{font-weight:500;color:var(--charcoal);margin-right:.7em}
+@media (max-width:600px){body:not(.home) main .trust{display:grid;gap:8px}}
+
+/* 31. Contact page: the way to the auction's own contact page */
+.to-auction{margin-top:32px}
+.to-auction .link-arrow{display:table;margin-top:12px}
+.to-auction span{display:inline-block}

@@ -156,7 +156,7 @@
       '<img src="' + esc(img.url) + '"' + set + ' width="800" height="1000" ' + (soon ? (i < 2 ? 'fetchpriority="high" ' : '') : 'loading="lazy" ') + 'decoding="async" alt="' + esc(alt) + '">' +
       (second ? '<img class="tile__alt" data-src="' + esc(sized(second.url, 600)) + '" width="800" height="1000" alt="">' : '') +
       '</div><figcaption><span class="tile__brand" lang="en">' + esc(brand) + '</span>' +
-      '<span class="tile__name">' + esc(info.name) + '</span>' +
+      '<span class="tile__name"><a href="' + (EN ? '/en' : '') + '/contact/?type=wholesale&amp;item=' + encodeURIComponent(brand + ' ' + info.name) + '">' + esc(info.name) + '</a></span>' +
       (info.spec ? '<span class="tile__spec">' + esc(info.spec) + '</span>' : '') +
       '</figcaption></figure>';
   }
@@ -328,9 +328,9 @@
     var slots = grid.querySelectorAll('figure.tile');
     var offset = +grid.getAttribute('data-showcase-offset') || 0;
     var picks = list.slice(offset).concat(list.slice(0, offset));
-    if (picks.length < slots.length) return; // not enough pieces: keep the page's own tiles rather than mix
+    if (picks.length < 4) return; // almost nothing for sale: keep the page's own tiles rather than mix
     Array.prototype.forEach.call(slots, function (slot, i) {
-      slot.insertAdjacentHTML('afterend', tile(picks[i]));
+      if (picks[i]) slot.insertAdjacentHTML('afterend', tile(picks[i]));
       slot.remove();
     });
     grid.setAttribute('data-showcase-live', 'true');

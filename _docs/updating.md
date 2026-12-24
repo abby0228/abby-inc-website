@@ -191,6 +191,13 @@ Until then that one character shows in the phone's or computer's own font.
 - Fonts: Zen Old Mincho (headings), Zen Kaku Gothic New (text), Young Serif (logo). Colours are at the top of `assets/css/site.css`.
 - Instagram posts are on the 販売 page, above the contact section.
 
+## Beige version (published 2026-12-24)
+
+- `assets/css/improve.css` loads after `site.css` on every page except the catalogue and holds the look: colours, sections, tops of the pages. After changing it, raise its `?v=` number in `_partials/head.html` and run `node scripts/build.mjs`.
+- `assets/js/seamless.js` (top page, 販売, 買取) takes the grey studio backdrop out of product photos in the visitor's browser. The photo files stay as they are.
+- `/reuse/` was merged into `/kaitori/` (brand list: `#brand-list`, English `#brands`). The old addresses forward there.
+- Questions about Abby auction go to https://abby-auction.com/contact (links on the top page and the contact page).
+
 ## Online store link
 
 To show the link to the dealer online store, put its address in `url` under `b2b` in `_partials/links.json` and run

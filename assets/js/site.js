@@ -136,9 +136,7 @@
 })();
 
 // past pieces: one row at first (six, four on a phone), the rest on request
-(function () {
-  var box = document.querySelector('.past-more');
-  if (!box) return;
+document.querySelectorAll('.past-more, .home .pieces .mosaic').forEach(function (box) {
   var b = document.createElement('button');
   b.type = 'button'; b.className = 'link more-btn';
   b.textContent = document.documentElement.lang === 'en' ? 'Show more' : 'もっと見る';
@@ -153,7 +151,7 @@
     window.scrollTo({ top: y, behavior: 'instant' }); // stay at the first new row
   });
   box.nextElementSibling.prepend(b);
-})();
+});
 
 // no sound anywhere on the site: every video stays muted, even if the visitor turns the sound on in its controls
 document.addEventListener('volumechange', function (e) { var v = e.target; if (v.tagName === 'VIDEO' && (!v.muted || v.volume)) { v.muted = true; v.volume = 0; } }, true);
@@ -211,7 +209,7 @@ var ga = document.createElement('script'); ga.src = '/assets/js/analytics.js?v=c
 
 // live showcase tiles (only on pages that have them)
 if (document.querySelector('[data-showcase]')) {
-  var sc = document.createElement('script'); sc.src = '/assets/js/showcase.js?v=c8'; sc.defer = true; document.head.appendChild(sc);
+  var sc = document.createElement('script'); sc.src = '/assets/js/showcase.js?v=c9'; sc.defer = true; document.head.appendChild(sc);
 }
 
 // Instagram posts (only where there is a grid for them)

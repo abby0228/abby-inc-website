@@ -69,6 +69,8 @@ for (const file of pages(root)) {
 <link rel="alternate" hreflang="x-default" href="${SITE}${enUrl}">` : '';
   for (const [name, body0] of Object.entries(parts[en ? 'en' : 'ja'])) {
     let body = body0;
+    // the catalogue (it has no shared header) keeps its own look: without improve.css
+    if (name === 'head' && !has('header')) body = body.replace(/\n<link[^>]*improve\.css[^>]*>/, '').replace('content="#FFFFFF"', 'content="#F8F6F1"');
     if (name === 'head') body += hreflang;
     if (name === 'header') body = body.replace(/\{\{alt\}\}/g, alt);
     if (!has(name)) continue;
