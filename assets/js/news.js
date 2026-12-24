@@ -11,7 +11,7 @@
   // Fairs we exhibit at, kept here so a sheet update cannot remove them. Once the staff's sheet has a 展示会 row
   // starting on the same day, that row is shown instead. An entry comes down by itself after its last day.
   var FAIRS = [{
-    '種類': '展示会', 'タイトル': '第38回 国際宝飾展（IJT 2027）に出展します', '開始日': '2027-01-27', '終了日': '2027-01-29', '時間': '10:00–18:00',
+    '種類': '展示会', 'タイトル': '第38回 国際宝飾展（IJT 2027）に出展します', '開始日': '2027-01-27', '終了日': '2027-01-29', '時間': '10:00–18:00（最終日は17:00まで）',
     '説明': '会場は幕張メッセです。ブース番号などの詳細は近日公開します。',
     '英語タイトル': 'Meet us at IJT 2027, International Jewellery Tokyo', '英語説明': 'We will have a booth at Makuhari Messe, Chiba. More information, including our booth number, will come soon.'
   }];
@@ -40,16 +40,18 @@
     return ja(a) + '–' + (a.m === b.m && a.y === b.y ? b.d + '日（' + WD[b.w] + '）' : ja(b));
   }
 
-  // an event ends at the closing time in the time column: "10:00–18:00", "10:00 入札締切", "18:00まで"; otherwise at the end of the day
+  // an event ends at the closing time in the time column: "10:00–18:00（最終日は17:00まで）", "10:00–18:00", "10:00 入札締切", "18:00まで"; otherwise at the end of the day
   function closing(t) {
-    var m = /\d{1,2}:\d{2}\s*[-–—~〜～]\s*(\d{1,2}:\d{2})/.exec(t) || /(\d{1,2}:\d{2})\s*(?:入札)?(?:締切|締め切り|〆切|まで|終了)/.exec(t);
+    var m = /最終日\D*(\d{1,2}:\d{2})/.exec(t) || /\d{1,2}:\d{2}\s*[-–—~〜～]\s*(\d{1,2}:\d{2})/.exec(t) || /(\d{1,2}:\d{2})\s*(?:入札)?(?:締切|締め切り|〆切|まで|終了)/.exec(t);
     var h = m && ('0' + m[1]).slice(-5);
     return h && /^([01]\d|2[0-3]):[0-5]\d$/.test(h) ? h : '23:59';
   }
 
   function timeText(t) {
     t = t.replace(/(\d)\s*[-~〜～—]\s*(\d)/g, '$1–$2');
-    if (!EN) return t;
+    if (!EN) return t.replace(/\(/g, '（').replace(/\)/g, '）');
+    var last = /最終日\D*(\d{1,2}:\d{2})/.exec(t);
+    if (last) return (t.match(/\d{1,2}:\d{2}–\d{1,2}:\d{2}/) || [''])[0] + ' (last day until ' + last[1] + ')';
     var m = /^(\d{1,2}:\d{2})\s*(?:入札)?(?:締切|締め切り|〆切)$/.exec(t);
     if (m) return (/入札/.test(t) ? 'bidding closes ' : 'closes ') + m[1];
     return /[぀-ヿ一-鿿]/.test(t) ? (t.match(/\d{1,2}:\d{2}(?:–\d{1,2}:\d{2})?/) || [''])[0] : t;
@@ -107,8 +109,8 @@
       list.push({ event: event, iso: a.iso, start: event ? a.iso + 'T00:00:00+09:00' : '', end: end, label: EN ? kind[0] : v('kind'),
         when: dates(a, v('kind') === 'お知らせ' ? a : b, event || v('kind') === '休業'), time: timeText(time), title: title, ja: ja, text: EN && !ja ? v('textEn') : v('text'), link: link, media: r['画像・動画'] || [] });
     });
-    // events first, soonest first; then other news, newest first
-    return list.sort(function (x, y) { return x.event !== y.event ? (x.event ? -1 : 1) : x.event ? (x.iso < y.iso ? -1 : 1) : (x.iso > y.iso ? -1 : 1); }).slice(0, 6);
+    // events first, soonest first; then other news, newest first. Every event shows; other news only fills the list up to six
+    return list.sort(function (x, y) { return x.event !== y.event ? (x.event ? -1 : 1) : x.event ? (x.iso < y.iso ? -1 : 1) : (x.iso > y.iso ? -1 : 1); }).filter(function (x, i) { return x.event || i < 6; });
   }
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }

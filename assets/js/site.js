@@ -180,7 +180,7 @@ window.abbyMarkNews = function () {
 };
 window.abbyMarkNews();
 if (document.body.classList.contains('home')) { // the team's news sheet
-  var ns = document.createElement('script'); ns.src = '/assets/js/news.js?v=c14'; ns.defer = true; document.head.appendChild(ns);
+  var ns = document.createElement('script'); ns.src = '/assets/js/news.js?v=c15'; ns.defer = true; document.head.appendChild(ns);
 }
 
 // pictures and videos: no right-click or long-press menu and no dragging, so they are not saved by the usual ways

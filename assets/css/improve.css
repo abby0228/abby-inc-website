@@ -407,8 +407,17 @@ body:not(.home) main .trust strong{font-weight:500;color:var(--charcoal);margin-
 .home .feature h3 a{color:inherit;text-decoration:underline 2px var(--yellow);text-underline-offset:.4em}
 .home .feature h3 a::after{content:"";position:absolute;inset:0}
 
-/* Three events: one row on a computer */
+/* Events: the row fits however many there are, with no empty corner.
+   1: date beside the text. 2: halves. 3: thirds. 4: two and two. 5: two, then three. 6 and more: thirds */
+@media (min-width:901px){
+.home .news__list > li:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:start}
+.home .news__list > li:last-child:nth-child(odd) .news__label{margin-top:6px}
+.home .news__list > li:last-child:nth-child(odd) .news__media{grid-column:2}
+}
 @media (min-width:1100px){
-.home .news__list:has(> li:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
-.home .news__list:has(> li:nth-child(3):last-child) .news__when b{font-size:clamp(22px,2.15vw,32px)}
+.home .news__list:has(> li:nth-child(3):last-child,> li:nth-child(5)){grid-template-columns:repeat(6,minmax(0,1fr))}
+.home .news__list:has(> li:nth-child(3):last-child,> li:nth-child(5)) > li:nth-child(n){grid-column:span 2;display:block}
+.home .news__list:has(> li:nth-child(5):last-child) > li:nth-child(-n+2){grid-column:span 3}
+.home .news__list:has(> li:nth-child(3):last-child,> li:nth-child(5)) > li:nth-child(n) .news__label{margin-top:16px}
+.home .news__list:has(> li:nth-child(3):last-child,> li:nth-child(5)) .news__when b{font-size:clamp(22px,2.15vw,32px)}
 }

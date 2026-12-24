@@ -44,12 +44,13 @@
       "label_en": "Exhibition",
       "start": "2027-01-27",
       "end": "2027-01-29",
-      "closes": "18:00",
-      "time": "10:00–18:00",
+      "closes": "17:00",
+      "time": "10:00–18:00（最終日は17:00まで）",
       "title": "第38回 国際宝飾展（IJT 2027）に出展します",
       "title_en": "Meet us at IJT 2027, International Jewellery Tokyo",
       "text": "会場は幕張メッセです。ブース番号などの詳細は近日公開します。",
-      "text_en": "We will have a booth at Makuhari Messe, Chiba. More information, including our booth number, will come soon."
+      "text_en": "We will have a booth at Makuhari Messe, Chiba. More information, including our booth number, will come soon.",
+      "time_en": "10:00–18:00 (last day until 17:00)"
     }
   ]
 }
