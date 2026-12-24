@@ -35,7 +35,7 @@ main > section:not(.hero) :is(h2,h3:not(.pcard__title)){font-weight:600;letter-s
 .home .pcard__pic{aspect-ratio:4/3;outline:1px solid var(--line);outline-offset:-1px}
 
 /* 5. About abby and the figures, on the soft colour. The two services are in part 13 */
-.home .news--latest + .wrap{background:var(--soft);padding-bottom:0}
+.home .wrap.intro-sec{background:var(--soft);padding-bottom:0}
 
 /* 6. Brands: one centred, running list in the logo's typeface */
 .home .ledger{display:block;columns:auto;max-width:1120px;margin:0 auto;text-align:center}
@@ -58,7 +58,7 @@ main > section:not(.hero) :is(h2,h3:not(.pcard__title)){font-weight:600;letter-s
 .tile:has(.tile__name a:focus-visible){outline:2px solid var(--black);outline-offset:-2px}
 
 /* 9. Instagram and philosophy */
-.home .ig-home{display:block;padding-bottom:0!important}
+.home .ig-home{display:block}
 .home :is(.ig-home,.intro) h2 br{display:none}
 .home .ig-home .sec-head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:8px 32px}
 .home .ig-home .sec-head p{max-width:none;margin:0;font-size:15px}
@@ -184,8 +184,8 @@ html:lang(en) .home .philo dd b .nw{padding-top:0}}
 @media (max-width:600px){.home .mosaic .tile__ph{height:160px}}
 
 /* 17. ブランドジュエリー販売と買取。: heading left, 82 and 98 equal on a full-width yellow band */
-.home .news--latest + .wrap{padding-bottom:0}
-.home .news + .wrap .intro{display:grid;grid-template-columns:5fr 7fr;gap:24px var(--col);align-items:start;margin:0;padding:0;border:0}
+.home .wrap.intro-sec{padding-bottom:0}
+.home .intro-sec .intro{display:grid;grid-template-columns:5fr 7fr;gap:24px var(--col);align-items:start;margin:0;padding:0;border:0}
 .home .intro h2{font-size:clamp(26px,2.7vw,40px)}
 .home .intro h2 br{display:inline}
 .home .intro h2{grid-row:1/span 2}
@@ -199,7 +199,7 @@ html:lang(en) .home .philo dd b .nw{padding-top:0}}
 .home .figures p:last-child{grid-column:1/-1;border:0;margin-top:clamp(24px,2.4vw,36px)}
 .home .figures__types{margin-top:8px;font-size:clamp(21px,2vw,31px);line-height:1.6}
 @media (max-width:900px){
-.home .news + .wrap .intro{grid-template-columns:minmax(0,1fr)}
+.home .intro-sec .intro{grid-template-columns:minmax(0,1fr)}
 .home .intro :is(h2,p){grid-area:auto}
 .home .figures{grid-template-columns:1fr 1fr}
 }
@@ -531,4 +531,31 @@ body:not(.home) main .trust{gap:6px 22px}
 @media (max-width:900px){
 body:not(.home) .mvv :is(.mvv__main,.mvv__sub) h3{font-size:22px}
 .home .company__cat img{width:min(56%,300px)}
+}
+
+/* 33. Homepage order: events, news, dealers, selling, pieces, brands, Instagram, company, contact */
+.home .pieces,.home .pieces .has-clean{background:var(--ivory)}
+.home main > .ig-home{padding-bottom:var(--sec);background:var(--soft)}
+.home .pieces .actions-row{margin-top:36px}
+.home .reach__head .actions-row{max-width:none;gap:12px;margin-top:28px}
+.reach__head .btn{padding-inline:24px}
+
+/* 34. Homepage on a phone: events as short rows (date, kind, title) and one article; もっと見る opens the rest */
+.news__more{display:none}
+.home .news li:focus{outline:0}
+@media (max-width:640px){
+.home .news__more{display:inline-flex;align-items:center;justify-self:start}
+.js .home .news--latest:not(.is-open) .pcard:nth-child(n+2){display:none}
+.js .home .news--events:not(.is-open) .news__list.news__list{gap:0}
+.js .home .news--events:not(.is-open) .news__list > li:nth-child(n):nth-child(n){display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;padding:14px 0;border-top:1px solid var(--line)}
+.js .home .news--events:not(.is-open) .news__list > li > div:not(.news__media){display:contents}
+.js .home .news--events:not(.is-open) .news__list :is(.news__when > span,.news__media,h3 ~ *){display:none}
+.js .home .news--events:not(.is-open) .news__list > li:nth-child(n):nth-child(n) .news__when b{font-size:17px;line-height:1.5}
+.js .home .news--events:not(.is-open) .news__list > li:nth-child(n):nth-child(n) .news__label{margin:0;font-size:13px}
+.js .home .news--events:not(.is-open) .news__list > li h3{width:100%;font:500 15px/1.6 var(--f-text)}
+.js .home .news--events:not(.is-open) .news__list h3 br{display:none}
+.home main > .news--events.news--events:not(.is-open){padding-bottom:0}
+.home main > .news--events:not(.is-open) + .news--latest{margin-top:0}
+.home .news--events:not(.is-open) .news__main{gap:4px}
+.home .news--latest:not(.is-open) .news__main{gap:12px}
 }

@@ -28,7 +28,8 @@ function dateText(n, en) {
   return `${ja(a)}–${a.m === b.m ? `${b.d}日（${WD.ja[b.w]}）` : ja(b)}`;
 }
 
-export function newsHtml(root, en, now = new Date()) {
+// part: 'events' (what is on now or coming up) or 'news' (the latest articles)
+export function newsHtml(root, en, part, now = new Date()) {
   const { items } = JSON.parse(fs.readFileSync(path.join(root, '_partials', 'news.json'), 'utf8'));
   const t = (n, k) => en ? n[k + '_en'] : n[k];
   for (const n of items) {
@@ -41,7 +42,6 @@ export function newsHtml(root, en, now = new Date()) {
   // events first, soonest first; then other news, newest first
   live.sort((a, b) => a.start && b.start ? a.start.localeCompare(b.start) : a.start ? -1 : b.start ? 1 : b.date.localeCompare(a.date));
   const latest = latestHtml(root, en);
-  if (!live.length && !latest) return '';
   const all = `<a class="link news__all" href="${en ? '/en' : ''}/news/">${en ? 'See all news' : 'すべてのお知らせを見る'}</a>`;
   const list = live.length ? `<ul class="news__list">
 ${live.map(n => {
@@ -59,18 +59,18 @@ ${live.map(n => {
       </ul>` : '';
   // two parts: what is on now or coming up (dated notices), then the latest articles
   const events = list ? `<section class="news news--events wrap" aria-labelledby="events-title">
-    <link rel="stylesheet" href="/assets/css/news-fonts.css" id="news-fonts">
     <h2 id="events-title">${en ? 'On now and coming up' : '開催中・開催予定'}</h2>
     <div class="news__main">
       ${list}
     </div>
   </section>` : '';
-  const articles = `<section class="news news--latest wrap" aria-labelledby="news-title">${events ? '' : '\n    <link rel="stylesheet" href="/assets/css/news-fonts.css" id="news-fonts">'}
+  const articles = `<section class="news news--latest wrap" aria-labelledby="news-title">
+    <link rel="stylesheet" href="/assets/css/news-fonts.css" id="news-fonts">
     <h2 id="news-title">${en ? 'News' : 'お知らせ'}</h2>
     <div class="news__main">
       ${[latest, all].filter(Boolean).join('\n      ')}
     </div>
   ${latest ? `<script src="${MODAL}" defer></script>
     ` : ''}</section>`;
-  return [events, articles].filter(Boolean).join('\n  ');
+  return part === 'events' ? events : latest ? articles : '';
 }

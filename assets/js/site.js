@@ -177,10 +177,25 @@ window.abbyMarkNews = function () {
   [].forEach.call(document.querySelectorAll('.news'), function (box) {
     if (!box.querySelector('li') && !box.hasAttribute('data-wait')) box.remove(); // /news/ waits for news.js
   });
+  // homepage on a phone: events as short rows and one article, the rest on request (the button only shows there, see improve.css)
+  [].forEach.call(document.querySelectorAll('.home .news--events, .home .news--latest'), function (box) {
+    var events = box.classList.contains('news--events');
+    if (box.classList.contains('is-open') || box.querySelector('.news__more') || (!events && box.querySelectorAll('li').length < 2)) return;
+    var more = document.createElement('button');
+    more.type = 'button'; more.className = 'link more-btn news__more';
+    more.textContent = en ? 'Show more' : 'もっと見る';
+    more.setAttribute('aria-label', more.textContent + (en ? (events ? ': event details' : ': news') : (events ? '：開催内容' : '：お知らせ')));
+    more.addEventListener('click', function () {
+      box.classList.add('is-open'); more.remove();
+      var li = box.querySelectorAll('li')[events ? 0 : 1];
+      if (li) { li.tabIndex = -1; li.focus({ preventScroll: true }); }
+    });
+    box.querySelector('.news__main').appendChild(more);
+  });
 };
 window.abbyMarkNews();
 if (document.body.classList.contains('home')) { // the team's news sheet
-  var ns = document.createElement('script'); ns.src = '/assets/js/news.js?v=c15'; ns.defer = true; document.head.appendChild(ns);
+  var ns = document.createElement('script'); ns.src = '/assets/js/news.js?v=c16'; ns.defer = true; document.head.appendChild(ns);
 }
 
 // pictures and videos: no right-click or long-press menu and no dragging, so they are not saved by the usual ways

@@ -37,7 +37,7 @@ ${related.map(l => `            <li><a href="${esc(l.url)}" rel="noopener">${l.a
 const b2bStep = en => links.b2b && links.b2b.url
   ? `<a class="link" href="${esc(links.b2b.url)}" rel="noopener">${esc(en && links.b2b.step_en || links.b2b.step)}</a>`
   : '';
-const partsFor = en => ({ head: read('head'), header: readLang('header', en), footer: readLang('footer', en).replace('<!-- @related -->', relatedHtml(en)), b2bstep: b2bStep(en), news: newsHtml(root, en) });
+const partsFor = en => ({ head: read('head'), header: readLang('header', en), footer: readLang('footer', en).replace('<!-- @related -->', relatedHtml(en)), b2bstep: b2bStep(en), news: newsHtml(root, en, 'news'), events: newsHtml(root, en, 'events') });
 const parts = { ja: partsFor(false), en: partsFor(true) };
 const exists = url => fs.existsSync(path.join(root, url.replace(/^\//, ''), 'index.html'));
 
