@@ -1,7 +1,6 @@
 /* Live showcase: fills the product tiles (grids marked data-showcase) from the Shopify store.
  *
- * Which pieces: products tagged "website-showcase" that are still for sale, most valuable first.
- * If fewer than 12 are tagged, the most valuable jewellery for sale fills the rest.
+ * Which pieces: those listed in HOME_FIRST, then products tagged "website-showcase", then the most valuable jewellery for sale.
  * Sold pieces drop out by themselves. Prices are never shown.
  *
  * Needs a Storefront API public access token (read-only, safe to publish): put it in TOKEN below.
@@ -81,14 +80,89 @@
     '38196264894544', '38196264960080', // Cartier カルティエ ジュストアンクル #55 リング 750PG ピンクゴー
     '38196261748816', '38196261879888', // Van Cleef & Arpels ヴァン クリーフ＆アーペル ヴィンテージA ピンクエナメル ネックレ
     '38240834256976', // Cartier カルティエ エレファント ダイヤモンド・ルビー・エメラルド ブローチ
+    // added 2026-12-24
+    '38493513056336', '38493513089104', // BOUCHERON ブシュロン ヴィンテージ ロッククリスタル ダイヤモンド ネックレス 750YG
+    '38493510762576', '38493510795344', // Harry Winston ハリーウィンストン ハートシェイプクロス ダイヤモンド 0.11ct ネックレス
+    '38493510238288', '38493510271056', // Cartier カルティエ パンテール ツァボライト オニキス ネックレス 750YG イエロー
+    '38493511385168', // Van Cleef & Arpels ヴァン クリーフ＆アーペル ゾディアック 乙女座 マラカイト ネックレス 750
+    '38493511516240', '38493511549008', // Harry Winston ハリーウィンストン オーバル サファイア 1.23ct ダイヤモンド #47 リ
+    '38493510402128', '38493510434896', // Cartier カルティエ シンフォニー ダイヤモンド #52 リング 750YG イエローゴー
+    '38452962754640', '38452962820176', // Cartier カルティエ ジャンシアン ネックレス 750 ゴールド 50.7g
+    '38453051326544', '38453051359312', // Gimel ギメル パヴェ ダイヤモンド 3.085ct #55 リング Pt950 プラチ
+    '38452697301072', // Van Cleef & Arpels ヴァン クリーフ＆アーペル ブレスレット 750/SV ゴールド/シルバー 44
+    '38453037662288', '38453037695056', // Pomellato ポメラート ハート ダイヤモンド ネックレス 750 ゴールド 136.1g
+    '38453287813200', '38453287845968', // Cartier カルティエ パンテール ネックレス 750YG イエローゴールド 45.2g【ケ
+    '38453295186000', '38453295251536', // Van Cleef & Arpels ヴァン クリーフ＆アーペル ヴィンテージアルハンブラ 2025年ホリデー限定 ダ
+    '38452698415184', '38452698447952', // Cartier カルティエ トリニティ ダイヤモンド ネックレス 750/CE ゴールド/セラミ
+    '38453108080720', '38453108113488', // Van Cleef & Arpels ヴァン クリーフ＆アーペル ヴィンテージアルハンブラ 5P マラカイト ブレスレ
+    '38452696973392', '38452697071696', // Tiffany & Co. ティファニー ハードウェア スモール ネックレス 750YG イエローゴールド 
+    '38452888764496', '38452888830032', // Van Cleef & Arpels ヴァン クリーフ＆アーペル ヴィンテージアルハンブラ 20P ロッククリスタル 
+    '38452696547408', '38452696580176', // Harry Winston ハリー・ウィンストン ペアシェイプ ダイヤモンド 0.71ct E/VVS1 #
+    '38452812578896', '38452812644432', // Cartier カルティエ パンテール ダイヤモンド・エメラルド・オニキス ブレスレット 750
+    '38453043331152', '38453043298384', // HERMES エルメス クルードフォルジュ ネックレス 750PG ピンクゴールド 33.4g
+    '38452698546256', '38452698579024', // Harry Winston ハリー・ウィンストン サンフラワーミニ ダイヤモンド・ルビー ネックレス Pt9
+    '38453658878032', '38453658910800', // BVLGARI ブルガリ パレンテシ ピアス 750YG イエローゴールド 20.8g
+    '38452697497680', '38452697628752', // Tiffany & Co. ティファニー バタフライ ダイヤモンド ネックレス 750YG イエローゴールド
+    '38491050246224', '38491050278992', // Van Cleef & Arpels ヴァン クリーフ＆アーペル クールハート 750 ゴールド 10.9g
+    '38491050115152', // BVLGARI ブルガリ フィオレヴァー ダイヤモンド ピアス 750 ゴールド 7g
+    '38491049918544', '38491050049616', // Tiffany & Co. ティファニー ドラゴンフライ ダイヤモンド Pt プラチナ 10.5g【箱】
+    '38491048706128', '38491048738896', // Van Cleef & Arpels ヴァン クリーフ＆アーペル フリヴォル 8フラワー 750 ゴールド 14.3g
+    '38491048312912', '38491048345680', // CHANEL シャネル プリュム ドゥ シャネル ダイヤモンド 750 ゴールド 10.3g
+    '38304109428816', '38304109461584', // Harry Winston ハリー・ウィンストン ミニループ ダイヤモンド ネックレス Pt950 プラチナ
+    '38235841101904', '38235841167440', // BVLGARI ブルガリ ドッピオクオーレ ブレスレット 750YG イエローゴールド 30.7
     '38240847364176', '38240847396944', // BVLGARI ブルガリ セルペンティ ヴァイパー ダイヤモンド イヤリング 750
   ];
   // the serial on this piece shows in every photo: use our own copy, where it has been smoothed over
   var OWN_COPY = { '38304109789264': '/assets/img/photos/van-cleef-zodiaque-clean-800.webp' };
 
+  // the pieces the homepage shows first, in this order, for as long as they are for sale (store product numbers)
+  var HOME_FIRST = ['7531356094544', '7531355766864', '7531355471952', '7484300165200', '7526003703888', '7523299131472', '7526002229328', '7531356618832', '7484298690640', '7531356258384', '7526005866576', '7526005211216'];
+
+  // titles the store leaves without a piece type (its photo tells), and correct English ones where the store's translation is wrong
+  var KIND = { '7523299786832': 'リング', '7523299524688': 'ネックレス', '7523299131472': 'リング', '7523299065936': 'リング' };
+  var EN_TITLE = {
+    '7531356618832': "Boucheron Vintage Rock Crystal Diamond Necklace 750YG 49.8g",
+    '7531356258384': "Harry Winston Heart-Shape Cross Diamond 0.11ct Necklace Pt950 6g",
+    '7531356094544': "Cartier Panthère Tsavorite Onyx Necklace 750YG 29.7g",
+    '7531355766864': "Van Cleef & Arpels Zodiaque Virgo Malachite Necklace 750PG 54.2g",
+    '7531355471952': "Harry Winston Oval Sapphire 1.23ct Diamond #47 Ring Pt950 4.1g",
+    '7531355045968': "Cartier Symphonie Diamond #52 Ring 750YG 10.8g",
+    '7526006358096': "Cartier Gentiane Necklace 750 50.7g",
+    '7526006063184': "Gimel Pavé Diamond 3.085ct #55 Ring Pt950 9.2g",
+    '7526005899344': "Van Cleef & Arpels Bracelet 750/SV 44.2g",
+    '7526005866576': "Pomellato Heart Diamond Necklace 750 136.1g",
+    '7526005538896': "Cartier Panthère Necklace 750YG 45.2g",
+    '7526005375056': "Van Cleef & Arpels Vintage Alhambra 2025 Holiday Edition Diamond Pink Mother-of-Pearl Necklace 750PG 6.3g",
+    '7526005211216': "Cartier Trinity Diamond Necklace 750/CE 26g",
+    '7526005080144': "Van Cleef & Arpels Vintage Alhambra 5-Motif Malachite Bracelet 750YG 13.4g",
+    '7526005014608': "Tiffany HardWear Small Necklace 750YG 46.5g",
+    '7526004818000': "Van Cleef & Arpels Vintage Alhambra 20-Motif Rock Crystal Necklace 750YG 47.5g",
+    '7526004686928': "Harry Winston Pear-Shaped Diamond 0.71ct E/VVS1 #46 Ring Pt950 4.3g",
+    '7526003703888': "Cartier Panthère Diamond Emerald Onyx Bracelet 750WG 45.6g",
+    '7526002917456': "Hermès Clou de Forge Necklace 750PG 33.4g",
+    '7526002851920': "Harry Winston Sunflower Mini Diamond Ruby Necklace Pt950 4.3g",
+    '7526002589776': "Bvlgari Parentesi Earrings 750YG 20.8g",
+    '7526002229328': "Tiffany Butterfly Diamond Necklace 750YG 6.8g",
+    '7523299786832': "Van Cleef & Arpels Cœur Heart Ring 750 10.9g",
+    '7523299655760': "Bvlgari Fiorever Diamond Earrings 750 7g",
+    '7523299524688': "Tiffany Dragonfly Diamond Necklace Pt 10.5g",
+    '7523299131472': "Van Cleef & Arpels Frivole 8-Flower Ring 750 14.3g",
+    '7523299065936': "Chanel Plume de Chanel Diamond Ring 750 10.3g",
+    '7503311765584': "Harry Winston Mini Loop Diamond Necklace Pt950 4.7g",
+    '7484298690640': "Bvlgari Doppio Cuore Bracelet 750YG 30.7g"
+  };
+  function retitle(list) {
+    list.forEach(function (p) {
+      var n = String(p.id).split('/').pop();
+      if (EN) { if (EN_TITLE[n]) p.title = EN_TITLE[n]; return; }
+      if (KIND[n] && typeOf(p.title) === 'other') p.title = p.title.replace(/\s(?=750|Pt|K18)/, ' ' + KIND[n] + ' ');
+    });
+    return list;
+  }
+
   var NOT_JEWELLERY = /時計|ウォッチ|バッグ|財布|watch|bag|wallet/i;
-  var METAL = /\b(750\/SS|750[A-Z]{0,2}|K18[A-Z]{0,2}|K14[A-Z]{0,2}|Pt\d{3}|SV\d{0,3}|SS)\b/;
-  var METAL_WORDS = /(イエロー|ホワイト|ピンク)?ゴールド|プラチナ|シルバー|ステンレス|\b(Yellow|White|Pink|Rose)\s+Gold\b|\bGold\b|\bPlatinum\b|\bSilver\b|\bStainless( Steel)?\b/gi;
+  var METAL = /\b(750\/(?:SS|SV|CE)|750[A-Z]{0,2}|K18[A-Z]{0,2}|K14[A-Z]{0,2}|Pt(?:\d{3})?|SV\d{0,3}|SS)\b/;
+  var METAL_WORDS = /(イエロー|ホワイト|ピンク)?ゴールド|プラチナ|シルバー|ステンレス|セラミック|\b(Yellow|White|Pink|Rose)\s+Gold\b|\bGold\b|\bPlatinum\b|\bSilver\b|\bStainless( Steel)?\b/gi;
 
   // how the store's brand names are written on this site
   var BRAND = { 'HERMES': 'Hermès', 'CHANEL': 'Chanel', 'BOUCHERON': 'Boucheron', 'GRAFF': 'Graff', 'CHAUMET': 'Chaumet', 'PIAGET': 'Piaget',
@@ -99,9 +173,9 @@
   function typeOf(title) { for (var i = 0; i < TYPES.length; i++) if (TYPES[i][1].test(title)) return TYPES[i][0]; return 'other'; }
 
   // stones move from the name to the small line below it, so names stay short and cards line up
-  var STONE = '(?:ダイヤモンド|ルビー|サファイア|エメラルド|(?:グレー|ホワイト|ピンク)?マザーオブパール|パール|オニキス|ラピスラズリ|ラピス|マラカイト|カーネリアン|ターコイズ|オブシディアン|マルチカラーストーン|パライバトルマリン|トルマリン|アメシスト|シトリン|トパーズ|(?:ピンク|ブルー|グリーン)?エナメル)';
+  var STONE = '(?:ダイヤモンド|ルビー|サファイア|エメラルド|(?:グレー|ホワイト|ピンク)?マザーオブパール|パール|オニキス|ラピスラズリ|ラピス|ロッククリスタル|ツァボライト|マラカイト|カーネリアン|ターコイズ|オブシディアン|マルチカラーストーン|パライバトルマリン|トルマリン|アメシスト|シトリン|トパーズ|(?:ピンク|ブルー|グリーン)?エナメル)';
   var STONES = EN
-    ? /\b(?:(?:Gr[ae]y|White|Pink)\s+)?Mother[\s-]of[\s-]Pearl\b|\bMulti[\s-]?colou?red\s+(?:Gem)?stones?\b|\bParaiba\s+Tourmaline\b|\b(?:Pink|Blue|Green)\s+Enamel\b|\b(?:Diamonds?|Rub(?:y|ies)|Sapphires?|Emeralds?|Pearls?|Onyx|Lapis\s+Lazuli|Lapis|Malachite|Carnelian|Turquoise|Obsidian|Tourmaline|Amethyst|Citrine|Topaz|Enamel)\b/gi
+    ? /\b(?:(?:Gr[ae]y|White|Pink)\s+)?Mother[\s-]of[\s-]Pearl\b|\bMulti[\s-]?colou?red\s+(?:Gem)?stones?\b|\bParaiba\s+Tourmaline\b|\b(?:Pink|Blue|Green)\s+Enamel\b|\b(?:Diamonds?|Rub(?:y|ies)|Sapphires?|Emeralds?|Pearls?|Onyx|Lapis\s+Lazuli|Lapis|Malachite|Carnelian|Turquoise|Rock\s+Crystal|Tsavorite|Obsidian|Tourmaline|Amethyst|Citrine|Topaz|Enamel)\b/gi
     : new RegExp('(^|\\s)(' + STONE + '(?:・' + STONE + ')*)(?=\\s|$)', 'g');
 
   function esc(s) {
@@ -127,7 +201,8 @@
       .replace(METAL, '').replace(METAL_WORDS, '').replace(/(\d+(?:\.\d+)?)\s?g\b/, '')
       .replace(/#\s?\d+/g, '').replace(/\b\d+\s?cm\b/g, '');
     var prefix = JA_PREFIX[vendor];
-    if (prefix && name.indexOf(prefix) === 0) name = name.slice(prefix.length);
+    // the store writes some brands with or without the dot or space
+    if (prefix) name = name.replace(new RegExp('^' + prefix.replace(/[\s・]+/g, '').split('').join('[\\s・]*')), '');
     // English titles shorten the brand ("Bvlgari", "Tiffany"): strip the full name, or its first word
     var lower = name.toLowerCase();
     var first = vendor.split(/\s/)[0].toLowerCase();
@@ -137,14 +212,24 @@
     name = name.replace(/その他|\bOther\b/g, '');
     name = name.replace(STONES, function (m) { stones.push(m.trim()); return ' '; });
     if (EN) name = name.replace(/(?:\s*[,&・]\s*)+(?=\s|$)|\s+and\s+(?=\s|$)/g, ' ').replace(/\s[,&・]\s/g, ' ');
-    spec = [stones.concat(carat).join(stones.length && carat.length ? ' ' : (EN ? ' · ' : '・'))].concat(spec).filter(Boolean);
+    // the carat weight belongs to the stone written just before it ("サファイア 1.23ct ダイヤモンド"), else to the last one
+    stones = stones.join('・').split('・').filter(Boolean);
+    if (carat.length && stones.length) {
+      var before = ct ? t.slice(0, t.indexOf(ct[0])).trim() : '', own = stones.length - 1;
+      stones.forEach(function (s, i) { if (before.slice(-s.length) === s) own = i; });
+      stones[own] += ' ' + carat[0]; carat = [];
+    }
+    spec = [stones.concat(carat).join(EN ? ' · ' : '・')].concat(spec).filter(Boolean);
     if (EN) name = name.replace(/^HERM[EÈ]S\s+/i, '').replace(/\s+\/\s+/g, ' ').replace(/\s+\/\s+/g, ' ');
-    else name = name.replace(/(ヴィンテージ|スウィート|マジック|ラッキー)A(?=\s|$)/, '$1 アルハンブラ').replace(/スウィートA(?=パピヨン)/, 'スウィート アルハンブラ ');
+    else name = name.replace(/(ヴィンテージ|スウィート|マジック|ラッキー)(?:A|アルハンブラ)(?=\s|$)/, '$1 アルハンブラ').replace(/(^|\s)(\d+)P(?=\s|$)/, '$1$2モチーフ').replace(/スウィートA(?=パピヨン)/, 'スウィート アルハンブラ ');
     name = name.replace(/\s*\/\s*/g, ' / ').replace(/\s{2,}/g, ' ').replace(/^[\s・\/-]+|[\s・\/-]+$/g, '');
     return { name: name || t, spec: spec.join(EN ? ' · ' : '・') };
   }
 
   function sized(u, w) { return /^https:\/\/cdn\.shopify/.test(u) ? u.replace(/([?&]width=)\d+/, '$1' + w) : u; }
+
+  // on the homepage a piece opens the full list on 販売; on 販売 it opens the enquiry form
+  var HOME = document.body.classList.contains('home');
 
   function tile(p, i, list, soon) {
     var info = parse(p.title, p.vendor);
@@ -156,14 +241,14 @@
       '<img src="' + esc(img.url) + '"' + set + ' width="800" height="1000" ' + (soon ? (i < 2 ? 'fetchpriority="high" ' : '') : 'loading="lazy" ') + 'decoding="async" alt="' + esc(alt) + '">' +
       (second ? '<img class="tile__alt" data-src="' + esc(sized(second.url, 600)) + '" width="800" height="1000" alt="">' : '') +
       '</div><figcaption><span class="tile__brand" lang="en">' + esc(brand) + '</span>' +
-      '<span class="tile__name"><a href="' + (EN ? '/en' : '') + '/contact/?type=wholesale&amp;item=' + encodeURIComponent(brand + ' ' + info.name) + '">' + esc(info.name) + '</a></span>' +
+      '<span class="tile__name"><a href="' + (EN ? '/en' : '') + (HOME ? '/wholesale/#stock' : '/contact/?type=wholesale&amp;item=' + encodeURIComponent(brand + ' ' + info.name)) + '">' + esc(info.name) + '</a></span>' +
       (info.spec ? '<span class="tile__spec">' + esc(info.spec) + '</span>' : '') +
       '</figcaption></figure>';
   }
 
   var QUERY = 'query($q:String!,$n:Int!,$s:ProductSortKeys!) @inContext(country: JP, language: ' + (EN ? 'EN' : 'JA') + ') {' +
     ' products(first:$n, query:$q, sortKey: $s, reverse: true) { nodes {' +
-    ' title vendor availableForSale tags' +
+    ' id title vendor availableForSale tags' +
     ' featuredImage { url(transform:{maxWidth:800}) altText }' +
     ' images(first: 12) { nodes { id url(transform:{maxWidth:800, preferredContentType: WEBP}) small: url(transform:{maxWidth:40}) } } } } }';
 
@@ -173,7 +258,7 @@
       headers: { 'Content-Type': 'application/json', 'X-Shopify-Storefront-Access-Token': TOKEN },
       body: JSON.stringify({ query: QUERY, variables: { q: q, n: n, s: sort || 'PRICE' } })
     }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (j) { return (j.data && j.data.products && j.data.products.nodes) || []; });
+      .then(function (j) { return retitle((j.data && j.data.products && j.data.products.nodes) || []); });
   }
 
   function usable(p) {
@@ -234,24 +319,25 @@
     });
   }
 
-  // featured: tagged pieces first, topped up with the most valuable pieces for sale
+  // featured: the chosen pieces first, then tagged pieces, topped up with the most valuable pieces for sale
   function loadFeatured() {
-    return cached('abby-c8-' + (EN ? 'en' : 'ja'), function () {
-      return ask('tag:' + TAG + ' AND available_for_sale:true', 30).then(function (list) {
-        list = list.filter(usable);
-        if (list.length >= 12) return onlyChecked(list.slice(0, 24));
-        return ask('available_for_sale:true', 60).then(function (all) {
-          var seen = {};
-          list.forEach(function (p) { seen[p.title] = 1; });
-          return onlyChecked(list.concat(all.filter(function (p) { return usable(p) && !seen[p.title]; })).slice(0, 24));
-        });
+    return cached('abby-c10-' + (EN ? 'en' : 'ja'), function () {
+      return Promise.all([
+        ask('available_for_sale:true AND (' + HOME_FIRST.map(function (n) { return 'id:' + n; }).join(' OR ') + ')', HOME_FIRST.length),
+        ask('tag:' + TAG + ' AND available_for_sale:true', 30),
+        ask('available_for_sale:true', 60)
+      ]).then(function (got) {
+        var seen = {}, at = function (p) { return HOME_FIRST.indexOf(String(p.id).split('/').pop()); };
+        got[0].sort(function (x, y) { return at(x) - at(y); });
+        return onlyChecked(got[0].concat(got[1], got[2]).filter(function (p) { if (!usable(p) || seen[p.id]) return false; seen[p.id] = 1; return true; }))
+          .then(function (l) { return l.slice(0, 24); });
       });
     });
   }
 
   // new: everything in stock now, newest arrivals first
   function loadNew(max) {
-    return cached('abby-c8-new-' + max + '-' + (EN ? 'en' : 'ja'), function () {
+    return cached('abby-c10-new-' + max + '-' + (EN ? 'en' : 'ja'), function () {
       return ask('available_for_sale:true', 250, 'CREATED_AT').then(function (all) {
         var seen = {};
         return onlyChecked(all.filter(function (p) { if (!usable(p) || seen[p.title]) return false; seen[p.title] = 1; return true; }).slice(0, max));

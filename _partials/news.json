@@ -11,33 +11,45 @@
     {
       "label": "下見会",
       "label_en": "Viewing",
-      "start": "2026-12-13",
-      "end": "2026-12-15",
+      "start": "2027-01-13",
+      "end": "2027-01-15",
       "closes": "18:00",
       "time": "10:00–18:00",
-      "title": "第2回 Abbyオークション 下見会",
-      "title_en": "2nd Abby auction: viewing days",
-      "text": "会場はJWA東京営業所（港区浜松町）です。",
+      "title": "第3回 Abbyオークション 下見会",
+      "title_en": "3rd Abby auction: viewing days",
+      "text": "会場はJWA東京営業所（港区浜松町・クレトイシビル4F）です。",
       "text_en": "At the JWA Tokyo office in Hamamatsucho, Minato-ku.",
-      "link": "https://abby-auction.com/auction",
-      "link_text": "開催概要を見る",
-      "link_text_en": "Auction details (in Japanese)"
+      "link": "https://abby-auction.com/",
+      "link_text": "詳しく見る",
+      "link_text_en": "See details"
     },
     {
       "label": "オークション",
       "label_en": "Auction",
-      "start": "2026-12-16",
-      "end": "2026-12-16",
+      "start": "2027-01-16",
+      "end": "2027-01-16",
       "closes": "10:00",
       "time": "10:00 入札締切",
       "time_en": "bidding closes 10:00",
-      "title": "第2回 Abbyオークション",
-      "title_en": "2nd Abby auction",
+      "title": "第3回 Abbyオークション",
+      "title_en": "3rd Abby auction",
       "text": "グループ会社の株式会社Abby auctionが運営する、ブランドジュエリー専門のWEB入札オークションです。参加には会員登録が必要です。",
       "text_en": "An online-bid auction for branded jewellery, run by our group company Abby auction Inc. Membership is required to take part.",
-      "link": "https://abby-auction.com/auction",
-      "link_text": "参加方法を見る",
-      "link_text_en": "How to take part (in Japanese)"
+      "link": "https://abby-auction.com/",
+      "link_text": "詳しく見る",
+      "link_text_en": "See details"
+    },
+    {
+      "label": "展示会",
+      "label_en": "Exhibition",
+      "start": "2027-01-27",
+      "end": "2027-01-29",
+      "closes": "18:00",
+      "time": "10:00–18:00",
+      "title": "第38回 国際宝飾展（IJT 2027）に出展します",
+      "title_en": "Meet us at IJT 2027, International Jewellery Tokyo",
+      "text": "会場は幕張メッセです。ブース番号などの詳細は近日公開します。",
+      "text_en": "We will have a booth at Makuhari Messe, Chiba. More information, including our booth number, will come soon."
     }
   ]
 }

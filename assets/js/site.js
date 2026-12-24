@@ -136,7 +136,7 @@
 })();
 
 // past pieces: one row at first (six, four on a phone), the rest on request
-document.querySelectorAll('.past-more, .home .pieces .mosaic').forEach(function (box) {
+document.querySelectorAll('.past-more').forEach(function (box) {
   var b = document.createElement('button');
   b.type = 'button'; b.className = 'link more-btn';
   b.textContent = document.documentElement.lang === 'en' ? 'Show more' : 'もっと見る';
@@ -180,7 +180,7 @@ window.abbyMarkNews = function () {
 };
 window.abbyMarkNews();
 if (document.body.classList.contains('home')) { // the team's news sheet
-  var ns = document.createElement('script'); ns.src = '/assets/js/news.js?v=c13'; ns.defer = true; document.head.appendChild(ns);
+  var ns = document.createElement('script'); ns.src = '/assets/js/news.js?v=c14'; ns.defer = true; document.head.appendChild(ns);
 }
 
 // pictures and videos: no right-click or long-press menu and no dragging, so they are not saved by the usual ways
@@ -209,7 +209,7 @@ var ga = document.createElement('script'); ga.src = '/assets/js/analytics.js?v=c
 
 // live showcase tiles (only on pages that have them)
 if (document.querySelector('[data-showcase]')) {
-  var sc = document.createElement('script'); sc.src = '/assets/js/showcase.js?v=c9'; sc.defer = true; document.head.appendChild(sc);
+  var sc = document.createElement('script'); sc.src = '/assets/js/showcase.js?v=c10'; sc.defer = true; document.head.appendChild(sc);
 }
 
 // Instagram posts (only where there is a grid for them)

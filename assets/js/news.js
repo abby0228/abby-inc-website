@@ -8,6 +8,14 @@
   var KEY = 'abby-news-2', DAY = 864e5;
   var EN = document.documentElement.lang === 'en';
 
+  // Fairs we exhibit at, kept here so a sheet update cannot remove them. Once the staff's sheet has a 展示会 row
+  // starting on the same day, that row is shown instead. An entry comes down by itself after its last day.
+  var FAIRS = [{
+    '種類': '展示会', 'タイトル': '第38回 国際宝飾展（IJT 2027）に出展します', '開始日': '2027-01-27', '終了日': '2027-01-29', '時間': '10:00–18:00',
+    '説明': '会場は幕張メッセです。ブース番号などの詳細は近日公開します。',
+    '英語タイトル': 'Meet us at IJT 2027, International Jewellery Tokyo', '英語説明': 'We will have a booth at Makuhari Messe, Chiba. More information, including our booth number, will come soon.'
+  }];
+
   var KINDS = { 'オークション': ['Auction', 1], '下見会': ['Viewing', 1], '展示会': ['Exhibition', 1], 'イベント': ['Event', 1], '休業': ['Closed', 0], 'お知らせ': ['News', 0] };
   var WD = EN ? ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] : ['日', '月', '火', '水', '木', '金', '土'];
   var MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -84,6 +92,7 @@
     if (!Array.isArray(rows)) return null;
     var names = { kind: '種類', title: 'タイトル', start: '開始日', end: '終了日', time: '時間', text: '説明', link: 'リンク', titleEn: '英語タイトル', textEn: '英語説明' };
     var now = Date.now(), list = [];
+    rows = rows.concat(FAIRS.filter(function (f) { return !rows.some(function (r) { var d = day(String(r[names.start] || '').trim().normalize('NFKC')); return String(r[names.kind] || '').trim() === f[names.kind] && d && d.iso === f[names.start]; }); }));
     rows.forEach(function (r) {
       function v(k) { return String(r[names[k]] || '').trim(); }
       function n(k) { return v(k).normalize('NFKC'); }

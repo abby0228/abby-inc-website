@@ -198,6 +198,10 @@ Until then that one character shows in the phone's or computer's own font.
 - `/reuse/` was merged into `/kaitori/` (brand list: `#brand-list`, English `#brands`). The old addresses forward there.
 - Questions about Abby auction go to https://abby-auction.com/contact (links on the top page and the contact page).
 
+## New stock photos on the site
+
+A piece for sale appears on the site only when its photos are listed in `CHECKED` in `assets/js/showcase.js` (or the product has the store tag `website-ok`). Look at each photo first: no serial number, certificate or stock tag. In the same file, `HOME_FIRST` is the order on the top page, and `EN_TITLE` holds English names where the store translation is wrong; if a weight or stone is corrected in the store, correct it there too. Sold pieces leave by themselves. After a change, raise `showcase.js?v=` in `site.js` and `site.js?v=` in `_partials/head.html`, then run `node scripts/build.mjs`.
+
 ## Online store link
 
 To show the link to the dealer online store, put its address in `url` under `b2b` in `_partials/links.json` and run
