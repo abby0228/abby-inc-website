@@ -421,3 +421,114 @@ body:not(.home) main .trust strong{font-weight:500;color:var(--charcoal);margin-
 .home .news__list:has(> li:nth-child(3):last-child,> li:nth-child(5)) > li:nth-child(n) .news__label{margin-top:16px}
 .home .news__list:has(> li:nth-child(3):last-child,> li:nth-child(5)) .news__when b{font-size:clamp(22px,2.15vw,32px)}
 }
+
+/* 32. Sizes and white space.
+   Photos that set the mood run edge to edge. Everything to compare or read sits in one centred frame of
+   1200px at most, and running text is narrower still. The header and the homepage banner keep their place.
+   Computer: more room at the sides, smaller pieces. Phone: small side margins, two pieces to a row, less scrolling. */
+:root{--sec:clamp(52px,5.6vw,84px)}
+@media (min-width:901px){
+:root{--gutter:max(6.4vw,(100vw - 1200px)/2);--col:clamp(40px,5.6vw,88px)}
+.site-header,.hero{--gutter:clamp(20px,4.4vw,72px)}
+}
+@media (min-width:1100px){:root{--gutter:max(8vw,(100vw - 1200px)/2)}}
+
+/* titles */
+h2{font-size:clamp(23px,2.1vw,30px)}
+.home main :is(.news > h2,.houses > h2,.past-title,.pieces > h2,.ig-home h2,.philo__head h2){font-size:clamp(22px,1.95vw,28px)}
+.home :is(.trade h2,.company h2,.sell h2,.intro h2,.reach h2){font-size:clamp(25px,2.4vw,34px)}
+.co-band--reuse .co-band__title{font-size:clamp(27px,2.8vw,40px)}
+.co-band--plain .co-band__title,.co-band__title{font-size:clamp(26px,2.7vw,38px)}
+
+/* events */
+.home .news__when b,.home .news__list:has(> li:nth-child(3):last-child,> li:nth-child(5)) .news__when b{font-size:clamp(21px,1.75vw,25px)}
+.home .news__main .news__list h3{font-size:18px}
+.posts .news--now .news__when b{font-size:clamp(21px,1.9vw,27px)}
+
+/* the figures: one calm row */
+.home .figures{padding-block:clamp(28px,2.8vw,42px)}
+.home .figures__num b,.home .figures__main b,.home .figures__num b:not(.figures__main b){font-size:clamp(64px,7.6vw,110px)}
+.home .figures__num i,.home .figures__main i{font-size:clamp(18px,1.7vw,25px)}
+.home .figures__types{font-size:clamp(18px,1.45vw,21px);line-height:1.8}
+@media (min-width:901px){
+.home .figures{grid-template-columns:1fr 1fr 1.25fr}
+.home .figures p:last-child{grid-column:auto;margin-top:0}
+.home .figures__types{margin-top:22px}
+}
+@media (max-width:900px){.home .figures{grid-template-columns:1fr 1fr;gap:0 20px}.home .figures p + p{margin-top:0}.home .figures p:last-child{margin-top:20px}}
+
+/* brands: a short centred paragraph */
+.home .ledger{max-width:900px}
+.home .ledger li{font-size:clamp(21px,2.3vw,33px);line-height:1.7}
+.home .houses__also{margin-top:20px}
+
+/* pieces */
+.home .spread{gap:clamp(36px,4vw,56px) var(--gap);margin-bottom:clamp(40px,4vw,60px)}
+.home .spread .tile__brand,.home .mosaic .tile .tile__brand,:is(.mosaic--stock,.mosaic--past) .tile__brand{font-size:16px}
+.home .spread .tile__name,.home .mosaic .tile .tile__name,:is(.mosaic--stock,.mosaic--past) .tile__name{font-size:18px}
+.home .spread .tile__spec,.home .mosaic .tile .tile__spec,:is(.mosaic--stock,.mosaic--past) .tile__spec{margin-top:6px;font-size:14px}
+.home .spread .tile:nth-child(1) .tile__name{font-size:clamp(20px,1.95vw,28px)}
+.home .spread .tile:nth-child(1) .tile__brand{font-size:clamp(16px,1.35vw,19px)}
+.home .mosaic .tile__ph,:is(.mosaic--stock,.mosaic--past) .tile__ph{height:clamp(150px,12.5vw,180px)}
+.home .mosaic,.home .mosaic.past-more,.mosaic:is(.mosaic--stock,.mosaic--past){gap:clamp(36px,3.6vw,52px) clamp(28px,3.4vw,52px)}
+.home .feature h3{font-size:clamp(21px,1.95vw,28px)}
+.home .feature .piece-brand{font-size:clamp(16px,1.35vw,19px)}
+@media (min-width:901px){
+.home .spread .tile:nth-child(1){grid-area:1/1/3/6}
+.home .feature__ph.has-clean img.is-clean{width:auto;max-width:100%;height:clamp(300px,27vw,390px)}
+.home :is(.intro p,.houses__also,.trade__txt > p,.contact__side > p,.philo dd > span,.news__list p:not(.news__label)){font-size:16px}
+body:not(.home) main :is(.lead,.contact-band__lead,.steps p,.methods p,.faq details p,.terms p,.terms dd,.offices__note){font-size:16px}
+.co-band--reuse .co-band__since{font-size:16px}
+}
+
+/* philosophy */
+.philo__list{margin-top:clamp(32px,3vw,44px)}
+.philo dd b{font-size:clamp(22px,2vw,29px)}
+@media (min-width:901px){
+.philo__list{max-width:960px;margin-inline:auto}
+html:lang(ja) .philo dd b,html:lang(ja) body:not(.home) .mvv :is(.mvv__main,.mvv__sub) h3{font-size:clamp(24px,2vw,29px)}
+html:lang(en) .home .philo dd b,html:lang(en) body:not(.home) .mvv :is(.mvv__main,.mvv__sub) h3{font-size:clamp(21px,1.75vw,25px)}
+}
+
+/* panels beside a photo */
+.trade__txt,.company__txt,.sell__txt{padding-block:clamp(52px,5.6vw,84px)}
+.sell .spec{margin-top:28px}
+@media (min-width:901px){
+.sell__ph.sell__ph{padding-left:0}
+.home .sell__ph img,.home .sell__ph.has-clean img.is-clean{max-width:400px;margin-inline:auto}
+.co-band--reuse .co-band__text{padding-block:clamp(52px,5vw,76px)}
+.co-band--reuse:not(.co-band--sell) .co-band__pic img,.co-band--sell .co-band__pic{min-height:clamp(360px,34vw,500px)}
+.co-band--sell .co-band__pic img{max-width:560px;margin-inline:auto}
+}
+
+/* buying page: the questions stand beside their title, as on the selling page */
+@media (min-width:901px){
+#results + #faq#faq{grid-template-columns:4fr 8fr;gap:0 var(--col)}
+#results + #faq#faq h2{padding:22px 0 0;border:0}
+#results + #faq#faq::before{display:block;left:var(--gutter);right:var(--gutter);height:2px;background:var(--black)}
+}
+
+/* phone and small tablet */
+@media (max-width:900px){
+.home .spread{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 20px;align-items:start}
+.home .spread .tile:nth-child(n+2):nth-child(n){grid-column:auto;display:block}
+.home .spread .tile:nth-child(1){grid-column:1/-1}
+.home .spread .tile:nth-child(3) .tile__ph,.home .spread .tile:nth-child(5) .tile__ph{order:0}
+.home .spread .tile:nth-child(1) .tile__ph{max-width:260px;margin-inline:auto}
+.home .spread .tile:nth-child(n+2) .tile__ph{height:clamp(130px,24vw,200px)}
+.home .sell__ph img,.home .sell__ph.has-clean img.is-clean{max-width:270px;margin-inline:auto}
+.co-band--sell .co-band__pic img{max-width:300px;margin-inline:auto}
+.philo__list,body:not(.home) .mvv{gap:36px}
+}
+@media (max-width:600px){
+.home .mosaic .tile__ph,:is(.mosaic--stock,.mosaic--past) .tile__ph{height:130px}
+.home .mosaic,.home .mosaic.past-more,.mosaic:is(.mosaic--stock,.mosaic--past){gap:32px 20px}
+.home .spread .tile:nth-child(n+2) .tile__name,.home .mosaic .tile .tile__name,:is(.mosaic--stock,.mosaic--past) .tile__name{font-size:16px}
+.home .spread .tile:nth-child(n+2) .tile__brand,.home .mosaic .tile .tile__brand,:is(.mosaic--stock,.mosaic--past) .tile__brand{font-size:15px}
+.home .feature__ph.has-clean img.is-clean{max-width:270px}
+}
+body:not(.home) main .trust{gap:6px 22px}
+@media (max-width:900px){
+body:not(.home) .mvv :is(.mvv__main,.mvv__sub) h3{font-size:22px}
+.home .company__cat img{width:min(56%,300px)}
+}
