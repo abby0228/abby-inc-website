@@ -559,3 +559,7 @@ body:not(.home) .mvv :is(.mvv__main,.mvv__sub) h3{font-size:22px}
 .home .news--events:not(.is-open) .news__main{gap:4px}
 .home .news--latest:not(.is-open) .news__main{gap:12px}
 }
+
+/* 35. A picture inside an article (a map, for example): shown whole */
+.post__inline{margin:clamp(24px,2.6vw,38px) 0}
+.post__inline img{display:block;width:100%;max-width:640px;height:auto;margin-inline:auto}

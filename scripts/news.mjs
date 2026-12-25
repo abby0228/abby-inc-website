@@ -52,7 +52,7 @@ ${live.map(n => {
         <p class="news__when"><b>${dateText(n, en)}</b>${time ? `<span>${esc(time)}</span>` : ''}</p>
         <div>
           <p class="news__label">${esc(t(n, 'label') || n.label)}</p>
-          <h3${ja ? ' lang="ja"' : ''}>${esc(ja ? n.title : t(n, 'title'))}</h3>${(ja ? n.text : t(n, 'text')) ? `\n          <p${ja ? ' lang="ja"' : ''}>${esc(ja ? n.text : t(n, 'text'))}</p>` : ''}${n.link ? `\n          <a class="link" href="${esc(n.link)}"${/^https?:/.test(n.link) ? ' rel="noopener"' : ''}>${esc(t(n, 'link_text') || (en ? 'See details' : '詳しく見る'))}</a>` : ''}
+          <h3${ja ? ' lang="ja"' : ''}>${esc(ja ? n.title : t(n, 'title'))}</h3>${(ja ? n.text : t(n, 'text')) ? `\n          <p${ja ? ' lang="ja"' : ''}>${esc(ja ? n.text : t(n, 'text'))}</p>` : ''}${n.link ? `\n          <a class="link" href="${esc(en && n.link_en || n.link)}"${/^https?:/.test(n.link) ? ' rel="noopener"' : ''}>${esc(t(n, 'link_text') || (en ? 'See details' : '詳しく見る'))}</a>` : ''}
         </div>
       </li>`;
   }).join('\n')}

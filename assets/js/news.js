@@ -12,8 +12,9 @@
   // starting on the same day, that row is shown instead. An entry comes down by itself after its last day.
   var FAIRS = [{
     '種類': '展示会', 'タイトル': '第38回 国際宝飾展（IJT 2027）に出展します', '開始日': '2027-01-27', '終了日': '2027-01-29', '時間': '10:00–18:00（最終日は17:00まで）',
-    '説明': '会場は幕張メッセです。ブース番号などの詳細は近日公開します。',
-    '英語タイトル': 'Meet us at IJT 2027, International Jewellery Tokyo', '英語説明': 'We will have a booth at Makuhari Messe, Chiba. More information, including our booth number, will come soon.'
+    '説明': '会場は幕張メッセ、小間番号はM29-16（10ホール側・通路29-30）です。',
+    '英語タイトル': 'Meet us at IJT 2027, International Jewellery Tokyo', '英語説明': 'At Makuhari Messe, Chiba. Our booth is M29-16, on the Hall 10 side between aisles 29 and 30.',
+    'リンク': 'https://abby-inc.com' + (EN ? '/en' : '') + '/news/ijt-2027/'
   }];
 
   var KINDS = { 'オークション': ['Auction', 1], '下見会': ['Viewing', 1], '展示会': ['Exhibition', 1], 'イベント': ['Event', 1], '休業': ['Closed', 0], 'お知らせ': ['News', 0] };

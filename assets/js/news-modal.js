@@ -99,7 +99,7 @@
   }
 
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('.pcard > a');
+    var a = e.target.closest && e.target.closest('.pcard > a, .news__list a.link'); // news cards, and an event that links to its own article
     if (!a || !isArticle(a) || (box && box.contains(a)) || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     open(new URL(a.href).pathname, true);

@@ -21,7 +21,7 @@ export const KINDS = Object.fromEntries(CATS.map(([, ja, en]) => [ja, en]));
 const SLUG = Object.fromEntries(CATS.map(([s, ja]) => [ja, s]));
 const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-export const MODAL = '/assets/js/news-modal.js?v=m2'; // articles open over the list (archive and homepage)
+export const MODAL = '/assets/js/news-modal.js?v=m3'; // articles open over the list (archive and homepage)
 const PER_PAGE = 12; // the archive shows this many, then もっと見る
 
 // a file name in assets/img/posts/ (articles typed in _partials/posts.json) or a full address (articles from the sheet)
@@ -154,7 +154,7 @@ function listPage(posts, en) {
     title: en ? 'News｜abby Inc.' : 'お知らせ・ニュース｜株式会社abby',
     desc: en ? 'News from abby Inc.: company news, auctions, press and events.' : '株式会社abbyのお知らせ・ニュース。会社情報、事業活動、オークション、メディア掲載、イベントなどをお伝えします。',
     ld: [crumbsLd([[HOME(en), pre + '/'], [NAME(en), url]])],
-    script: ['/assets/js/news-archive.js?v=a2', MODAL, '/assets/js/news-past.js?v=p3', '/assets/js/news.js?v=c16'],
+    script: ['/assets/js/news-archive.js?v=a2', MODAL, '/assets/js/news-past.js?v=p3', '/assets/js/news.js?v=c17'],
     body: `  <div class="wrap archive">
     ${crumbsNav(en, [[HOME(en), pre + '/'], [NAME(en), url]])}
     <header class="archive__head">
@@ -206,7 +206,7 @@ function related(p, list) {
 
 function postPage(p, en, list) {
   const pre = en ? '/en' : '', url = `${pre}/news/${p.slug}/`, title = t(p, 'title', en);
-  const photos = p.photos || [], videos = p.videos || [], [main, ...rest] = photos;
+  const photos = p.photos || [], videos = p.videos || [], main = photos[0], rest = photos.slice(1).filter(f => !f.after);
   const image = main ? photoUrl(main.src) : videos[0] && photoUrl(videos[0].poster);
   const desc = (t(p, 'seo_desc', en) || leadOf(p, en)).slice(0, 120);
   const i = list.indexOf(p), newer = list[i - 1], older = list[i + 1];
@@ -217,7 +217,9 @@ function postPage(p, en, list) {
       author: { '@id': `${SITE}/#organization` }, publisher: { '@id': `${SITE}/#organization` } },
     crumbsLd([[HOME(en), pre + '/'], [NAME(en), pre + '/news/'], [title, url]])
   ];
-  const text = t(p, 'text', en).map(s => HEAD.test(s) ? `      <h2>${esc(s.replace(HEAD, ''))}</h2>` : `      <p>${esc(s)}</p>`).join('\n');
+  // a photo with "after": 1 sits inside the text, under paragraph 1, shown whole
+  const inline = n => photos.slice(1).filter(f => f.after === n).map(f => `\n      <figure class="post__inline"><img src="${photoUrl(f.src)}" alt="${esc(en && f.alt_en || f.alt)}"${f.width ? ` width="${f.width}" height="${f.height}"` : ''} loading="lazy" decoding="async"></figure>`).join('');
+  const text = t(p, 'text', en).map(s => HEAD.test(s) ? `      <h2>${esc(s.replace(HEAD, ''))}</h2>` : `      <p>${esc(s)}</p>`).map((h, i) => h + inline(i + 1)).join('\n');
   const links = linksOf(p).map(l => `\n      <p><a class="link" href="${esc(l.url)}" rel="noopener">${esc((en ? l.text_en : l.text) || (en ? 'See details' : '詳しく見る'))}</a></p>`).join('');
   const lead = t(p, 'lead', en) ? `\n      <p class="post__lead">${esc(t(p, 'lead', en))}</p>` : '';
   const hero = main ? `\n    <figure class="post__main"><img src="${photoUrl(main.src)}" alt="${esc(en && main.alt_en || main.alt)}" decoding="async" fetchpriority="high"></figure>` : '';
