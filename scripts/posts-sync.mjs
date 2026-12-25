@@ -19,6 +19,7 @@ const MAX_MEDIA = 10;
 // '英語タイトル', '英語の説明', '英語本文', '英語の写真の説明', '英語のリンクの文字', 'ページ名', '確認',
 // '一覧の写真', 'SEOタイトル', 'SEO説明', '英語SEOタイトル', '英語SEO説明', 'ページ名（指定）'
 // ページ名（指定）: a fixed address word for the row (keeps the address of an article that was online before).
+// 本文: a line with only 【写真2】 puts the second photo there, inside the text (not the first photo: that is the large one on top).
 // 写真・動画 takes Google Drive links, or the name of a picture already on the site in assets/img/posts/
 // (for example auction1-case.jpg): edited photos are kept there, with price tags and faces taken out.
 const SITE_IMG = path.join(root, 'assets', 'img', 'posts');
@@ -39,6 +40,8 @@ function day(s) {
 }
 const DRIVE = /https:\/\/(?:drive|docs)\.google\.com\/\S*/g;
 const clean = s => s.replace(DRIVE, '').replace(/[ \t]{2,}/g, ' ').replace(/[ \t]+$/gm, '').trim();
+const SPOT = /^[【\[]\s*写真\s*(\d+)\s*[】\]]$/;
+const spot = s => SPOT.exec(s.normalize('NFKC'));
 const lines = s => clean(s).split(/\n+/).map(x => x.trim()).filter(Boolean); // every line break starts a new paragraph
 
 export async function sync(text, { fixed = [] } = {}) {
@@ -57,7 +60,7 @@ export async function sync(text, { fixed = [] } = {}) {
     if (date) perDay[date] = (perDay[date] || 0) + 1; // counted for every row, like the sheet's ページ名 formula
     if (get(row, '表示').trim() !== 'はい') continue; // drafts never reach the website
     const skip = why => notes.push(`row ${line} left out: ${why}`);
-    const title = clean(get(row, 'タイトル')), body = lines(get(row, '本文')), kind = get(row, '種類').trim();
+    const title = clean(get(row, 'タイトル')), typed = lines(get(row, '本文')), body = typed.filter(s => !spot(s)), kind = get(row, '種類').trim();
     if (!date) { skip('no date, or not a real date'); continue; }
     // scheduled: a row dated later stays in the sheet (and out of this public repository) until that day, Japan time
     if (date > (process.env.POSTS_TODAY || new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10))) { notes.push(`row ${line} waits until its date`); continue; }
@@ -85,6 +88,16 @@ export async function sync(text, { fixed = [] } = {}) {
     const coverText = get(row, '一覧の写真').normalize('NFKC').trim(), cover = +coverText;
     if (coverText && !(Number.isInteger(cover) && photos[cover - 1])) { skip('一覧の写真 is not the number of one of the photos'); continue; }
 
+    // 【写真2】 lines: where each of those photos goes (after which paragraph)
+    let para = 0, wrong = false;
+    for (const s of typed) {
+      const m = spot(s);
+      if (!m) { para++; continue; }
+      const u = +m[1], f = photos[u - 1];
+      if (u < 2 || !f || !para) wrong = true; else f.after = para;
+    }
+    if (wrong) { skip('a 【写真】 line in 本文 is not the number of a photo from 2 up, or comes before the first paragraph'); continue; }
+
     const p = { slug, date, show: true, kind, title, text: body, photos, videos, from: 'sheet' };
     const lead = clean(get(row, '一覧の説明')).replace(/\n+/g, ' ');
     if (lead) p.lead = lead;
@@ -94,7 +107,7 @@ export async function sync(text, { fixed = [] } = {}) {
     const seoTitle = clean(get(row, 'SEOタイトル')).replace(/\n+/g, ' '), seoDesc = clean(get(row, 'SEO説明')).replace(/\n+/g, ' ');
     if (seoTitle) p.seo_title = seoTitle;
     if (seoDesc) p.seo_desc = seoDesc;
-    const titleEn = clean(get(row, '英語タイトル')), bodyEn = lines(get(row, '英語本文'));
+    const titleEn = clean(get(row, '英語タイトル')), bodyEn = lines(get(row, '英語本文')).filter(s => !spot(s)); // a photo goes where it is in 本文
     if (titleEn && bodyEn.length) {
       p.title_en = titleEn; p.text_en = bodyEn;
       const leadEn = clean(get(row, '英語の説明')).replace(/\n+/g, ' '); if (leadEn) p.lead_en = leadEn;

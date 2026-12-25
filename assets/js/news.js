@@ -101,6 +101,7 @@
       function n(k) { return v(k).normalize('NFKC'); }
       var kind = KINDS[v('kind')], a = day(n('start')), b = n('end') ? day(n('end')) : a, link = v('link');
       if (!kind || !v('title') || !a || !b || b.iso < a.iso) return;
+      if (EN) link = link.replace(/^https:\/\/abby-inc\.com\/news\//, 'https://abby-inc.com/en/news/'); // our own article: its English page
       if (link && !/^https:\/\/[^\s"<>]+$/.test(link)) return;
       // no English title: the English page shows the Japanese one, marked as Japanese, so both lists match
       var ja = EN && !v('titleEn'), title = EN && !ja ? v('titleEn') : v('title');

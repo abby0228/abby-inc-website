@@ -29,6 +29,15 @@ const at = src => src.startsWith('/') ? src : '/assets/img/posts/' + src;
 // the address a page uses: a site photo gets ?v= and a short code of its content, so a replaced photo is not taken from an old cache
 const photoUrl = src => { const p = at(src); if (!p.startsWith('/assets/img/posts/')) return p; const file = path.join(fileURLToPath(new URL('..', import.meta.url)), p); return fs.existsSync(file) ? p + '?v=' + crypto.createHash('sha1').update(fs.readFileSync(file)).digest('hex').slice(0, 8) : p; };
 
+// width and height of a JPEG, so the page keeps the room before the picture has loaded
+function sizeOf(src) {
+  const file = path.join(fileURLToPath(new URL('..', import.meta.url)), at(src));
+  if (!/\.jpe?g$/i.test(src) || !fs.existsSync(file)) return '';
+  const b = fs.readFileSync(file);
+  for (let i = 2; i + 9 < b.length && b[i] === 0xff; i += 2 + b.readUInt16BE(i + 2)) if (b[i + 1] >= 0xc0 && b[i + 1] <= 0xc3) return ` width="${b.readUInt16BE(i + 7)}" height="${b.readUInt16BE(i + 5)}"`;
+  return '';
+}
+
 // today in Japan. An article dated later waits until then (POSTS_TODAY=2027-01-01 to test).
 const today = () => process.env.POSTS_TODAY || new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
 
@@ -154,7 +163,7 @@ function listPage(posts, en) {
     title: en ? 'News｜abby Inc.' : 'お知らせ・ニュース｜株式会社abby',
     desc: en ? 'News from abby Inc.: company news, auctions, press and events.' : '株式会社abbyのお知らせ・ニュース。会社情報、事業活動、オークション、メディア掲載、イベントなどをお伝えします。',
     ld: [crumbsLd([[HOME(en), pre + '/'], [NAME(en), url]])],
-    script: ['/assets/js/news-archive.js?v=a2', MODAL, '/assets/js/news-past.js?v=p3', '/assets/js/news.js?v=c17'],
+    script: ['/assets/js/news-archive.js?v=a2', MODAL, '/assets/js/news-past.js?v=p3', '/assets/js/news.js?v=c18'],
     body: `  <div class="wrap archive">
     ${crumbsNav(en, [[HOME(en), pre + '/'], [NAME(en), url]])}
     <header class="archive__head">
@@ -218,7 +227,7 @@ function postPage(p, en, list) {
     crumbsLd([[HOME(en), pre + '/'], [NAME(en), pre + '/news/'], [title, url]])
   ];
   // a photo with "after": 1 sits inside the text, under paragraph 1, shown whole
-  const inline = n => photos.slice(1).filter(f => f.after === n).map(f => `\n      <figure class="post__inline"><img src="${photoUrl(f.src)}" alt="${esc(en && f.alt_en || f.alt)}"${f.width ? ` width="${f.width}" height="${f.height}"` : ''} loading="lazy" decoding="async"></figure>`).join('');
+  const inline = n => photos.slice(1).filter(f => f.after && Math.min(f.after, t(p, 'text', en).length) === n).map(f => `\n      <figure class="post__inline"><img src="${photoUrl(f.src)}" alt="${esc(en && f.alt_en || f.alt)}"${sizeOf(f.src)} loading="lazy" decoding="async"></figure>`).join('');
   const text = t(p, 'text', en).map(s => HEAD.test(s) ? `      <h2>${esc(s.replace(HEAD, ''))}</h2>` : `      <p>${esc(s)}</p>`).map((h, i) => h + inline(i + 1)).join('\n');
   const links = linksOf(p).map(l => `\n      <p><a class="link" href="${esc(l.url)}" rel="noopener">${esc((en ? l.text_en : l.text) || (en ? 'See details' : '詳しく見る'))}</a></p>`).join('');
   const lead = t(p, 'lead', en) ? `\n      <p class="post__lead">${esc(t(p, 'lead', en))}</p>` : '';
