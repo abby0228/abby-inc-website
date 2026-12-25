@@ -163,7 +163,7 @@ function listPage(posts, en) {
     title: en ? 'News｜abby Inc.' : 'お知らせ・ニュース｜株式会社abby',
     desc: en ? 'News from abby Inc.: company news, auctions, press and events.' : '株式会社abbyのお知らせ・ニュース。会社情報、事業活動、オークション、メディア掲載、イベントなどをお伝えします。',
     ld: [crumbsLd([[HOME(en), pre + '/'], [NAME(en), url]])],
-    script: ['/assets/js/news-archive.js?v=a2', MODAL, '/assets/js/news-past.js?v=p3', '/assets/js/news.js?v=c18'],
+    script: ['/assets/js/news-archive.js?v=a2', MODAL, '/assets/js/news-past.js?v=p3', '/assets/js/news.js?v=c19'],
     body: `  <div class="wrap archive">
     ${crumbsNav(en, [[HOME(en), pre + '/'], [NAME(en), url]])}
     <header class="archive__head">
