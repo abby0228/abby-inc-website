@@ -259,6 +259,42 @@
     "[Read the Reuse Keizai Shimbun article]"
    ],
    "lead_en": "Reuse Keizai Shimbun published a report on the debut Abby auction and its results."
+  },
+  {
+   "slug": "ijt-2027",
+   "date": "2026-12-25",
+   "show": true,
+   "kind": "イベント",
+   "title": "第38回 国際宝飾展（IJT 2027）に出展します",
+   "text": [
+    "2027年1月27日（水）から29日（金）まで、幕張メッセで開かれる第38回 国際宝飾展に出展します。",
+    "📍 M29-16（10ホール側・通路29-30）",
+    "ご来場の際は、ぜひabbyのブースへお立ち寄りください。",
+    "皆様と直接お会いできることを、社員一同楽しみにしております。"
+   ],
+   "photos": [
+    {
+     "src": "/assets/img/posts/ijt-2027.jpg",
+     "small": "/assets/img/posts/ijt-2027-s.jpg",
+     "alt": "第38回 国際宝飾展（IJT 2027）出展のお知らせ。1月27日（水）–29日（金）、幕張メッセ、小間番号M29-16",
+     "alt_en": "Poster in Japanese: abby at the 38th International Jewellery Tokyo, 27–29 January, Makuhari Messe, booth M29-16"
+    },
+    {
+     "src": "/assets/img/posts/ijt-2027-map.jpg",
+     "alt": "会場図。abbyのブースM29-16は10ホール側、通路29と30の間。10ホールの出入口から通路29を進んだ先にあります",
+     "alt_en": "Floor map in Japanese. Booth M29-16 is on the Hall 10 side between aisles 29 and 30, along aisle 29 from the Hall 10 entrance",
+     "after": 1
+    }
+   ],
+   "videos": [],
+   "from": "sheet",
+   "title_en": "Meet us at IJT 2027, International Jewellery Tokyo",
+   "text_en": [
+    "We will be exhibiting at the 38th International Jewellery Tokyo (IJT 2027), held at Makuhari Messe from Wednesday 27 to Friday 29 January 2027.",
+    "📍 M29-16 (Hall 10 side, aisles 29–30)",
+    "If you are coming to the show, please stop by the abby booth.",
+    "All of us look forward to meeting you in person."
+   ]
   }
  ]
 }
